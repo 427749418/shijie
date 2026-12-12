@@ -1,0 +1,195 @@
+  // 所有示范用离线合成的原句。自录音频只保留在设备上，不进入进度或网络请求。
+  const nativeAudio=/ShijieAndroid\/(?:1\.[1-9]|[2-9]\.)/.test(navigator.userAgent);
+  let track=null,clipCache=null,context=null,source=null,playSeq=0,audioDownload=false;
+  let record=null,stream=null,timer=0,recGen=0,webRecording=null,audioState=window.ShijieAudio || {state:'idle',hasRecording:false};
+  function showSound(t){
+    const status=$('#sound-msg');if(status){status.hidden=!t;status.textContent=t||'';}
+    else if(t)toast(t);
+  }
+  const enPath=u=>'data/'+(u.kind?'cet':'en')+'-'+pad(u.day)+'.json?v='+u.sound;
+  const slowAudio=u=>u?.kind?currentPref('cetSlow',false):currentPref('englishSlow',true);
+  async function voices(u){
+    const response=await request('GET',enPath(u));
+    if(!response.ok)throw Error('audio');
+    const obj=await response.json();
+    if(!(u.kind?u.words:u.lines).every(([s])=>typeof obj[s]==='string'))throw Error('file');
+    return obj;
+  }
+  function prepareAudio(u){
+    if(!u||track===u&&clipCache)return;
+    track=u;clipCache=voices(u).catch(()=>{if(track===u)clipCache=null;return null;});
+  }
+  function stopSound(){
+    playSeq++;
+    if($('#sound-msg')?.textContent.startsWith('轮到你'))showSound('');
+    if(source){try{source.stop();}catch(e){} source=null;}
+    $$('.now-saying').forEach(el=>el.classList.remove('now-saying'));
+    const b=$('[data-en="playall"]');if(b){b.innerHTML=icon('volume')+(b.dataset.label||'听全文');b.setAttribute('aria-pressed','false');}
+    const status=$('.cet-audio-state');if(status)status.textContent='';
+  }
+  function audioContext(){
+    if(!context){const Audio=window.AudioContext||window.webkitAudioContext;
+      if(!Audio)throw Error('No audio');context=new Audio();}
+    return context;
+  }
+  function playDecoded(data,seq,speed){
+    return new Promise((resolve,reject)=>{
+      if(playSeq!==seq)return resolve();
+      const node=context.createBufferSource();source=node;
+      node.buffer=data;node.playbackRate.value=speed;node.connect(context.destination);
+      node.onended=()=>{node.disconnect();if(source===node)source=null;resolve();};
+      node.start();
+    });
+  }
+  async function playEnglish(lines,all){
+    if(audioState.state==='recording'||audioState.state==='playing')return toast('请先结束录音或回放。');
+    const u=track;if(!u)return;
+    stopSound();
+    const seq=playSeq,rate=slowAudio(u)?0.85:1;
+    if(all){const b=$('[data-en="playall"]');b.textContent='停止朗读';b.setAttribute('aria-pressed','true');}
+    showSound('');
+    try{
+      const ctx=audioContext();await ctx.resume();
+      prepareAudio(u);
+      const dict=await clipCache;
+      for(const [index,line] of lines.entries()){
+        if(playSeq!==seq)return;
+        if(!dict||!dict[line])throw Error('offline');
+        const bytes=Uint8Array.from(atob(dict[line]),ch=>ch.charCodeAt(0));
+        const data=await ctx.decodeAudioData(bytes.buffer);
+        if(seq!==playSeq)return;
+        $$('.now-saying').forEach(el=>el.classList.remove('now-saying'));
+        const node=all?$$('.en-line')[index]:$$('[data-phrase]').find(b=>b.dataset.phrase===line);
+        const status=$('.cet-audio-state');
+        if(status&&all)status.textContent=(u.kind==='conversation'?'说话人 '+(index%2?'B':'A')+' · ':'')+(index+1)+' / '+lines.length;
+        if(node){
+          node.classList.add('now-saying');
+          if(all&&node.getBoundingClientRect().bottom>innerHeight-80)node.scrollIntoView({block:'center'});
+        }
+        await playDecoded(data,seq,slowAudio(u)?0.85:1);
+        if(all&&seq===playSeq){
+          const echo=!u.kind&&currentPref('echo',false);
+          if(echo)showSound('轮到你了，试着跟读这一句。');
+          if(echo||index+1<lines.length)await new Promise(resolve=>setTimeout(resolve,echo?Math.min(8500,Math.max(1900,data.duration*1250)):380));
+          if(echo&&seq===playSeq)showSound('');
+        }
+      }
+    }catch(e){
+      if(seq===playSeq){
+        showSound('音频暂时无法播放。请联网下载本课音频，或使用设备自带的英语朗读。');
+        const msg=$('#sound-msg');
+        if(msg&&nativeAudio){
+          const b=doc.createElement('button');b.textContent='用系统朗读';
+          b.onclick=()=>{location.href='shijie://speak?text='+encodeURIComponent(lines.join(' '))+'&rate='+rate;};msg.appendChild(b);
+        }
+      }
+    }finally{if(seq===playSeq)stopSound();}
+  }
+  function reflectAudio(){
+    const on=audioState.state==='recording',playing=audioState.state==='playing';
+    const rec=$('[data-en="record"]'),play=$('[data-en="play"]'),del=$('[data-en="clear"]'),tip=$('#rec-state');
+    if(rec){
+      rec.innerHTML=icon('mic')+(on?'结束录音':'开始录音');
+      rec.classList.toggle('live',on);rec.disabled=playing||audioState.state==='waiting';
+      play.disabled=!audioState.hasRecording||on;
+      play.textContent=playing?'停止回放':'回放';
+      del.disabled=on||playing||!audioState.hasRecording;
+      tip.textContent=audioState.message||(on?'正在录音，最多 45 秒。':playing?'正在回放本机录音。':audioState.hasRecording?'保留最近一次录音。':'也可以直接口述，不强制录音。');
+    }else if(audioState.state==='error'&&audioState.message)showSound(audioState.message);
+  }
+  function recState(state,message){
+    audioState={state,message,hasRecording:!!webRecording};reflectAudio();
+  }
+  function endWebRecord(){
+    clearTimeout(timer);
+    if(record?.state==='recording')record.stop();
+    if(stream)stream.getTracks().forEach(t=>t.stop());
+    stream=null;
+  }
+  async function recordWeb(){
+    if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)return recState('error','浏览器不支持录音。请使用新版拾阶或在系统浏览器里打开。');
+    const gen=++recGen,chunks=[];
+    try{
+      recState('waiting','请确认是否允许麦克风。');
+      const mic=await navigator.mediaDevices.getUserMedia({audio:true});
+      if(gen!==recGen||doc.hidden){mic.getTracks().forEach(t=>t.stop());return;}
+      stream=mic;
+      const writer=record=new MediaRecorder(mic);
+      writer.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+      writer.onstop=()=>{mic.getTracks().forEach(t=>t.stop());if(gen!==recGen)return;
+        if(!chunks.length)return recState('error','没有录到声音，请再试一次。');
+        webRecording=new Blob(chunks,{type:writer.mimeType});recState('idle','已保存本次录音，关闭或刷新本页后清除。');
+      };
+      writer.onerror=()=>{endWebRecord();recState('error','录音中断。');};
+      writer.start();recState('recording');timer=setTimeout(endWebRecord,45000);
+    }catch(error){endWebRecord();recState('error','麦克风未授权或被占用。仍可练习口述。');}
+  }
+  async function replayWeb(){
+    if(!webRecording)return;
+    const seq=playSeq;recState('playing');
+    try{
+      const ctx=audioContext();await ctx.resume();
+      await playDecoded(await ctx.decodeAudioData(await webRecording.arrayBuffer()),seq,1);
+      if(seq===playSeq)recState('idle');
+    }catch(e){recState('error','这台设备无法回放该格式，请使用拾阶安卓版。');}
+  }
+  window.addEventListener('shijie-audio',ev=>{if(nativeAudio&&ev.detail){audioState=ev.detail;reflectAudio();}});
+  function suspendVoice(){
+    stopSound();
+    if(nativeAudio)return;
+    if(audioState.state==='waiting'){recGen++;recState('idle');}
+    if(audioState.state==='playing')recState('idle');
+    endWebRecord();
+  }
+  window.addEventListener('hashchange',suspendVoice);
+  window.addEventListener('pagehide',suspendVoice);
+  doc.addEventListener('visibilitychange',()=>{if(doc.hidden)suspendVoice()});
+  async function downloadAudio(b){
+    if(audioDownload)return;
+    if(!navigator.serviceWorker?.controller || !window.caches)return toast('请联网重新打开应用再下载。');
+    audioDownload=true;b.disabled=true;let failures=0,count=0;
+    try{
+      const scope=new URL('.',location.href);
+      const cache=await caches.open('study-'+encodeURIComponent(scope.pathname)+':data');
+      const selection=b.hasAttribute('data-cet-offline')?CET:EN;
+      for(const u of selection){
+        if(!b.isConnected)return;
+        try{
+          const req=new Request(new URL(enPath(u),scope).href,{headers:AJAX,credentials:'same-origin',cache:'reload'});
+          if(!await cache.match(req)){
+            const res=await fetch(req);if(res.status===401){location.reload();return;}
+            if(!res.ok||!(res.headers.get('content-type')||'').includes('application/json'))throw Error();
+            await cache.put(req,res);
+          }
+        }catch{failures++;}
+        b.textContent='已检查 '+(++count)+' / '+selection.length+' 课';
+      }
+      b.textContent=failures?failures+' 课未完成，点此重试':'全部音频已离线保存';
+    }catch{b.textContent='下载失败，请检查网络或存储空间。';}
+    finally{audioDownload=false;b.disabled=false;}
+  }
+  app.addEventListener('click',e=>{
+    const b=e.target.closest('[data-en],[data-phrase]');if(!b)return;
+    if(b.hasAttribute('data-phrase'))return playEnglish([b.dataset.phrase],false);
+    const op=b.dataset.en;
+    if(op==='playall'){
+      if(!track)return;
+      if(b.getAttribute('aria-pressed')==='true')return stopSound();
+      return playEnglish(track.kind?cetText(track):track.lines.map(v=>v[0]),true);
+    }
+    if(op==='speed'){
+      const slow=!slowAudio(track);pref(track?.kind?'cetSlow':'englishSlow',slow);b.textContent=slow?'慢速 0.85×':'常速 1×';
+      if(source)source.playbackRate.value=slow ? 0.85 : 1;
+    }
+    if(op==='offline')return downloadAudio(b);
+    if(!['record','play','clear','stop'].includes(op))return;
+    stopSound();
+    let cmd=op;
+    if(op==='record'&&audioState.state==='recording')cmd='finish';
+    if(op==='play'&&audioState.state==='playing')cmd='stop';
+    if(nativeAudio){location.href='shijie://audio?action='+cmd;return;}
+    if(cmd==='record')recordWeb();
+    if(cmd==='play')replayWeb();
+    if(cmd==='clear'){webRecording=null;recState('idle','本机录音已删除。');}
+    if(cmd==='finish'||cmd==='stop'){endWebRecord();if(audioState.state==='playing')recState('idle');}
+  });

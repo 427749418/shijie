@@ -1,0 +1,272 @@
+[
+  {
+    "day": 1,
+    "title": "认识新朋友",
+    "en": "A New Friend",
+    "lines": [
+      ["Hi, I'm Mia.", "嗨，我叫米娅。"],
+      ["I'm new here.", "我是新来的。"],
+      ["Today is my first English class.", "今天是我第一次上英语课。"],
+      ["A boy sits next to me.", "一个男生坐在我旁边。"],
+      ["His name is Ben.", "他叫本。"],
+      ["We say hello and smile.", "我们互相打招呼，笑了笑。"]
+    ],
+    "words": [
+      ["I'm new here", "我是新来的"],
+      ["next to me", "在我旁边"],
+      ["say hello", "打招呼"]
+    ],
+    "quiz": [
+      {
+        "q": "米娅今天第一次上什么课？",
+        "options": ["音乐课", "英语课", "美术课"],
+        "correct": 1,
+        "why": "米娅说这是她的 first English class，也就是第一堂英语课。"
+      },
+      {
+        "q": "本坐在哪里？",
+        "options": ["米娅旁边", "米娅前面", "米娅后面"],
+        "correct": 0,
+        "why": "next to me 表示坐在说话人旁边。这里说话的人是米娅。"
+      }
+    ],
+    "say": [
+      ["Hi, I'm Ben.", "嗨，我叫本。", "Hi, Ben. I'm Mia.", "嗨，本。我叫米娅。"],
+      ["Nice to meet you!", "很高兴认识你！", "Nice to meet you, too!", "我也很高兴认识你！"]
+    ],
+    "task": "想象第一次参加英语角。用自己的名字打个招呼，告诉旁边的人你是新来的。",
+    "frame": "Hi, I'm ___. I'm new here.",
+    "sample": "Hi, I'm Mia. I'm new here. Nice to meet you!"
+  },
+  {
+    "day": 2,
+    "title": "介绍自己和家人",
+    "en": "My Family",
+    "lines": [
+      ["My name is Leo.", "我叫利奥。"],
+      ["I'm from Chengdu.", "我来自成都。"],
+      ["I live with my parents.", "我和父母住在一起。"],
+      ["I have a little sister.", "我有一个妹妹。"],
+      ["She's ten years old.", "她十岁了。"],
+      ["We play games after dinner.", "我们晚饭后一起玩游戏。"]
+    ],
+    "words": [
+      ["I'm from", "我来自……"],
+      ["live with", "和……住在一起"],
+      ["after dinner", "晚饭后"]
+    ],
+    "quiz": [
+      {
+        "q": "利奥的妹妹几岁了？",
+        "options": ["六岁", "八岁", "十岁"],
+        "correct": 2,
+        "why": "She's ten years old 里的 she 指上一句提到的妹妹，ten 是十。"
+      },
+      {
+        "q": "利奥和妹妹晚饭后一起做什么？",
+        "options": ["看电视", "玩游戏", "去散步"],
+        "correct": 1,
+        "why": "最后一句的 play games 是玩游戏，after dinner 说明时间是晚饭后。"
+      }
+    ],
+    "say": [
+      ["Where are you from?", "你来自哪里？", "I'm from Chengdu.", "我来自成都。"],
+      ["Do you have any brothers or sisters?", "你有兄弟姐妹吗？", "Yes, I have a little sister.", "有，我有一个妹妹。"]
+    ],
+    "task": "向新朋友说出你的名字、家乡和同住的家人。如果你独居，最后一句可以改成 I live alone.",
+    "frame": "My name is ___. I'm from ___. I live with ___.",
+    "sample": "My name is Leo. I'm from Chengdu. I live with my parents."
+  },
+  {
+    "day": 3,
+    "title": "起床，出门上班",
+    "en": "My Morning",
+    "lines": [
+      ["I get up at seven.", "我七点起床。"],
+      ["I wash my face and get dressed.", "我洗脸、穿衣服。"],
+      ["I leave home at eight.", "我八点出门。"],
+      ["I take the bus to work.", "我坐公交车去上班。"],
+      ["I start work at nine.", "我九点开始工作。"]
+    ],
+    "words": [
+      ["get up", "起床"],
+      ["leave home", "出门，离开家"],
+      ["take the bus to work", "坐公交车去上班"]
+    ],
+    "quiz": [
+      {
+        "q": "说话的人八点做什么？",
+        "options": ["出门", "起床", "开始工作"],
+        "correct": 0,
+        "why": "leave home at eight 是八点出门。起床是七点，开始工作是九点。"
+      },
+      {
+        "q": "说话的人怎么去上班？",
+        "options": ["骑自行车", "坐地铁", "坐公交车"],
+        "correct": 2,
+        "why": "take the bus 表示坐公交车。to work 说明此行是去上班。"
+      }
+    ],
+    "say": [
+      ["What time do you get up?", "你几点起床？", "I get up at seven.", "我七点起床。"],
+      ["How do you get to work?", "你怎么去上班？", "I take the bus.", "我坐公交车。"]
+    ],
+    "task": "按你平时的作息，说出几点起床、几点出门，再加一句你怎么去上班。步行可用 walk，开车可用 drive。",
+    "frame": "I get up at ___. I leave home at ___. I ___ to work.",
+    "sample": "I get up at seven. I leave home at eight. I take the bus to work."
+  },
+  {
+    "day": 4,
+    "title": "聊聊今天的早餐",
+    "en": "What's for Breakfast?",
+    "lines": [
+      ["It's a cold morning.", "今天早上很冷。"],
+      ["Dad makes noodles for breakfast.", "爸爸做了面条当早餐。"],
+      ["I have a bowl of noodles.", "我吃了一碗面。"],
+      ["I add an egg.", "我加了一个鸡蛋。"],
+      ["I drink a cup of hot tea.", "我喝了一杯热茶。"]
+    ],
+    "words": [
+      ["for breakfast", "作为早餐，早饭吃"],
+      ["a bowl of noodles", "一碗面条"],
+      ["a cup of hot tea", "一杯热茶"]
+    ],
+    "quiz": [
+      {
+        "q": "谁做了今天早上的面条？",
+        "options": ["妈妈", "说话的人", "爸爸"],
+        "correct": 2,
+        "why": "Dad makes noodles 中 Dad 是做面的人。后面的 I 说的是自己吃了什么。"
+      },
+      {
+        "q": "这碗面里后来加了什么？",
+        "options": ["一个鸡蛋", "一块肉", "一些青菜"],
+        "correct": 0,
+        "why": "add 是加进去，an egg 就是一个鸡蛋。热茶是搭配早餐的饮料。"
+      }
+    ],
+    "say": [
+      ["What do you want for breakfast?", "你早饭想吃什么？", "A bowl of noodles, please.", "请给我一碗面。"],
+      ["Would you like some tea?", "想喝点茶吗？", "Yes, please.", "好，谢谢。"]
+    ],
+    "task": "回想今天的早餐，用两句话分别说吃的和喝的。可以把面条换成 bread，把茶换成 milk。",
+    "frame": "I have ___ for breakfast. I drink ___.",
+    "sample": "I have noodles and an egg for breakfast. I drink hot tea."
+  },
+  {
+    "day": 5,
+    "title": "在咖啡店点单",
+    "en": "At the Coffee Shop",
+    "lines": [
+      ["I stop at a coffee shop.", "我在一家咖啡店停下来。"],
+      ["I'd like a small coffee.", "我想要一小杯咖啡。"],
+      ["I ask for milk in my coffee.", "我请店员在咖啡里加点牛奶。"],
+      ["I don't want any sugar.", "我不想加糖。"],
+      ["I get my coffee to go.", "我把咖啡打包带走。"]
+    ],
+    "words": [
+      ["I'd like", "我想要……"],
+      ["a small coffee", "一小杯咖啡"],
+      ["to go", "打包带走"]
+    ],
+    "quiz": [
+      {
+        "q": "这位顾客对咖啡有什么要求？",
+        "options": ["加糖，不加奶", "加奶，不加糖", "加奶，也加糖"],
+        "correct": 1,
+        "why": "顾客说 ask for milk，接着说 don't want any sugar，合起来就是要奶、不要糖。"
+      },
+      {
+        "q": "顾客打算怎么喝这杯咖啡？",
+        "options": ["留在店里喝", "带走喝", "和店员一起喝"],
+        "correct": 1,
+        "why": "在点单时，to go 表示外带。要是在店里喝，可以说 for here。"
+      }
+    ],
+    "say": [
+      ["What can I get you?", "您想要点什么？", "I'd like a small coffee, please.", "我想要一小杯咖啡，谢谢。"],
+      ["For here or to go?", "在这里喝还是带走？", "To go, please.", "请帮我打包。"]
+    ],
+    "task": "你正赶着出门。向店员点一杯自己喜欢的饮料，说清杯型和饮料名，最后告诉店员要外带。大杯可用 large。",
+    "frame": "I'd like a ___, please. To go, please.",
+    "sample": "I'd like a large tea, please. To go, please."
+  },
+  {
+    "day": 6,
+    "title": "问时间，别错过火车",
+    "en": "What Time Is It?",
+    "lines": [
+      ["I'm at the train station.", "我在火车站。"],
+      ["My phone is dead.", "我的手机没电了。"],
+      ["I ask a woman the time.", "我向一位女士问时间。"],
+      ["It's eight ten.", "现在是八点十分。"],
+      ["My train leaves at eight thirty.", "我的火车八点半开。"],
+      ["I still have twenty minutes.", "我还有二十分钟。"]
+    ],
+    "words": [
+      ["at the train station", "在火车站"],
+      ["My phone is dead", "我的手机没电了"],
+      ["twenty minutes", "二十分钟"]
+    ],
+    "quiz": [
+      {
+        "q": "说话的人为什么向别人问时间？",
+        "options": ["手机没电了", "忘了带车票", "火车晚点了"],
+        "correct": 0,
+        "why": "My phone is dead 是常见的口语说法，这里指手机没电，没法看时间。"
+      },
+      {
+        "q": "这趟火车几点开？",
+        "options": ["八点十分", "八点二十分", "八点半"],
+        "correct": 2,
+        "why": "eight ten 是现在的时间。说到火车出发时用的是 leaves at eight thirty，也就是八点半。"
+      }
+    ],
+    "say": [
+      ["Excuse me, what time is it?", "打扰一下，现在几点了？", "It's eight ten.", "现在八点十分。"],
+      ["What time does your train leave?", "你的火车几点开？", "It leaves at eight thirty.", "八点半开。"]
+    ],
+    "task": "看一眼手机，说出现在的时间。再假设你要赶一班火车，给它选一个稍晚的发车时间并说出来。",
+    "frame": "It's ___. My train leaves at ___.",
+    "sample": "It's nine fifteen. My train leaves at nine forty."
+  },
+  {
+    "day": 7,
+    "title": "约朋友周末见面",
+    "en": "Let's Meet This Weekend",
+    "lines": [
+      ["Ben and I want to meet this weekend.", "本和我想在这个周末见面。"],
+      ["I'm busy on Saturday.", "我星期六很忙。"],
+      ["We're both free on Sunday.", "我们星期天都有空。"],
+      ["We plan to meet at three.", "我们约好三点见面。"],
+      ["We meet at the park gate.", "我们在公园门口碰头。"],
+      ["Then we can go for a walk.", "然后我们可以去散步。"]
+    ],
+    "words": [
+      ["this weekend", "这个周末"],
+      ["free on Sunday", "星期天有空"],
+      ["go for a walk", "去散步"]
+    ],
+    "quiz": [
+      {
+        "q": "两个人最后约在什么时候见面？",
+        "options": ["星期六三点", "星期天两点", "星期天三点"],
+        "correct": 2,
+        "why": "两人都有空的是 Sunday（星期天），约定的时间是 at three（三点）。星期六说话的人很忙。"
+      },
+      {
+        "q": "两个人在哪里碰头？",
+        "options": ["公园门口", "火车站门口", "咖啡店门口"],
+        "correct": 0,
+        "why": "park 是公园，gate 是大门。the park gate 指公园门口，也是两人散步前碰头的地点。"
+      }
+    ],
+    "say": [
+      ["Are you free on Saturday?", "你星期六有空吗？", "Sorry, I'm busy. How about Sunday?", "抱歉，我有事。星期天怎么样？"],
+      ["Sunday works for me. Where shall we meet?", "星期天我可以。我们在哪儿见？", "Let's meet at the park gate at three.", "我们三点在公园门口见吧。"]
+    ],
+    "task": "邀请一位朋友周末见面。先问哪天有空，再提议碰头的时间和地点。试着把公园门口换成你熟悉的咖啡店。",
+    "frame": "Are you free on ___? Let's meet at ___ at ___.",
+    "sample": "Are you free on Sunday? Let's meet at the coffee shop at three."
+  }
+]

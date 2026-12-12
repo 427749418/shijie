@@ -1,0 +1,795 @@
+[
+  {
+    "day": 1,
+    "kind": "read",
+    "title": "合上笔记之后，你还会吗？",
+    "en": "The Closed Notebook Test",
+    "tip": "先区分学生的自我预测和实际测验结果，再看作者把结论限定在什么范围。",
+    "paras": [
+      "When a lecturer asked Maya how well she understood the day's lesson on supply and demand, she gave herself nine out of ten. Her notebook contained a neat diagram, and she could follow every step of the argument. That evening, however, a friend asked why a poor coffee harvest might raise the price of tea. Maya reached for her notebook. It took another look at the diagram for her to see how some coffee drinkers might respond to higher prices by switching to tea.",
+      "The incident gave her economics tutor an idea. At the end of each of four lessons, he asked half the students to spend six minutes reviewing their notes. The others closed their books, wrote a brief explanation of the main idea from memory and then checked what they had missed. The two groups exchanged roles after each class, so everyone tried both methods.",
+      "Before leaving, students predicted how well they would do on a short test the following week. On average, they felt more confident after reading their notes. Yet when the test required them to apply a principle to an unfamiliar situation, they earned higher marks on topics they had tried to explain without help. On questions that simply asked for definitions, the difference was small.",
+      "One possible explanation lies in the ease with which we process familiar material. A sentence may seem obvious because the words on either side provide clues to its meaning. Take those clues away, and a gap in our understanding becomes apparent. Although discovering such a gap can be discouraging, it gives us specific information about where to direct our attention during the next few minutes of study.",
+      "The tutor is reluctant to draw a general rule from a single class. Writing an explanation and checking it were combined in his exercise, so he cannot tell how much each activity contributed to the result. He has, however, changed one routine. Before displaying a summary on the classroom screen, he now leaves it blank for a minute. Students use that minute to decide what they expect to see."
+    ],
+    "quiz": [
+      {
+        "q": "What did Maya discover when her friend asked about tea?",
+        "correct": 1,
+        "options": [
+          "Her diagram contained a serious error.",
+          "She had trouble using an idea on her own.",
+          "Her friend knew little about coffee farming.",
+          "She had missed part of the lecture."
+        ],
+        "why": "第 1 段把自评 9 分和伸手找笔记放在一起。follow every step 指能跟着理解，独自解释新情境却有困难。文中没有说图表画错。"
+      },
+      {
+        "q": "Why did the tutor have the groups exchange roles?",
+        "correct": 3,
+        "options": [
+          "To let students correct one another's work.",
+          "To compare two different classes of students.",
+          "To reduce the time spent reviewing each topic.",
+          "To give each student experience of both approaches."
+        ],
+        "why": "第 2 段末句 so everyone tried both methods 说明目的。exchange roles 是互换练习方式，和交换笔记、互评答案无关。"
+      },
+      {
+        "q": "On which task did explaining from memory give students a clear advantage?",
+        "correct": 0,
+        "options": [
+          "Using a principle in a new case.",
+          "Recalling the exact wording of a definition.",
+          "Predicting their own test scores.",
+          "Following a familiar line of reasoning."
+        ],
+        "why": "第 3 段的 apply a principle to an unfamiliar situation 对应 use a principle in a new case。定义题只有很小的差异，预测自信程度则是另一项记录。"
+      },
+      {
+        "q": "What does the word “apparent” in paragraph 4 most probably mean?",
+        "correct": 2,
+        "options": [
+          "Temporary.",
+          "Unimportant.",
+          "Noticeable.",
+          "Unavoidable."
+        ],
+        "why": "第 4 段先说去掉线索，下一句接着说 discovering such a gap。既然能发现这个缺口，apparent 在此就是看得出来。"
+      },
+      {
+        "q": "What makes the tutor cautious about interpreting the results?",
+        "correct": 1,
+        "options": [
+          "The students were given different amounts of study time.",
+          "The effects of two activities are difficult to separate.",
+          "The test dealt mainly with unfamiliar definitions.",
+          "Some students had failed to predict their marks."
+        ],
+        "why": "第 5 段把回忆解释和核对遗漏放在同一个环节里。cannot tell how much each activity contributed 即难以分开判断各自的作用。"
+      }
+    ],
+    "words": [
+      [
+        "supply and demand",
+        "供给与需求"
+      ],
+      [
+        "from memory",
+        "凭记忆"
+      ],
+      [
+        "apply a principle",
+        "运用一条原理"
+      ],
+      [
+        "becomes apparent",
+        "显现出来"
+      ],
+      [
+        "draw a general rule",
+        "归纳出一般规律"
+      ]
+    ],
+    "focus": [
+      "Although discovering such a gap can be discouraging, it gives us specific information about where to direct our attention during the next few minutes of study.",
+      "虽然发现这样的知识缺口可能让人泄气，但这能明确告诉我们，接下来的几分钟该把注意力放在哪里。",
+      "Although 引导让步从句，其中 discovering such a gap 作主语。主句的 it 指发现缺口这件事。where to direct ... 作介词 about 的宾语。"
+    ],
+    "speak": "Why might a student feel less confident after a useful review session? Give an example from your own studies."
+  },
+  {
+    "day": 5,
+    "kind": "read",
+    "title": "导航里被省略的几分钟",
+    "en": "A Slower Route to the Station",
+    "tip": "留意评价路线的标准何时发生变化。找出每个时间数字对应的人群和路况。",
+    "paras": [
+      "The fastest walk from West Street to the railway station takes eleven minutes, according to the map on my phone. I have never managed it in less than sixteen. At first I put the difference down to my habit of stopping at shop windows. Then I tried the walk before the shops opened.",
+      "At the end of West Street, pedestrians must cross a busy road in two stages. The second light often turns red just as they reach the narrow island in the middle. Further along, the path passes a school gate, where families gather in the morning. Neither delay appears on the map, which estimates walking times from distance and a standard walking speed.",
+      "Last autumn a local walking group invited residents to draw their preferred routes on a large sheet of paper. A surprising number went through a covered market. This added nearly three hundred metres to the journey, but there was only one road to cross. What mattered to people catching a train was knowing within a minute or two when they would arrive, even if the trip took a little longer on average.",
+      "The group sent its findings to a company developing a new walking app. Its designers had expected requests for more precise estimates. Instead, residents wanted a range of likely times and a few words about the obstacles responsible for the variation. A parent pushing a baby carriage might welcome a warning about steps that another walker would hardly notice.",
+      "The designers face a practical difficulty. A flight of steps can be recorded once, while a weekly market may move and school holidays change the pattern of traffic. Their first version therefore allows users to attach a date to a comment. Older reports gradually lose their place at the top of the list. I still check the distance before setting out. These days, though, I also look at what people wrote last Tuesday morning."
+    ],
+    "quiz": [
+      {
+        "q": "What did the writer initially think had slowed the walk to the station?",
+        "correct": 2,
+        "options": [
+          "Waiting at traffic lights.",
+          "Taking the wrong turning.",
+          "Stopping to look at shop displays.",
+          "Following the directions on the phone too carefully."
+        ],
+        "why": "第 1 段的 put the difference down to 意为把差异归因于。起初作者怪自己驻足看橱窗，后面的道路拥堵是进一步观察到的。"
+      },
+      {
+        "q": "What does the phone map fail to take into account?",
+        "correct": 0,
+        "options": [
+          "Time lost at particular points along the way.",
+          "The total length of the journey on foot.",
+          "The usual speed at which people walk.",
+          "The distance from the station to the shops."
+        ],
+        "why": "第 2 段列出等红灯和校门口拥堵，随后用 Neither delay 概括两者。地图已经使用距离和标准步速。"
+      },
+      {
+        "q": "Why did many residents choose the route through the market?",
+        "correct": 3,
+        "options": [
+          "It offered protection from the weather.",
+          "It saved them a visit to the shops.",
+          "It was generally the quickest way to travel.",
+          "It made their arrival time more predictable."
+        ],
+        "why": "第 3 段强调 knowing ... when they would arrive，即希望到达时间可预测。原文只说多走近三百米，不能由此推出平均用时更短。"
+      },
+      {
+        "q": "What surprised the app designers about the residents' requests?",
+        "correct": 0,
+        "options": [
+          "They wanted to know how and why travel times might vary.",
+          "They wanted to record their personal walking speeds.",
+          "They preferred paper maps to electronic directions.",
+          "They expected a separate map for every type of walker."
+        ],
+        "why": "第 4 段在 Instead 后交代居民希望看到时间范围和波动原因。设计者原以为大家只想得到更精确的单一估计。"
+      },
+      {
+        "q": "What is the purpose of giving recent comments greater prominence?",
+        "correct": 1,
+        "options": [
+          "To encourage walkers to comment more often.",
+          "To reflect conditions that may have changed.",
+          "To remove all reports of permanent obstacles.",
+          "To identify the most experienced contributors."
+        ],
+        "why": "第 5 段用台阶和集市作对照。台阶位置较稳定，集市和假期会影响通行，近期记录更能反映当前情况。"
+      }
+    ],
+    "words": [
+      [
+        "put the difference down to",
+        "把差异归因于"
+      ],
+      [
+        "in two stages",
+        "分两个阶段"
+      ],
+      [
+        "on average",
+        "平均而言"
+      ],
+      [
+        "a range of",
+        "一定范围内的多种"
+      ],
+      [
+        "setting out",
+        "出发"
+      ]
+    ],
+    "focus": [
+      "What mattered to people catching a train was knowing within a minute or two when they would arrive, even if the trip took a little longer on average.",
+      "对赶火车的人来说，重要的是能把到达时间估准到一两分钟之内，即使这条路线平均稍微费时一些。",
+      "What mattered ... 构成主语从句，catching a train 修饰 people。was 后的 knowing ... 是表语，when 从句说明知道什么，even if 引出让步条件。"
+    ],
+    "speak": "How would you describe the difference between a fast route and a reliable route to a visitor?"
+  },
+  {
+    "day": 8,
+    "kind": "read",
+    "title": "听不见蛙声，说明什么？",
+    "en": "When a Pond Falls Silent",
+    "tip": "把直接观察到的现象和研究小组对现象的解释分开，注意前后两次调查的区别。",
+    "paras": [
+      "On the first warm evenings of spring, volunteers in a coastal town stand beside ponds with their eyes closed. For five minutes they count the different kinds of frogs they can identify by sound. The annual survey began as a school project and now covers nearly every pond within the town boundary.",
+      "For several years the results seemed to tell a simple story. Ponds near the main road produced shorter lists of species than those in quieter areas. Concerned that traffic was driving frogs away, the town council considered spending part of its limited environmental budget on planting thick rows of trees along the road.",
+      "Before a decision was made, a music teacher who took part in the survey raised a question. She found it hard to hear the lower notes of a song when a bus went past her classroom. Could the same thing be happening beside the ponds? With help from her students, she prepared recordings in which the same set of frog calls was mixed with different levels of traffic noise.",
+      "Volunteers listened to the recordings without being told how many species to expect. As the background grew louder, even experienced listeners regularly missed two species with particularly low calls. When the team returned to the roadside ponds during a temporary road closure, both species were heard at several sites where they had previously gone unreported.",
+      "The discovery left the council with a more complicated task. It was possible that traffic affected both the frogs and the ability of people to hear them. The recordings offered no way of measuring the first effect. The council has since paid for a second visit to each pond at a quieter hour. It also publishes the level of background noise beside each species list. A blank space on the survey form now invites a question that used to go unasked. How much could the observer actually hear?"
+    ],
+    "quiz": [
+      {
+        "q": "What do the volunteers record during their five minutes at a pond?",
+        "correct": 3,
+        "options": [
+          "The number of calls made by individual frogs.",
+          "The distance between frogs and the nearest road.",
+          "The length of time each frog continues calling.",
+          "The kinds of frogs they hear."
+        ],
+        "why": "第 1 段的 different kinds 和第 2 段的 species 相互照应。统计单位是能辨认出的蛙类物种，不能把蛙叫次数当作蛙的数量。"
+      },
+      {
+        "q": "What assumption lay behind the council's original proposal?",
+        "correct": 2,
+        "options": [
+          "Roadside trees would attract more volunteers.",
+          "School projects required more public support.",
+          "Traffic discouraged frogs from living nearby.",
+          "Volunteers needed protection from passing vehicles."
+        ],
+        "why": "第 2 段 driving frogs away 对应 discouraged frogs from living nearby。议会当时担心蛙受影响，观察者听不清的可能性是后来才提出的。"
+      },
+      {
+        "q": "Why did the music teacher use the same set of calls in the recordings?",
+        "correct": 1,
+        "options": [
+          "To train children to imitate different frogs.",
+          "To test how noise affected recognition.",
+          "To establish which species made the loudest calls.",
+          "To compare the sounds frogs made at different times."
+        ],
+        "why": "第 3 段说保持蛙叫声相同，只改变交通噪声的音量。这样辨认结果的差别就更能反映背景噪声的影响。"
+      },
+      {
+        "q": "What did the team find when the road was closed?",
+        "correct": 3,
+        "options": [
+          "Frogs moved into newly created ponds.",
+          "Volunteers discovered a species unknown to local observers.",
+          "All roadside ponds had the same number of species.",
+          "Some species could be detected where earlier surveys had missed them."
+        ],
+        "why": "第 4 段末的 previously gone unreported 表示过去没有记录到。能听见先前漏报的蛙类，并不能证明封路后才有新蛙迁入。"
+      },
+      {
+        "q": "What question remains unanswered by the recording experiment?",
+        "correct": 0,
+        "options": [
+          "How far does traffic itself influence which frogs live at a pond?",
+          "Can traffic noise prevent people from hearing low calls?",
+          "Do experienced listeners sometimes overlook a species?",
+          "Will a change in background noise alter what listeners report?"
+        ],
+        "why": "第 5 段 the first effect 回指交通对蛙本身的影响。录音实验能检验人是否听清，却无法单独测出交通对物种分布的影响。"
+      }
+    ],
+    "words": [
+      [
+        "annual survey",
+        "年度调查"
+      ],
+      [
+        "took part in",
+        "参加，参与"
+      ],
+      [
+        "driving frogs away",
+        "把青蛙赶走"
+      ],
+      [
+        "temporary road closure",
+        "临时封路"
+      ],
+      [
+        "gone unreported",
+        "未被记录或报告"
+      ]
+    ],
+    "focus": [
+      "When the team returned to the roadside ponds during a temporary road closure, both species were heard at several sites where they had previously gone unreported.",
+      "小组在临时封路期间回到路旁的池塘，在几个以前未曾记录到这两种蛙的地方都听到了它们的叫声。",
+      "When 引出时间背景，主句 both species were heard 用被动语态。where 从句限定 sites，had previously gone unreported 表示早于这次重访的情况。"
+    ],
+    "speak": "How could noise change a survey result even if the number of frogs stayed the same?"
+  },
+  {
+    "day": 12,
+    "kind": "read",
+    "title": "面试时，带一份没做完的作品",
+    "en": "The Unfinished Portfolio",
+    "tip": "关注面试官具体问了什么、录取依据是什么，避免把个别企业的尝试扩大为行业规律。",
+    "paras": [
+      "Halfway through her final year at college, Leah attended a careers workshop where she was advised to remove every unfinished project from her online portfolio. Six months later, an invitation to a job interview gave her exactly the opposite instruction. She was to bring along a piece of work that had never quite reached completion.",
+      "The invitation came from a firm that designs websites for small businesses. Its recruitment manager, Dan Webb, had grown frustrated with the polished projects that applicants usually presented. Many had been produced by teams, and it was difficult to work out which decisions belonged to the person sitting across the table. Asking candidates to describe their strengths rarely cleared things up.",
+      "Leah brought a design for a bakery that wanted to sell bread online. She had spent days building a calendar on which customers could select a delivery date. When she finally showed it to the owner, she learned that the bakery had only one driver, who visited each neighbourhood on a fixed day. By then her college deadline was too close for a fresh start.",
+      "Webb asked her to sketch a cheaper solution using a pencil and paper. Leah drew a box for a customer's postcode. Once the customer entered it, the site would display the next available delivery date. She also suggested checking with the driver about exceptions before writing any more code. It was this last suggestion that Webb mentioned in the letter offering her a job.",
+      "Other employers have expressed interest in the exercise, though some worry about putting inexperienced applicants at a disadvantage. A student who has worked for several real clients has more material to choose from than one whose experience is limited to classroom assignments. To address that concern, Webb now offers candidates the option of discussing an unfinished project supplied by the firm. They are given preparation time and are judged on the questions they ask as well as the solutions they propose."
+    ],
+    "quiz": [
+      {
+        "q": "How did the interview invitation differ from the advice Leah had received?",
+        "correct": 0,
+        "options": [
+          "It asked her to present work she had been told to leave out.",
+          "It required her to finish an old project before graduation.",
+          "It encouraged her to replace her online portfolio with a printed one.",
+          "It suggested she attend another workshop before the interview."
+        ],
+        "why": "第 1 段的 remove every unfinished project 和 bring along ... never quite reached completion 形成对应。邀请让她展示一件曾被建议撤下的作品。"
+      },
+      {
+        "q": "What difficulty did Webb have with the projects applicants presented?",
+        "correct": 1,
+        "options": [
+          "He could seldom tell whether the projects were complete.",
+          "He found it hard to assess individual contributions.",
+          "He found it hard to contact the clients involved.",
+          "He lacked the technical knowledge to judge their quality."
+        ],
+        "why": "第 2 段 which decisions belonged to the person 说的是难以判断面前这位求职者做了哪些决定。团队成品很精美，问题出在个人贡献难辨。"
+      },
+      {
+        "q": "Why was Leah's original calendar unsuitable for the bakery?",
+        "correct": 2,
+        "options": [
+          "Customers did not know their postcodes.",
+          "The owner wanted customers to collect their bread.",
+          "Customers could pick dates the bakery could not offer.",
+          "It left the driver to plan a different route for every order."
+        ],
+        "why": "第 3 段开头说顾客能自由选日期，后面却说每个社区的送货日固定。日历提供了实际无法满足的选择。"
+      },
+      {
+        "q": "What did Webb particularly appreciate about Leah's response?",
+        "correct": 1,
+        "options": [
+          "Her ability to draw an attractive calendar quickly.",
+          "Her plan to consult the driver before going ahead.",
+          "Her decision to make deliveries more frequent.",
+          "Her proposal to complete the original design herself."
+        ],
+        "why": "第 4 段 this last suggestion 特指动手写代码前先找司机核实例外情况。纸笔草图是 Webb 提出的要求，不能当作录用信中特别提到的理由。"
+      },
+      {
+        "q": "Why does the firm now provide a project of its own?",
+        "correct": 3,
+        "options": [
+          "To gather alternative designs for an existing business client.",
+          "To test how well applicants know the firm's history.",
+          "To shorten the time needed for interview preparation.",
+          "To put less experienced applicants on a fairer footing."
+        ],
+        "why": "第 5 段 that concern 指接触真实客户较少的学生可能吃亏。提供统一素材是为了让这些人也有机会展示判断能力。"
+      }
+    ],
+    "words": [
+      [
+        "reached completion",
+        "完成"
+      ],
+      [
+        "had grown frustrated with",
+        "已经对……感到挫败"
+      ],
+      [
+        "cleared things up",
+        "把事情解释清楚"
+      ],
+      [
+        "at a disadvantage",
+        "处于不利地位"
+      ],
+      [
+        "is limited to",
+        "仅限于"
+      ]
+    ],
+    "focus": [
+      "A student who has worked for several real clients has more material to choose from than one whose experience is limited to classroom assignments.",
+      "与经验仅限于课堂作业的学生相比，为多位真实客户做过项目的学生有更多可供选择的材料。",
+      "抓住主干 A student has more material ... than one。who 从句和 whose 从句分别修饰两类学生，one 代替 student，to choose from 修饰 material。"
+    ],
+    "speak": "What could an unfinished project reveal about a job applicant? Use Leah's interview to support your answer."
+  },
+  {
+    "day": 15,
+    "kind": "read",
+    "title": "一只餐盒的第二次午餐",
+    "en": "The Second Lunch",
+    "tip": "圈出表示数量的名词。分清发出、归还和再次使用，注意三者的统计时间。",
+    "paras": [
+      "At the entrance to the student dining hall, a green board announces that the university has saved eighteen thousand paper boxes since September. Under the new lunch scheme, students who order a meal to take away receive it in a solid plastic container. They can drop the empty container into a collection bin on their way to class.",
+      "The figure on the board is accurate in one sense. The kitchen has indeed served eighteen thousand meals in plastic boxes. But producing each of these heavier boxes requires resources, and the kitchen uses hot water to clean them. To judge the scheme's environmental value, the student newspaper decided to find out how many lunches a typical box had carried.",
+      "The reporters followed a batch of two hundred boxes first used on a Monday. By Friday, a hundred and sixty had been returned. Of those, forty were still waiting to be collected from a distant building. Another twenty had been washed but were stored in a cupboard behind a large delivery of new boxes. Only the remainder had carried a second lunch by the end of the week.",
+      "Some delays were surprisingly easy to remove. Moving the clean boxes to the front of the shelves meant kitchen staff naturally picked them up first. Changing the collection schedule proved harder. Sending a half-empty van across campus twice a day could cancel out some of the benefits of bringing containers back into use sooner.",
+      "This term, the vans that deliver fresh food to campus cafes pick up sealed bags of used containers on their return journeys. The green board has changed too. Alongside the number of meals served, it shows how often boxes purchased in September have been used on average. The newspaper would still like to see figures for water and energy consumption. For now, at least, a student standing in the lunch queue can tell whether the same boxes are making it back to the counter."
+    ],
+    "quiz": [
+      {
+        "q": "What does the original figure on the green board actually represent?",
+        "correct": 1,
+        "options": [
+          "The number of plastic containers the university purchased.",
+          "The number of takeaway meals served in plastic containers.",
+          "The number of containers students returned for cleaning.",
+          "The number of paper boxes sent for recycling."
+        ],
+        "why": "第 2 段用 served eighteen thousand meals 解释公告牌上的数字。它记录使用塑料盒供餐的份数，不能直接当作投入使用的不同餐盒数量。"
+      },
+      {
+        "q": "What did the student reporters consider essential to their assessment?",
+        "correct": 3,
+        "options": [
+          "The popularity of different takeaway dishes.",
+          "The distance students walked after lunch.",
+          "The price students paid for each meal.",
+          "The frequency with which individual boxes were used."
+        ],
+        "why": "第 2 段先说明制造和清洗都消耗资源，再提出 how many lunches a typical box had carried。关注的是单个餐盒被反复利用的程度。"
+      },
+      {
+        "q": "How many boxes in the batch had carried a second lunch by Friday?",
+        "correct": 2,
+        "options": [
+          "Eighty.",
+          "One hundred and twenty.",
+          "One hundred.",
+          "One hundred and sixty."
+        ],
+        "why": "第 3 段以已归还的 160 只为基数，扣除待运回的 40 只和清洗后尚未取用的 20 只，得到 100 只。200 是最初追踪的总数。"
+      },
+      {
+        "q": "What drawback of more frequent collections is mentioned?",
+        "correct": 0,
+        "options": [
+          "Extra journeys could offset part of the gain.",
+          "Drivers would have less time to wash the containers.",
+          "The kitchen might need to purchase additional shelves.",
+          "Students might have to walk further to return their boxes."
+        ],
+        "why": "第 4 段的 cancel out some of the benefits 表示抵消部分好处。半空的车增加运输消耗，可能削弱尽快复用带来的环境效益。"
+      },
+      {
+        "q": "How does the newspaper view the information now on display?",
+        "correct": 2,
+        "options": [
+          "It proves that the scheme saves energy.",
+          "It gives too much attention to water consumption.",
+          "It is more useful but still incomplete.",
+          "It is less useful than the original total."
+        ],
+        "why": "第 5 段 would still like to see 表明还缺水电消耗数据，For now, at least 又肯定了复用次数的价值。两处合读才能把握这种有所保留的肯定。"
+      }
+    ],
+    "words": [
+      [
+        "requires resources",
+        "需要耗费资源"
+      ],
+      [
+        "in one sense",
+        "从某种意义上说"
+      ],
+      [
+        "a batch of",
+        "一批"
+      ],
+      [
+        "cancel out",
+        "抵消"
+      ],
+      [
+        "energy consumption",
+        "能源消耗"
+      ]
+    ],
+    "focus": [
+      "Sending a half-empty van across campus twice a day could cancel out some of the benefits of bringing containers back into use sooner.",
+      "每天两次让半空的货车穿过校园，可能抵消更快把餐盒重新投入使用带来的部分好处。",
+      "Sending ... twice a day 是动名词短语作主语。could cancel out 表示可能抵消，of bringing ... sooner 修饰 benefits，说明这些好处从何而来。"
+    ],
+    "speak": "Which figures would you put on the dining hall board to help students judge the scheme? Explain your choices."
+  },
+  {
+    "day": 19,
+    "kind": "read",
+    "title": "当博物馆允许触摸",
+    "en": "A Museum Within Reach",
+    "tip": "注意物件在不同段落中发挥的作用，区分参观者、工匠和馆员的观点。",
+    "paras": [
+      "The first object visitors encounter at the new maritime gallery is a wooden model of a fishing boat. A sign beside it reads, 'Please touch.' Children usually need little encouragement. Adults tend to look around for a member of staff before reaching out.",
+      "Designing an object that could be understood through touch proved more demanding than simply making a smaller copy of the original. On the first model, every rope was in its proper place. When a group of blind visitors tested it, their fingers kept catching in the ropes before they could explore the shape of the boat beneath them. Several visitors asked whether the ropes could be removed altogether.",
+      "The suggestion troubled the boat builder who had spent weeks on the model. Without the ropes, he pointed out, visitors would have no idea how the crew raised the heavy sail. A retired sailor in the group proposed a compromise. The gallery could display the ropes separately at a larger scale, giving people room to pull on them and feel how the weight was distributed.",
+      "That arrangement has produced an unexpected conversation between generations. Grandparents who once worked at sea often stop at the ropes to demonstrate a particular movement. Children then return to the boat to locate the exact spot where a sailor would have stood. For the first time, the gallery's sound recordings of former crew members have serious competition from living voices.",
+      "The experience has also influenced how the museum spends its exhibition budget. Previously, money for making a display accessible was set aside after the objects had been selected and the cases ordered. Now a group of regular visitors handles early models made from cheap materials. By the time an expensive copy is commissioned, questions about what to include, what to leave out and what to show separately have already been settled. The original fishing boat remains safely beyond anyone's reach."
+    ],
+    "quiz": [
+      {
+        "q": "What does the writer suggest about adult visitors in the opening paragraph?",
+        "correct": 3,
+        "options": [
+          "They wish to learn how the wooden model was built.",
+          "They prefer to let children explore the model first.",
+          "They find the instructions beside the model difficult to read.",
+          "They seem to need reassurance that touching the model is allowed."
+        ],
+        "why": "第 1 段的 look around for a member of staff 表现出迟疑。尽管牌子邀请触摸，成年人似乎仍希望先得到工作人员的认可。"
+      },
+      {
+        "q": "Why did some visitors want the ropes removed?",
+        "correct": 0,
+        "options": [
+          "The ropes made it hard to feel the shape of the boat.",
+          "The ropes were attached to the wrong parts of the boat.",
+          "They doubted that fishing boats actually used so many ropes.",
+          "They wanted a model that would fit in one hand."
+        ],
+        "why": "第 2 段 fingers kept catching 说明绳索勾住手指，妨碍摸清船体形状。文中明确说绳索位置正确，问题在于触摸体验。"
+      },
+      {
+        "q": "What did the retired sailor's proposal make possible?",
+        "correct": 2,
+        "options": [
+          "Preserving the first model exactly as it was.",
+          "Replacing the wooden boat with a working vessel.",
+          "Feeling the boat's outline and testing how its ropes worked separately.",
+          "Allowing visitors to raise the sail on the original boat."
+        ],
+        "why": "第 3 段 separately at a larger scale 说明将绳索放大、单独展出。这样既能摸清船体，也能亲手体会绳索怎样分担重量。"
+      },
+      {
+        "q": "What does the writer mean by “serious competition from living voices”?",
+        "correct": 2,
+        "options": [
+          "The recorded interviews have become difficult to hear because of the crowds.",
+          "The museum is holding a contest for the best account of life at sea.",
+          "Visitors' own accounts are attracting attention alongside the recordings.",
+          "Former crew members are being paid to record new interviews."
+        ],
+        "why": "第 4 段先写有出海经验的祖辈现场示范，再说录音遇到竞争。living voices 指参观者亲身讲述的经历，竞争的是大家的注意力。"
+      },
+      {
+        "q": "What change has the museum made in planning exhibitions?",
+        "correct": 1,
+        "options": [
+          "It now spends most of its budget on reproducing original objects.",
+          "It seeks visitors' advice before ordering costly models.",
+          "It lets regular visitors decide how much each exhibit should cost.",
+          "It has stopped placing original objects inside protective cases."
+        ],
+        "why": "第 5 段以 Previously 和 Now 对照。如今用便宜材料做早期模型，让参观者在昂贵复制品制作前提出意见。"
+      }
+    ],
+    "words": [
+      [
+        "reaching out",
+        "伸手"
+      ],
+      [
+        "kept catching in",
+        "反复被……勾住"
+      ],
+      [
+        "proposed a compromise",
+        "提出折中方案"
+      ],
+      [
+        "at a larger scale",
+        "按更大的比例"
+      ],
+      [
+        "set aside",
+        "留出，拨出"
+      ]
+    ],
+    "focus": [
+      "By the time an expensive copy is commissioned, questions about what to include, what to leave out and what to show separately have already been settled.",
+      "等到博物馆委托制作昂贵的复制品时，哪些要保留、哪些要省去、哪些要单独展出，都已经定下来了。",
+      "By the time 引导时间状语从句。主句主干是 questions ... have already been settled。about 后面并列三个 what to do 结构，说明问题的具体内容。"
+    ],
+    "speak": "How did a suggestion from blind visitors change the experience of families at the museum?"
+  },
+  {
+    "day": 22,
+    "kind": "read",
+    "title": "末班车的价值怎么算？",
+    "en": "Who Needs the Last Bus?",
+    "tip": "先画出乘客一天中的出行顺序，再判断改变晚间班次会影响哪些决定。",
+    "paras": [
+      "A bus with only three passengers on board is an easy target when a city needs to cut spending. In the case of Route Eighteen, which links the central shopping district with several housing estates, it was the final departure of the evening that attracted the attention of the finance committee. The fares collected on that journey barely covered the cost of fuel.",
+      "Shop assistants saw the matter differently. Most finished work in time to catch the bus at nine. Occasionally a late customer or a problem with the day's accounts kept them in the shop for another half hour. With a later bus available, they could leave the car at home every morning. Without it, some said they would have to drive to work throughout the week to avoid the risk of an expensive taxi ride.",
+      "Transport planners refer to the value people place on having a service available for possible future use as its option value. A household might support a local library because its children will need a quiet place to study when they are older. Similarly, the last bus can influence the behaviour of people who seldom appear in its passenger count. In this respect, a survey conducted entirely on board that bus would miss much of the point.",
+      "Estimating the size of this benefit is another matter. It costs nothing to tell an interviewer that one would switch to driving if a service disappeared. The committee therefore examined travel records from a month when evening road repairs had forced the operator to suspend the final departure on weekdays. Sales of weekly bus passes along the route had fallen during that period. However, several large shops had also closed temporarily for renovation, reducing the number of people travelling to work.",
+      "The committee has postponed its decision. Its next report will count the passengers on the last bus as usual. It will also ask an unfamiliar question of the passengers on the first one. \"What would you have done this morning if there were no bus home tonight?\""
+    ],
+    "quiz": [
+      {
+        "q": "Why did the committee consider cutting the final departure on Route Eighteen?",
+        "correct": 2,
+        "options": [
+          "It served housing estates whose population was falling.",
+          "Its operating hours conflicted with those of local shops.",
+          "It brought in very little money from fares.",
+          "It often arrived late because of heavy traffic."
+        ],
+        "why": "第 1 段末句 barely covered the cost of fuel 强调票款只够勉强支付燃料费。讨论削减这一班次的直接依据是车上收入很少。"
+      },
+      {
+        "q": "How could the late bus affect shop assistants' morning journeys?",
+        "correct": 1,
+        "options": [
+          "It allowed them to start work half an hour later.",
+          "It made them feel safe leaving the car at home.",
+          "It enabled them to share the cost of a taxi.",
+          "It encouraged them to buy cars for occasional use."
+        ],
+        "why": "第 2 段明确说有晚班车就可以把车留在家里。即使平常坐九点的车回家，备用班次仍影响早上是否开车出门。"
+      },
+      {
+        "q": "What is the function of the library example in paragraph 3?",
+        "correct": 0,
+        "options": [
+          "To illustrate the benefit of keeping a service available for later use.",
+          "To explain why libraries and buses compete for public funds.",
+          "To show that young people make greater use of public facilities.",
+          "To suggest that families should be charged according to actual use."
+        ],
+        "why": "第 3 段用孩子将来可能需要自习场所说明 option value。例子强调未来可用性本身具有价值，作者没有在比较两种公共服务的预算。"
+      },
+      {
+        "q": "Why were the weekly pass figures difficult to interpret?",
+        "correct": 3,
+        "options": [
+          "The records included weekend journeys on other routes.",
+          "The operator changed the price of passes during the repairs.",
+          "The road repairs lasted longer than the committee expected.",
+          "Temporary shop closures could also account for lower sales."
+        ],
+        "why": "第 4 段的 However 引出另一个同时发生的变化。商店停业装修也会减少通勤人数，因而不能把周票销量下降完全归因于末班车停运。"
+      },
+      {
+        "q": "Which argument is best supported by the passage?",
+        "correct": 3,
+        "options": [
+          "Public transport should be free whenever passenger numbers are low.",
+          "An interview is generally more reliable than a record of ticket sales.",
+          "Evening bus services should be maintained regardless of cost.",
+          "The value of a journey may extend beyond the people who take it."
+        ],
+        "why": "贯穿第 2、3、5 段的是晚班服务会改变其他时段的出行选择。结尾询问早班乘客正是为了补上这一部分，委员会尚未决定一定保留该班次。"
+      }
+    ],
+    "words": [
+      [
+        "an easy target",
+        "容易成为削减的对象"
+      ],
+      [
+        "barely covered",
+        "勉强够支付"
+      ],
+      [
+        "throughout the week",
+        "一整个星期"
+      ],
+      [
+        "In this respect",
+        "在这一点上"
+      ],
+      [
+        "suspend the final departure",
+        "暂停末班车发车"
+      ]
+    ],
+    "focus": [
+      "The committee therefore examined travel records from a month when evening road repairs had forced the operator to suspend the final departure on weekdays.",
+      "因此，委员会查看了某个月的出行记录。那个月因夜间修路，运营方不得不在工作日停开末班车。",
+      "主句是 The committee ... examined travel records。from a month 限定记录所属时间，when 从句修饰 month。force sb. to do 表示迫使某人做某事。"
+    ],
+    "speak": "How could the city find out whether the last bus affects earlier journeys? Suggest one improvement to its survey."
+  },
+  {
+    "day": 26,
+    "kind": "read",
+    "title": "一封旧信的两种拼法",
+    "en": "The Name the Computer Corrected",
+    "tip": "留意同一个词在原件和检索系统中分别有什么用，判断作者如何看待修改原始材料。",
+    "paras": [
+      "For nearly a century, the letters of workers who built a mountain railway lay in boxes in the town hall. Anyone interested in the collection had to make an appointment and turn the pages by hand. When the town put the letters online, a local historian expected to complete in a weekend a search that had once taken her an entire summer.",
+      "She was looking for references to a settlement called Greenbank, where the workers had lived before a flood forced them to move. The search produced hundreds of results, far more than she remembered. But a second search for the older spelling, Green Bank, produced none. She had seen those two words on dozens of envelopes.",
+      "The explanation lay in a decision made early in the project. After a computer program converted the handwriting into text, a second program compared place names with a modern list and silently replaced unusual forms. This was a considerable help to readers who knew a village only by its present name. For the historian, however, the date at which residents began to write Greenbank as one word was itself a subject of research.",
+      "To recover that information, the historian could still examine the photographs of the original letters. The difficulty was knowing which of the hundreds of images deserved a closer look. The very feature that made the collection convenient for most users had removed the clues she needed to narrow her search.",
+      "Some volunteers wanted to abandon automatic correction. Others feared that a visitor typing the name printed on a road sign would then miss half the collection. In the end, the team decided to keep a separate field for the modern name. A search for Greenbank now brings up both spellings, while an additional control allows readers to request the exact form used by the writer.",
+      "The new arrangement makes a modest demand on readers. They must decide whether they are looking for a place or for a particular way of writing its name. The distinction is worth making wherever a collection is expected to answer questions that its creators have yet to imagine."
+    ],
+    "quiz": [
+      {
+        "q": "What puzzled the historian when she searched the online collection?",
+        "correct": 0,
+        "options": [
+          "A familiar spelling failed to appear in the results.",
+          "Most of the envelopes had been lost in a flood.",
+          "She found fewer references to the settlement than expected.",
+          "The collection could be searched only by appointment."
+        ],
+        "why": "第 2 段的第二次检索结果为零，但她记得曾在许多信封上见过分写形式。关键矛盾在于旧拼法从检索结果中消失了。"
+      },
+      {
+        "q": "Why was the original spelling particularly important to the historian?",
+        "correct": 2,
+        "options": [
+          "It helped her locate the village on a modern map.",
+          "It revealed which workers had moved after the flood.",
+          "It provided evidence of when a writing habit changed.",
+          "It enabled her to identify the person who built the railway."
+        ],
+        "why": "第 3 段说 the date at which ... was itself a subject of research，说明她要考察书写习惯改变的时间。铁路和村庄的建造年代都未出现在研究问题中。"
+      },
+      {
+        "q": "What limitation did the photographs have for the historian?",
+        "correct": 3,
+        "options": [
+          "They showed the letters without their original dates.",
+          "They could be viewed only at the town hall.",
+          "They were too unclear for readers to recognize place names.",
+          "There was no quick way to identify the relevant images."
+        ],
+        "why": "第 4 段指出原件照片仍可查看，困难是从数百张中筛出值得细读的部分。narrow her search 与 quickly identify the relevant images 意思相近。"
+      },
+      {
+        "q": "How does the revised system meet different readers' needs?",
+        "correct": 1,
+        "options": [
+          "It asks visitors to enter every spelling they know.",
+          "It lets users control how closely spelling must match.",
+          "It assigns volunteers to check each visitor's search results.",
+          "It displays modern names only when photographs are unavailable."
+        ],
+        "why": "第 5 段的 separate field 说明现代名称单独存放。普通检索能找出两种拼法，需要时也可以限定原作者使用的形式。"
+      },
+      {
+        "q": "What broader lesson does the writer draw from this experience?",
+        "correct": 0,
+        "options": [
+          "Collections should preserve details whose future uses are uncertain.",
+          "Historical collections should be organized mainly for specialists.",
+          "Computer programs should leave all spelling decisions to readers.",
+          "The usefulness of an archive depends chiefly on its size."
+        ],
+        "why": "第 6 段提到 creators have yet to imagine，强调将来的研究问题难以预见。保留原始差异并增加检索选项，能让材料适应不同用途。"
+      }
+    ],
+    "words": [
+      [
+        "make an appointment",
+        "预约"
+      ],
+      [
+        "references to",
+        "对……的提及"
+      ],
+      [
+        "a considerable help",
+        "很大的帮助"
+      ],
+      [
+        "narrow her search",
+        "缩小她的检索范围"
+      ],
+      [
+        "have yet to imagine",
+        "尚未想到"
+      ]
+    ],
+    "focus": [
+      "The very feature that made the collection convenient for most users had removed the clues she needed to narrow her search.",
+      "恰恰是那个让大多数用户能方便使用这批资料的功能，抹去了她缩小检索范围所需要的线索。",
+      "主干是 The very feature ... had removed the clues，very 在名词前表示强调。that made ... 修饰 feature，she needed ... 省略关系代词，修饰 clues。"
+    ],
+    "speak": "Why might a historian and a casual reader prefer different search results? Explain how one system could serve both."
+  }
+]

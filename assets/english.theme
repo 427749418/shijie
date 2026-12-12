@@ -1,0 +1,101 @@
+/* Daily English — use the same reading width, bottom navigation and palette as the rest of the app. */
+.en-head,.en-head a,.en-cover,.listen-bar,.listen-bar button,.en-line button,.voice-btn,.said,.rec-buttons,.rec-buttons button,.media-head,.duo,.duo a,.en-quick,.en-quick a{display:flex;align-items:center}
+
+.tongue{flex:none;width:71px;height:auto}
+
+.en-cover small{font-size:12px;font-weight:550;color:#866032}
+
+
+.en-head{justify-content:space-between;gap:10px;margin:0 0 12px}
+.en-head a{font-size:14px;min-height:40px;font-weight:610;gap:6px}
+.en-head svg,.rec-buttons svg,.listen-bar svg,.en-line svg,.voice-btn svg,.roleplay svg,.english summary svg,.duo svg,.en-quick svg{width:19px;height:19px;flex:none}
+.en-cover{align-items:center;justify-content:space-between;gap:8px;padding:19px 20px;background:#fff0d4;color:#483522;border-radius:21px;margin-bottom:7px}
+.en-cover .tongue{width:24%;max-width:108px}
+.view .en-cover h1{margin:4px 0 5px;font:700 clamp(22px,5.6vw,31px)/1.14 Georgia,serif;color:inherit;letter-spacing:-.3px}
+.en-cover b{font-size:13px;color:#755331;font-weight:550}
+.english .lesson-steps{margin-bottom:13px}
+.english .lesson-steps a{font-size:14px;min-height:38px}
+.duo{gap:10px;justify-content:space-between;flex-wrap:wrap;padding:11px 0 15px}
+.duo a,.duo button{border-radius:13px;padding:9px 13px;min-height:42px;gap:6px;justify-content:center;font-size:13px;font-weight:650}
+.duo a{background:#dcf5bf;color:#295016}
+.duo button{color:var(--accent);border:1px solid var(--accent-border)}
+.duo .marked{background:var(--accent-soft);border-color:transparent}
+.duo-return{display:block;width:100%;min-height:44px;background:var(--accent);color:white;margin-top:9px;font-size:14px;font-weight:650;border-radius:13px}
+.duo-return[hidden]{display:none}
+.duo-return.marked{background:var(--accent-soft);color:var(--accent)}
+.duo p{margin:0;color:var(--text-3);font-size:12px;line-height:1.45;flex-basis:100%}
+.en-quick{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:9px 0 0}
+.en-quick a{justify-content:center;gap:7px;border:1px solid var(--border);background:var(--bg-raised);min-height:43px;font-size:13px;border-radius:13px;color:var(--text-2);font-weight:620}
+.en-quick a:first-child svg{color:#4b891c}
+.en-quick svg{width:16px;height:16px}
+.listen-bar{justify-content:space-between;gap:3px;font-size:13px;font-weight:620;color:var(--accent);padding:8px;background:var(--accent-soft);border-radius:15px;margin-bottom:14px}
+.listen-bar button{padding:9px;gap:5px;border-radius:11px;justify-content:center;min-height:40px;color:inherit}
+.listen-bar button:first-child{background:var(--accent);color:var(--accent-contrast)}
+.listen-bar button[aria-pressed=true]:not(:first-child){background:var(--bg-raised)}
+.en-article{overflow:hidden;padding:0 17px 8px}
+.en-article .listen-bar{margin:0 -17px 4px;border-radius:0}
+.en-line+.en-line{border-top:1px solid var(--border)}
+.en-line button{padding:13px 0;gap:14px;justify-content:space-between;text-align:left;width:100%;font-size:18px;line-height:1.48;letter-spacing:.01px}
+.en-line button svg{color:var(--accent)}
+.en-line .translation{display:block;color:var(--text-3);font-size:14px;padding-bottom:12px;padding-right:29px;margin-top:-6px}
+.en-line .translation[hidden]{display:none}
+.now-saying,.voice-btn.now-saying{color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 5px var(--accent-soft);border-radius:9px}
+.en-line button.now-saying{box-shadow:none}
+.voice-btn{color:var(--accent);background:var(--accent-soft);width:39px;height:39px;border-radius:50%;flex:none;justify-content:center;padding:0}
+.english .step-row b[lang=en]{font-size:17px}
+.en-footer{display:flex;flex-wrap:wrap;gap:7px;color:var(--text-3);font-size:13px;margin:14px 0;justify-content:space-between;align-items:center}
+.en-footer button{min-height:41px;color:var(--accent);font-weight:650;padding:0}
+.en-quiz,.roleplay,.recording{padding:16px 17px}
+.en-quiz h2{margin:0 0 12px;font-size:17px;line-height:1.6}
+.en-quiz .answer{min-height:51px;margin:8px 0 0;padding:9px 11px;border-radius:12px}
+.en-quiz .answer span{height:28px;width:28px;border-radius:8px}
+.en-good,.en-bad,.en-hint,#sound-msg{font-size:14px;line-height:1.65;margin:12px 0 0}
+.en-good{color:var(--accent)}
+.en-bad{color:var(--warm)}
+.en-hint,#sound-msg{margin:0 0 15px;color:var(--text-2)}
+#sound-msg{padding:10px 13px;background:var(--warm-bg);color:var(--warm);border-radius:13px}
+#sound-msg button{color:inherit;padding:5px;font-weight:650}
+.said{justify-content:space-between;gap:10px;margin:8px 0 4px}
+.said b{font-size:18px;line-height:1.48;font-weight:615}
+.english details{border-top:1px solid var(--border);margin-top:14px}
+.english details[open]{padding-bottom:7px}
+.english summary{display:flex;align-items:center;justify-content:space-between;min-height:46px;list-style:none;color:var(--accent);font-size:14px;font-weight:560}
+.english summary svg{transition:transform .2s}
+.english details[open] summary svg{transform:rotate(180deg)}
+.roleplay small,.recording small,.media-card small,.en-sources small{font-size:13px;color:var(--text-3);display:block}
+.en-save,.rec-buttons button{font-size:14px;font-weight:610;min-height:44px;border-radius:13px}
+.en-save{background:var(--accent-soft);color:var(--accent);width:100%;margin-top:9px}
+.en-save.marked{background:var(--bg-soft);color:var(--text-3)}
+.rec-buttons{gap:7px;margin:12px 0;flex-wrap:wrap}
+.rec-buttons button{background:var(--bg-soft);color:var(--accent);flex:1;justify-content:center;gap:6px}
+.rec-buttons button:first-child{background:var(--accent);color:var(--accent-contrast);flex:1.8}
+.rec-buttons button.live{background:#b73e2e;color:#fff}
+.rec-buttons button:disabled{opacity:.5}
+.recording b{font-size:15px}
+.recording small{margin-top:6px;line-height:1.6}
+.en-summary .figures{border-top:none;border-bottom:1px solid var(--border)}
+.en-nav{margin-top:19px}
+.unit-row.due-day{background:var(--accent-soft);border-radius:14px}
+.media-card{overflow:hidden}
+.media-head{gap:14px;padding:20px 17px;color:#143f34;background:#d3eddd;min-height:120px}
+.media-head .glyph{background:#ffffffb5;color:inherit;box-shadow:0 3px 9px #2f503c0e}
+.media-head .copy b{font:700 22px/1.18 Georgia,serif;margin:6px 0}
+.media-head .copy span{font-size:13px}
+.media-head .copy small{font-size:12px;color:inherit;opacity:.8}
+.film .media-head{color:#402a54;background:#e9dff7}
+.media-card p:first-child{margin-top:0}
+.view .frame{padding:13px 15px;border-radius:13px;background:var(--bg-soft);font-size:17px;line-height:1.55;color:var(--text);font-weight:540}
+.media-link,.en-sources a{display:block;font-size:14px;padding:10px 0;font-weight:560}
+.companion{display:flex;align-items:center;gap:7px;min-height:44px;font-size:14px;color:var(--text-2)}
+.companion svg{width:18px;height:18px;flex:none;color:var(--accent)}
+.en-sources a{padding:16px}
+.en-sources a+a{border-top:1px solid var(--border)}
+.week-pick a{flex:1;padding-inline:3px;text-align:center}
+.week-pick{gap:5px}
+.english [data-en=finish],.english .en-good+.btn{margin-top:16px}
+@media(max-width:372px){.en-article{padding-inline:12px}.en-article .listen-bar{margin-inline:-12px}.listen-bar button{padding:7px 5px;font-size:12px}.en-head{gap:4px}.en-head a{gap:4px;font-size:13px}.tongue{width:52px}.en-quick a{font-size:12px}.duo a,.duo button{font-size:12px;padding-inline:8px}.en-cover{padding:17px}.en-cover .tongue{width:58px}.rec-buttons button{font-size:12px}.en-line button{font-size:17px}}
+@media(min-width:700px){.media-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.media-card{display:flex;flex-direction:column}.media-card .inset{flex:1;display:flex;flex-direction:column}.media-link{margin-top:auto}.en-cover{padding:26px 31px}.listen-bar{justify-content:flex-start;gap:18px}.en-line button{font-size:20px}.en-quick a{min-height:48px;font-size:14px}}
+.echo-control{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 10px;margin:10px 3px 18px;color:var(--text-2);font-size:14px}
+.echo-control label{display:flex;gap:7px;align-items:center;min-height:36px}
+.echo-control input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+.echo-control span{font-size:12px;color:var(--text-3)}

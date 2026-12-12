@@ -1,0 +1,762 @@
+[
+  {
+    "day": 2,
+    "kind": "news",
+    "title": "大学食堂试行可重复使用的餐盒",
+    "en": "A Second Trip for Lunch Boxes",
+    "tip": "先记新闻开头发生了什么，再分清原有做法、试点结果和后续安排。",
+    "paras": [
+      "Students at Westport University will soon be able to return borrowed lunch boxes on their way home. Starting next Monday, collection bins will be placed at the campus bus station and outside three student residences.",
+      "The university began lending reusable containers in September. Customers pay a small deposit with their meal and get it back when they hand in the empty box. Until now, the only place to do so has been the main dining hall, which closes at four.",
+      "Although most borrowers eventually brought their boxes back, many kept them for several days because their afternoon classes ended too late. As a result, staff sometimes ran out of clean containers during the lunch rush.",
+      "A machine at each new location will read a code on the box and return the money to the customer's campus account. Staff will empty the bins every morning. The university will decide in December whether to extend the service to nearby office buildings."
+    ],
+    "translations": [
+      "韦斯特波特大学的学生很快就能在回家途中归还借用的餐盒。从下周一开始，学校将在校园公交站和三栋学生宿舍外放置回收箱。",
+      "学校从九月开始出借可重复使用的餐盒。顾客买饭时付一小笔押金，交回空餐盒时就能拿回押金。此前，唯一的归还地点是主食堂，而食堂四点就关门了。",
+      "尽管大多数借餐盒的人最终都会归还，但很多人因为下午下课太晚，要过好几天才还。因此，午餐高峰时工作人员有时会把干净餐盒用光。",
+      "每个新归还点都会有一台机器读取餐盒上的编码，把押金退回顾客的校园账户。工作人员每天早晨清空回收箱。学校将在十二月决定是否把这项服务扩展至附近的办公楼。"
+    ],
+    "quiz": [
+      {
+        "q": "What change will Westport University introduce next week?",
+        "options": [
+          "It will start serving lunch in student residences.",
+          "It will provide more places to return food containers.",
+          "It will replace a cash deposit with a weekly fee.",
+          "It will keep the main dining hall open longer."
+        ],
+        "correct": 1,
+        "why": "新闻开头的 collection bins 和地点列举说明新增的是归还点。宿舍外放的是回收箱，食堂并未宣布延长营业时间。"
+      },
+      {
+        "q": "Why were clean boxes sometimes in short supply at lunchtime?",
+        "options": [
+          "The machines often failed to read the codes.",
+          "Office workers borrowed more boxes than expected.",
+          "Staff collected used containers only once a week.",
+          "Students had difficulty returning boxes promptly."
+        ],
+        "correct": 3,
+        "why": "听清 because 后的原因和 As a result 后的结果。下午下课时食堂已关门，餐盒周转慢。in short supply 对应 ran out of clean containers。"
+      },
+      {
+        "q": "What happens when a customer uses a new collection bin?",
+        "options": [
+          "The deposit is credited to a campus account.",
+          "The machine gives the customer a clean box.",
+          "A staff member checks the box immediately.",
+          "The customer receives a discount on the next meal."
+        ],
+        "correct": 0,
+        "why": "return the money to the customer's campus account 即把押金退到账户。每天清晨清箱不等于归还时就有人检查。"
+      }
+    ],
+    "words": [
+      [
+        "collection bin",
+        "回收箱"
+      ],
+      [
+        "reusable container",
+        "可重复使用的容器"
+      ],
+      [
+        "deposit",
+        "押金"
+      ],
+      [
+        "hand in",
+        "交还，交上"
+      ],
+      [
+        "run out of",
+        "用完，耗尽"
+      ]
+    ],
+    "focus": [
+      "Although most borrowers eventually brought their boxes back, many kept them for several days because their afternoon classes ended too late.",
+      "尽管大多数人最后都还了餐盒，但许多人因下午下课太晚，过了好几天才还。",
+      "Although 引出让步，主句是 many kept them for several days。because 引出延迟的原因。注意 eventually 只说明最终会还，没说明还得及时。"
+    ],
+    "speak": "Explain why the dining hall ran short of boxes and how the new system is expected to help."
+  },
+  {
+    "day": 4,
+    "kind": "conversation",
+    "title": "图书馆该把钱花在哪儿",
+    "en": "What the Library Survey Missed",
+    "tip": "把男女双方各自的判断分开记。听到不同意见后，留心两人最后同意采取的具体行动。",
+    "paras": [
+      "Have you had a chance to look at my report on the library budget? I need to send a recommendation to the student council by Friday.",
+      "I read it on the train. Your charts are clear, but I'm curious about how you found the people who answered your questions.",
+      "I stood outside the reading room for three evenings. Nearly everyone I approached agreed to take part, and most wanted more individual desks.",
+      "That makes sense. But suppose you wanted to study with a group and you knew the library had nowhere suitable. Would you go there?",
+      "Probably not. When my project team meets, we usually borrow an empty classroom. Are you saying I may have missed a whole group of students who don't use the library at present?",
+      "Exactly. The people who would benefit most from a change may be the least likely to appear in your survey.",
+      "I could send a link to everyone on the university mailing list tonight. That would give me a much larger sample.",
+      "You could, but I doubt you'd get enough replies before Friday. Why not visit the student centre at lunchtime tomorrow? Plenty of groups work there.",
+      "Good idea. I'll ask what keeps them away from the library, rather than just asking which furniture they prefer.",
+      "And keep the results separate. The council should know where each set of opinions came from.",
+      "Right. Could you cover my shift at the campus shop tomorrow? I'll take yours on Saturday in return.",
+      "Sure. Just remind the manager about the change before you leave today."
+    ],
+    "translations": [
+      "你有空看过那份关于图书馆预算的报告吗？我得在周五前向学生会提交一项建议。",
+      "我在火车上看了。图表很清楚，不过我想知道你是怎么找到这些答题者的。",
+      "我连续三个晚上站在阅览室外。几乎所有被我询问的人都愿意参加，大多数人想增加单人书桌。",
+      "这能理解。但假设你想和小组一起学习，又知道图书馆里没有合适的地方，你还会去吗？",
+      "可能不会。我的项目组开会时通常会借用一间空教室。你是说我可能漏掉了一整类目前不用图书馆的学生吗？",
+      "正是如此。最可能从改变中受益的人，恰好可能最不会出现在你的调查里。",
+      "我今晚可以通过学校邮件列表给所有人发链接。这样就能得到大得多的样本。",
+      "可以，不过我怀疑周五前能不能收集到足够的回复。为什么不明天午饭时间去学生活动中心看看呢？很多小组都在那里学习。",
+      "好主意。我会问他们为什么不去图书馆，不能只问他们喜欢什么家具。",
+      "还要把两组结果分开。学生会应该知道每组意见来自哪里。",
+      "好。你明天能替我在校园商店值班吗？作为交换，我周六替你上班。",
+      "没问题。你今天走之前记得提醒经理我们换班了。"
+    ],
+    "quiz": [
+      {
+        "q": "What is the woman preparing to do?",
+        "options": [
+          "Arrange a meeting for a project team.",
+          "Order furniture for the student centre.",
+          "Advise the council on library spending.",
+          "Apply for a job at the campus shop."
+        ],
+        "correct": 2,
+        "why": "开头的 library budget 和 send a recommendation to the student council 合起来对应向学生会提出经费使用建议。订家具超出了她的职责。"
+      },
+      {
+        "q": "What concern does the man express about the survey?",
+        "options": [
+          "It may exclude people whose needs are not being met.",
+          "It gives students too few furniture choices.",
+          "The charts make the results hard to follow.",
+          "Only a small share of those approached took part."
+        ],
+        "correct": 0,
+        "why": "男士举小组学习的例子，指出现有设施不合需求的人可能根本不来图书馆。现场应答率很高也不能证明样本有代表性。"
+      },
+      {
+        "q": "Why is the woman unlikely to rely on an email survey?",
+        "options": [
+          "The university restricts access to its mailing list.",
+          "Students have already received the same questions.",
+          "She has no way of separating the online replies.",
+          "Too few responses may arrive before the deadline."
+        ],
+        "correct": 3,
+        "why": "男士说 I doubt you'd get enough replies before Friday。关键是截止日前收不够回复，不能从邮件名单很长推断回复一定多。"
+      },
+      {
+        "q": "What does the man agree to do for the woman?",
+        "options": [
+          "Present her findings to the council.",
+          "Work in her place at the shop the next day.",
+          "Interview groups at the student centre.",
+          "Notify the manager of a timetable change."
+        ],
+        "correct": 1,
+        "why": "cover my shift 是替我值班。明天男士替女士工作，周六女士回报。通知经理则是男士请女士做的事。"
+      }
+    ],
+    "words": [
+      [
+        "recommendation",
+        "建议，推荐意见"
+      ],
+      [
+        "take part",
+        "参与"
+      ],
+      [
+        "benefit from",
+        "从中受益"
+      ],
+      [
+        "sample",
+        "样本"
+      ],
+      [
+        "cover my shift",
+        "替我值班"
+      ]
+    ],
+    "focus": [
+      "The people who would benefit most from a change may be the least likely to appear in your survey.",
+      "最能从改变中受益的人，可能恰恰最不容易出现在你的调查里。",
+      "主干是 The people may be the least likely to appear。who 引导定语从句修饰 people。most 与 least 的反差指出调查可能遗漏了谁。"
+    ],
+    "speak": "Describe the weakness in the first survey and suggest one more way to reach students who rarely visit the library."
+  },
+  {
+    "day": 9,
+    "kind": "news",
+    "title": "周末市场搬进旧车站",
+    "en": "A New Address for the Saturday Market",
+    "tip": "地点、日期和用途要配对记录，特别留心原方案为什么被放弃，以及新安排会持续多久。",
+    "paras": [
+      "An old railway station in the town of Milford welcomed hundreds of shoppers on Saturday as the weekly farmers' market opened there for the first time. The last passenger train left the station nearly twenty years ago. Its covered platform now shelters more than thirty stalls.",
+      "Traders had to leave their usual site in the town square when work began on the drains beneath it. A sports field was originally suggested as a temporary home, but it could only be reached by car.",
+      "The station, by contrast, is a short walk from several bus stops. Customers who find it difficult to carry heavy shopping can leave their bags at the former ticket office and collect them later in the day.",
+      "The market is expected to return to the square in early spring. Meanwhile, the town council is inviting residents to suggest other uses for the station once the traders move out."
+    ],
+    "translations": [
+      "上周六，米尔福德镇的旧火车站迎来了数百名购物者，每周一次的农贸市场首次在这里开市。最后一班载客列车离开这座车站已是近二十年前的事了。如今，有顶棚的站台为三十多个摊位遮风挡雨。",
+      "广场地下的排水管道开始施工，商户不得不离开原本设在镇广场的摊位。起初有人提议临时迁到一块运动场，但那里只能开车前往。",
+      "相比之下，从好几个公交站步行一小段路就能到旧车站。提着重物不方便的顾客可以把购物袋寄存在原售票处，当天晚些时候再来取。",
+      "市场预计在早春搬回广场。与此同时，镇议会正在邀请居民为商户搬离后的车站提出其他用途。"
+    ],
+    "quiz": [
+      {
+        "q": "Why did the farmers' market move out of the town square?",
+        "options": [
+          "The town wanted to attract more visitors by train.",
+          "The number of traders had grown too large.",
+          "The council had rented the square to a sports club.",
+          "Work was being carried out below the square."
+        ],
+        "correct": 3,
+        "why": "第二段的 drains beneath it 指广场下方的排水管道。施工才是搬迁原因。运动场只是被提议的临时场地。"
+      },
+      {
+        "q": "What advantage does the railway station have over the sports field?",
+        "options": [
+          "It has a large car park for traders.",
+          "It is easier to reach by public transport.",
+          "It will be available throughout the year.",
+          "It offers lower rents to local farmers."
+        ],
+        "correct": 1,
+        "why": "by contrast 标明比较。运动场只能驾车前往，旧车站靠近多个公交站。public transport 指这里的公交车，原有铁路客运早已停止。"
+      },
+      {
+        "q": "What service is available at the former ticket office?",
+        "options": [
+          "Customers can have groceries sent to their homes.",
+          "Residents can book a stall for the spring.",
+          "Shoppers can store their purchases for a few hours.",
+          "Traders can reserve places on local buses."
+        ],
+        "correct": 2,
+        "why": "leave their bags 和 collect them later in the day 构成短时寄存。顾客要自己回来取货，不能推出有人送货上门。"
+      }
+    ],
+    "words": [
+      [
+        "trader",
+        "商户，商贩"
+      ],
+      [
+        "temporary",
+        "暂时的，临时的"
+      ],
+      [
+        "by contrast",
+        "相比之下"
+      ],
+      [
+        "former",
+        "原先的，从前的"
+      ],
+      [
+        "move out",
+        "搬离，迁出"
+      ]
+    ],
+    "focus": [
+      "Customers who find it difficult to carry heavy shopping can leave their bags at the former ticket office and collect them later in the day.",
+      "不便提重物的顾客可把购物袋寄存在原售票处，当天稍后再来取。",
+      "who 限定顾客范围，从句中 it 是形式宾语，to carry heavy shopping 才是觉得困难的事。主句里 leave 和 collect 共用情态动词 can。"
+    ],
+    "speak": "Report the move of the market in three sentences, including its cause, one advantage of the station and the plan for spring."
+  },
+  {
+    "day": 11,
+    "kind": "conversation",
+    "title": "一场讲座的实时字幕",
+    "en": "Captions for the Science Evening",
+    "tip": "记录两种方案分别适合什么情境。注意听说话人最后接受的方案和附带条件。",
+    "paras": [
+      "Ben, I've just watched the recording of our last science evening. Did you notice anything odd about the words at the bottom of the screen?",
+      "You mean the captions? I spent most of Sunday correcting them before I put the video online. Did I miss something?",
+      "The online version is fine. I saw a copy of what the audience actually saw that night. Every time the speaker mentioned soil, the screen said oil.",
+      "Oh dear. The software works well in a quiet room. At the event the computer picked up every sound from the audience as well as the speaker's voice.",
+      "Could we connect the speaker's microphone directly to the computer next time? We already have a cable long enough.",
+      "That would help with the presentation. But what about the questions afterwards? We usually let people call them out from their seats.",
+      "What if the person leading the discussion repeated each question into the microphone before the speaker answered it?",
+      "That would work. It might even encourage people at the back to join in. Last time a few of them complained they could only hear the answers.",
+      "There's another thing. The next talk is on ocean currents. Can we give the software a list of technical terms in advance?",
+      "Yes, provided we get the list by Wednesday. It takes a while to enter the terms and check whether the program recognises them.",
+      "I'll request one from the speaker this afternoon. Could you try out the new arrangement in the hall on Thursday?",
+      "Certainly. I'll ask some volunteers to sit in different rows and compare the captions with what they hear."
+    ],
+    "translations": [
+      "本，我刚看了上次科学之夜的录像。你有没有注意到屏幕下方的文字有点奇怪？",
+      "你是指字幕吗？我周日花了大半天校对才把视频上传。是还有什么遗漏吗？",
+      "网上的版本没问题。我看到的是那晚观众实际看到的字幕。每次讲者说到土壤，屏幕上都显示成了石油。",
+      "糟了。这个软件在安静的房间里效果很好。可在活动现场，电脑除了收到讲者的声音，还把观众席的各种声响都收进去了。",
+      "下次能把讲者的麦克风直接连到电脑上吗？我们已经有一根足够长的线了。",
+      "这对演讲部分有帮助。不过之后的提问怎么办？我们一般让大家直接在座位上大声提问。",
+      "要不让主持讨论的人在讲者回答之前，对着麦克风重复一遍每个问题？",
+      "这倒可行。说不定还会让后排观众更愿意参与。上次有几位后排观众抱怨他们只能听见回答。",
+      "还有一件事。下一场讲座的主题是洋流。能否事先给软件输入一份专业术语表？",
+      "可以，前提是周三之前我们能拿到词表。输入术语，再检查程序能否识别，需要一些时间。",
+      "我今天下午就找讲者要一份。你能周四在礼堂测试一下新的安排吗？",
+      "当然。我会请一些志愿者坐在不同排，把字幕与听到的内容对照一下。"
+    ],
+    "quiz": [
+      {
+        "q": "What problem has the woman discovered?",
+        "options": [
+          "The live captions changed the meaning of a key word.",
+          "A video was posted without permission.",
+          "The recorded talk had no sound at all.",
+          "Several lines were missing from the corrected video."
+        ],
+        "correct": 0,
+        "why": "女士明确说网上版本正常。问题发生在现场，字幕把 soil 听成 oil，改变了关键词的意思。"
+      },
+      {
+        "q": "What does the man think contributed to the problem?",
+        "options": [
+          "The speaker stood too far from the audience.",
+          "The internet connection was unreliable.",
+          "The computer also received background noise.",
+          "The cable was too short for the hall."
+        ],
+        "correct": 2,
+        "why": "picked up every sound from the audience 对应 received background noise。已有的线够长，不能把连线建议误听成线太短。"
+      },
+      {
+        "q": "What do the speakers agree to do during the discussion?",
+        "options": [
+          "Invite people to submit questions in writing.",
+          "Have the host repeat questions into the microphone.",
+          "Move the audience closer to the front.",
+          "Display written answers on a separate screen."
+        ],
+        "correct": 1,
+        "why": "女士提出由主持人重复问题，男士回应 That would work。主持人重述的是问题，并非把回答打到另一块屏幕上。"
+      },
+      {
+        "q": "What does the woman offer to do that afternoon?",
+        "options": [
+          "Check the captions against a recording.",
+          "Arrange seats for the volunteers.",
+          "Test the equipment in the hall.",
+          "Ask the next speaker for a vocabulary list."
+        ],
+        "correct": 3,
+        "why": "I'll request one 里的 one 指 technical terms 的清单。周四测试设备是男士接受的任务，需要分清时间和人物。"
+      }
+    ],
+    "words": [
+      [
+        "caption",
+        "字幕，画面说明"
+      ],
+      [
+        "pick up",
+        "接收到，拾取声音"
+      ],
+      [
+        "join in",
+        "参与，加入活动"
+      ],
+      [
+        "technical term",
+        "专业术语"
+      ],
+      [
+        "try out",
+        "试用，检验"
+      ]
+    ],
+    "focus": [
+      "What if the person leading the discussion repeated each question into the microphone before the speaker answered it?",
+      "让主持讨论的人在讲者回答前对着麦克风重复每个问题，怎么样？",
+      "What if 引出试探性建议，这里的过去式 repeated 表示假设。leading the discussion 修饰 person，before 引出两个动作的先后顺序。"
+    ],
+    "speak": "Outline two changes the organisers will make and explain how each one might help the audience."
+  },
+  {
+    "day": 16,
+    "kind": "talk",
+    "title": "博物馆里的一只旧木碗",
+    "en": "When an Object Has More Than One Story",
+    "tip": "讲述者常用一个具体物件说明抽象观点。试着把起因、转折和最后的建议各记成一个短语。",
+    "paras": [
+      "When I joined a small history museum, my first task was to rewrite the labels in the kitchen gallery. I thought I knew exactly what was wrong with them. They were full of long words and dates, and some were printed in letters so small that visitors had to bend down to read them.",
+      "I chose a wooden bowl as my starting point. In larger print, I explained when it was made and how the wood had been treated. The new label was easy to read. Yet most people still walked past without a second glance.",
+      "Then one afternoon a visitor pointed to a pale line across the bottom of the bowl. Her grandmother, she told me, had owned a similar one. Whenever the wood began to split, a neighbour would repair it in exchange for a loaf of bread.",
+      "We had no evidence that our bowl had been repaired in precisely that way. So instead of presenting her account as a fact about this particular bowl, we printed it beside a photograph of the mark and made clear whose memory it was.",
+      "People began looking closely at the object. Some discussed things their own families had repaired. Others wondered why a bowl that was probably cheap to buy had been worth so much trouble.",
+      "These days, before I write a label, I ask myself what detail a visitor might notice and what question it might raise. Clear language matters, of course. But first we have to give people a reason to look."
+    ],
+    "translations": [
+      "我刚到一家小型历史博物馆工作时，第一项任务是重写厨房展区的说明牌。我以为自己很清楚问题在哪儿。说明里全是长单词和年代，有的字小到参观者得弯下腰才能看清。",
+      "我决定先从一只木碗入手。我用较大的字说明木碗的制作年代和木材的处理方法。新说明很容易读懂，但大多数人仍然匆匆路过，不愿多看一眼。",
+      "一天下午，一位参观者指了指碗底的一道浅色痕迹。她告诉我，她祖母也有一只类似的碗。每当木头开始开裂，一位邻居就会来帮忙修补，换回一条面包。",
+      "我们没有证据表明馆藏的这只碗就是这样修补的。因此，我们没有把她的叙述当作这只碗的确切经历，而是把它印在那道痕迹的照片旁，并注明这是谁的回忆。",
+      "人们开始仔细观察这件展品。有些人聊起自己家里修过的东西，还有人好奇，一只买来可能很便宜的碗为什么值得费这么大劲去修。",
+      "如今，每次写说明牌之前，我都会问自己，参观者可能注意到什么细节，这又会引出什么问题。语言清楚当然重要，但我们首先要给人们一个愿意观察的理由。"
+    ],
+    "quiz": [
+      {
+        "q": "What did the speaker initially expect to achieve by changing the labels?",
+        "options": [
+          "Reduce the cost of printing exhibition materials.",
+          "Provide a complete history of each family.",
+          "Make information about the exhibits more accessible.",
+          "Create space for additional kitchen equipment."
+        ],
+        "correct": 2,
+        "why": "开头提到生词多、字号小，后来改用较大的字。more accessible 在这里指更容易阅读和理解，与降低印刷成本无关。"
+      },
+      {
+        "q": "Why did the museum identify the source of the story about the bowl?",
+        "options": [
+          "It wanted to thank a donor for a valuable gift.",
+          "It hoped to find the neighbour who repaired the bowl.",
+          "It needed permission to publish an old photograph.",
+          "It could not confirm that the story applied to its own exhibit."
+        ],
+        "correct": 3,
+        "why": "讲述者强调 no evidence，来访者祖母的木碗与展品相似，却不是同一只。标明来源可以把个人回忆与展品史实区分开。"
+      },
+      {
+        "q": "What lesson did the speaker learn from the experience?",
+        "options": [
+          "A detail that arouses curiosity can draw people to an exhibit.",
+          "Visitors prefer photographs to original objects.",
+          "Technical descriptions should be removed from every label.",
+          "The price of an object determines its historical importance."
+        ],
+        "correct": 0,
+        "why": "结尾用 what detail 和 what question 总结经验。给人观察的理由就是激发好奇心。讲述者仍肯定清楚说明的重要性，排除一概删除技术说明的选项。"
+      }
+    ],
+    "words": [
+      [
+        "gallery",
+        "展厅，展区"
+      ],
+      [
+        "without a second glance",
+        "看一眼就走，毫不留意"
+      ],
+      [
+        "in exchange for",
+        "作为对某物的交换"
+      ],
+      [
+        "account",
+        "叙述，说法"
+      ],
+      [
+        "raise a question",
+        "引出问题"
+      ]
+    ],
+    "focus": [
+      "So instead of presenting her account as a fact about this particular bowl, we printed it beside a photograph of the mark and made clear whose memory it was.",
+      "于是，我们没有把这段叙述当作这只碗的史实，而是把它印在痕迹的照片旁，并注明这是谁的回忆。",
+      "instead of 后接动名词，表示未采取的做法。主句中 printed 和 made 并列。whose memory it was 是间接疑问句，使用陈述语序。"
+    ],
+    "speak": "Choose an everyday object and suggest a detail that might make a museum visitor curious about its history."
+  },
+  {
+    "day": 18,
+    "kind": "conversation",
+    "title": "一份不按比例绘制的地图",
+    "en": "Designing a Map for Visitors",
+    "tip": "区分委托方的要求与设计者自己的选择。人物提到旧方案时，别把被否定的理由记成最终决定。",
+    "paras": [
+      "How did the meeting with the hotel manager go? Last time we spoke, you were worried he might turn down your design.",
+      "He liked the drawings of the old buildings, but he wanted to know why I'd made the streets near the harbour look much wider than they really are.",
+      "Was that a mistake? I remember you saying the measurements on the original plan were hard to read.",
+      "No, I did it on purpose. There are six small restaurants along that stretch. If I'd kept everything to scale, their names would have been on top of one another.",
+      "I see. After all, guests will use the map to explore the area on foot. They won't be measuring the distance between buildings.",
+      "True, but they do want to know how long a walk will take. So I've added a few walking times, all measured from the hotel entrance.",
+      "That sounds useful. Have you considered putting the map online? The hotel could send it to guests when they book a room.",
+      "The manager suggested that too. My present agreement only covers printed copies. I'm happy to discuss a separate fee for an electronic version once the paper one is finished.",
+      "When do you expect to finish? I thought you were due to start a new job at the design studio next week.",
+      "I am. That's why I'd like someone to try the route to the harbour this weekend. I know it so well that I might have left out an important turning.",
+      "My cousin has just arrived in town. I'll ask her to follow the map tomorrow and make a note of any places where she gets confused.",
+      "Perfect. A fresh pair of eyes is exactly what I need."
+    ],
+    "translations": [
+      "你跟酒店经理谈得怎么样？上回我们聊天时，你还担心他会否决你的设计。",
+      "他喜欢那些老建筑的图画，不过想知道为什么我把港口附近的街道画得比实际宽那么多。",
+      "是画错了吗？我记得你说过，原图上的尺寸标注很难看清。",
+      "没有，是我故意这样画的。那段路上有六家小餐馆。如果全都按比例绘制，店名就会叠在一起。",
+      "明白了。毕竟客人是要用这张地图步行探索周围一带，又不会去量建筑物之间的距离。",
+      "没错，不过他们确实想知道走一趟需要多长时间。所以我加上了几处步行用时，起点全都是酒店入口。",
+      "听起来挺实用。考虑过把地图放到网上吗？客人订房时，酒店就可以把地图发给他们。",
+      "经理也这么提过。我现在的合同只包括印刷版。纸质版完成后，我很愿意另谈电子版的费用。",
+      "你预计什么时候完工？我以为你下周就要到设计工作室上班了。",
+      "是的。所以我想请个人这周末试走一下去港口的路线。我太熟悉这条路了，可能漏掉了一个重要的转弯。",
+      "我表妹刚到这里。我会请她明天照着地图走一遍，记下让她弄不清方向的地方。",
+      "太好了。我正需要一个能从新角度看问题的人。"
+    ],
+    "quiz": [
+      {
+        "q": "Why did the man make some streets look wider on the map?",
+        "options": [
+          "The manager asked him to draw attention to the harbour.",
+          "He could not read the original measurements.",
+          "He wanted to suggest a less crowded route.",
+          "He needed room to display the restaurant names clearly."
+        ],
+        "correct": 3,
+        "why": "男士强调 on purpose，接着用假设说明按比例画会让餐馆名称重叠。原图标注难读是女士猜测的原因，已被否定。"
+      },
+      {
+        "q": "What extra information has the man included?",
+        "options": [
+          "The distance between neighbouring restaurants.",
+          "The opening hours of the hotel entrance.",
+          "The time needed to walk from the hotel to certain places.",
+          "The number of rooms available at the hotel."
+        ],
+        "correct": 2,
+        "why": "a few walking times 表示到若干地点的步行用时。all measured from the hotel entrance 说明统一起点，别把时间听成距离。"
+      },
+      {
+        "q": "What does the man say about an electronic map?",
+        "options": [
+          "He would negotiate an additional payment for it.",
+          "It is included in his current agreement.",
+          "The hotel has already sent it to guests.",
+          "He plans to offer it free to the design studio."
+        ],
+        "correct": 0,
+        "why": "现有合同只涵盖印刷品。discuss a separate fee 是另谈费用，和 negotiate an additional payment 同义。"
+      },
+      {
+        "q": "Why might the woman's cousin be particularly helpful?",
+        "options": [
+          "She has experience drawing street maps.",
+          "She is unfamiliar with the area.",
+          "She works at the hotel reception desk.",
+          "She knows all the local restaurant owners."
+        ],
+        "correct": 1,
+        "why": "表妹刚到当地，正好可以检验陌生人能否看懂路线。a fresh pair of eyes 指能带来新视角的人，并非专业绘图人员。"
+      }
+    ],
+    "words": [
+      [
+        "turn down",
+        "拒绝，否决"
+      ],
+      [
+        "on purpose",
+        "故意地"
+      ],
+      [
+        "to scale",
+        "按比例，依比例尺"
+      ],
+      [
+        "leave out",
+        "漏掉，省略"
+      ],
+      [
+        "a fresh pair of eyes",
+        "新的观察视角，能带来新视角的人"
+      ]
+    ],
+    "focus": [
+      "If I'd kept everything to scale, their names would have been on top of one another.",
+      "假如我当时把所有东西都按比例画，店名就会相互重叠。",
+      "I'd kept 是 I had kept 的缩写。If 加过去完成时，主句用 would have been，表达与过去事实相反的假设。由此推断他实际调整了比例。"
+    ],
+    "speak": "Explain the two choices the designer made to help hotel guests and suggest a way to test the map."
+  },
+  {
+    "day": 23,
+    "kind": "talk",
+    "title": "街角的野花该怎么数",
+    "en": "Counting Flowers on the Way to Work",
+    "tip": "先判断讲述者在解释现象、评价方法，还是布置任务。笔记中保留表示可能性和限制条件的词。",
+    "paras": [
+      "If you walk to work along the same street every morning, you may be just the person our local nature club is looking for. You don't need to be able to name every plant. In fact, for our next project we want you to recognise just three common wild flowers.",
+      "Last spring we invited people to send us pictures of the first flowers they saw. Within weeks, our online map was covered with bright dots. Each dot stood for one sighting. At first glance, it looked as though flowers appeared much earlier near the river than in the rest of town.",
+      "Then we noticed something else. The riverside path is a popular place for a weekend walk. Far more people visited it with a camera than walked through the streets behind the station. An early flower in a quiet street might have gone unnoticed for days.",
+      "This year each volunteer will choose a short section of pavement on a familiar route. Every Monday morning, please spend five minutes looking for the three flowers shown on our website. Send us a report even if you see none of them.",
+      "A blank space on a map could mean that nobody looked there. A report of no flowers tells us that somebody did look and found nothing. That distinction will help us compare different parts of town more fairly.",
+      "So, before you set off for work next Monday, take a look at the pictures and choose your patch. We'd especially welcome reports from the streets around the station."
+    ],
+    "translations": [
+      "如果每天早上你都沿着同一条街步行上班，那么你可能正是我们本地自然社团要找的人。你不需要说出每种植物的名字。其实，下一个项目只需要你认出三种常见野花。",
+      "去年春天，我们邀请大家把第一次见到的花拍下来发给我们。几周后，线上地图就布满了亮点。每个亮点表示一次观测记录。乍一看，沿河地区的花好像比镇上其他地方开得早得多。",
+      "后来我们注意到了另一点。河边小道是周末散步的热门去处。带相机去河边的人比走过车站后面那些街道的人多得多。在一条冷清的街道上，一朵早开的花可能好几天都没被人发现。",
+      "今年，每名志愿者要在熟悉的路线上选一小段人行道。请在每周一早上花五分钟寻找网站展示的那三种花。即使一种都没看到，也请提交记录。",
+      "地图上有一块空白，可能只是因为没人去那里看过。一份记录说没看到花，就表示确实有人去看过，只是没发现花。这一区别能帮助我们更公平地比较镇上的不同区域。",
+      "因此，下周一动身去上班前，请先看看图片，选好你要观察的小区域。我们尤其欢迎来自车站周围街道的记录。"
+    ],
+    "quiz": [
+      {
+        "q": "What might explain the pattern on last year's map?",
+        "options": [
+          "Some areas were observed much more often than others.",
+          "The riverside soil contained a special kind of plant food.",
+          "The club refused to accept pictures taken on weekdays.",
+          "The station area had recently lost most of its plants."
+        ],
+        "correct": 0,
+        "why": "热门河边步道上的观察者更多，安静街道早开的花可能没被发现。听到 might 时要保留不确定性，地图未必反映真实花期。"
+      },
+      {
+        "q": "What are volunteers asked to do this year?",
+        "options": [
+          "Photograph every unfamiliar plant they encounter.",
+          "Walk along a different street each weekend.",
+          "Spend five minutes on a chosen stretch of their regular route each Monday.",
+          "Visit the river and the station on the same morning."
+        ],
+        "correct": 2,
+        "why": "定位 This year 后的三个要素。固定的一段日常路线、周一早上、五分钟。要找的是指定的三种花，不是每一种陌生植物。"
+      },
+      {
+        "q": "Why does the speaker value a report that lists no flowers?",
+        "options": [
+          "It proves the street is unsuitable for growing plants.",
+          "It confirms that someone actually checked the location.",
+          "It allows the club to remove that street from the map.",
+          "It helps volunteers learn the names of rare flowers."
+        ],
+        "correct": 1,
+        "why": "地图空白可能代表无人观察，零发现报告则证明有人找过。一次没看到花不等于当地不适宜植物生长。"
+      }
+    ],
+    "words": [
+      [
+        "at first glance",
+        "乍一看"
+      ],
+      [
+        "go unnoticed",
+        "未被注意到"
+      ],
+      [
+        "pavement",
+        "人行道"
+      ],
+      [
+        "distinction",
+        "区别，差别"
+      ],
+      [
+        "set off",
+        "出发，动身"
+      ]
+    ],
+    "focus": [
+      "A report of no flowers tells us that somebody did look and found nothing.",
+      "一份没看到花的记录表明，确实有人观察过，只是没有发现花。",
+      "主语是 A report，of no flowers 说明记录内容。that 引出宾语从句，did look 用助动词 did 强调确实看过，与根本没观察形成区别。"
+    ],
+    "speak": "Explain the difference between missing information and a report of zero flowers, then give another example from daily life."
+  },
+  {
+    "day": 25,
+    "kind": "talk",
+    "title": "少跑一趟的配送难题",
+    "en": "The Cost of a Free Delivery",
+    "tip": "注意比较前后分别在计算什么。记下改动的代价、受益方和仍然保留的例外。",
+    "paras": [
+      "My sister and I run a small bakery. Two years ago we introduced free delivery to homes within walking distance. People loved the service, and by the end of the first month we were selling more bread than ever. Yet when we went through the accounts, we found that our profit had actually fallen.",
+      "At first we blamed the rising price of flour. Then one rainy Tuesday I delivered a loaf to an apartment building, walked back to the shop and immediately received another order from the very same building.",
+      "Each walk took only a few minutes. What we had failed to consider was the amount of work that stopped whenever one of us left the kitchen. On busy afternoons we had to pay an assistant to stay late and finish packing the next day's orders.",
+      "We considered charging for every trip. Instead, we began offering two delivery periods a day, one before lunch and one in the evening. Customers who were willing to wait a little longer could still have their bread delivered free of charge.",
+      "We expected complaints. To our surprise, several regular customers said they preferred knowing roughly when to expect us. A few still needed bread at a particular hour, so we arranged for a local bicycle service to handle those orders at the customer's expense.",
+      "We now sell slightly less bread than we did at the height of the original offer. But our assistant rarely needs to work extra hours, and the business earns more from each loaf we sell."
+    ],
+    "translations": [
+      "我和姐姐经营着一家小面包店。两年前，我们开始为步行可达的住户免费送货。人们很喜欢这项服务，第一个月结束时，面包销量创下新高。可是核对账目时，我们却发现利润下降了。",
+      "起初我们把原因归结为面粉涨价。后来在一个下雨的周二，我给一栋公寓楼送去一条面包，走回店里，马上又接到同一栋楼的订单。",
+      "每次步行只要几分钟。我们没有考虑到的是，每当有一个人离开厨房，就会有多少工作停下来。下午忙的时候，我们得付钱请助手加班，把第二天的订单打包完。",
+      "我们考虑过每趟都收费。最后我们改为每天安排两个送货时段，一个在午饭前，另一个在晚上。愿意多等一会儿的顾客依然可以享受免费送货。",
+      "我们原以为会有人抱怨。没想到几位老顾客说，他们更喜欢能大致知道我们什么时候来。少数人仍需要在指定时间收到面包，于是我们请当地一家自行车配送公司处理这些订单，费用由顾客承担。",
+      "现在我们的销量比刚推出免费配送时的最高销量略低。不过，助手很少需要加班了，而且我们每卖出一条面包能赚到的钱也更多了。"
+    ],
+    "quiz": [
+      {
+        "q": "What puzzled the speaker after the first month of free delivery?",
+        "options": [
+          "Customers complained despite a drop in prices.",
+          "The shop earned less profit despite record sales.",
+          "The number of orders fell as the shop became better known.",
+          "The cost of flour dropped while the price of bread rose."
+        ],
+        "correct": 1,
+        "why": "开头 selling more bread than ever 和 profit had actually fallen 被 Yet 连接。销量创新高，利润却下降了，关键是分清销量和利润。"
+      },
+      {
+        "q": "What extra cost had the bakery owners overlooked?",
+        "options": [
+          "Replacing equipment damaged by the rain.",
+          "Buying a bicycle for short trips.",
+          "Renting more space to store flour.",
+          "Paying for work left unfinished during deliveries."
+        ],
+        "correct": 3,
+        "why": "频繁外出打断店内工作，助手需要加班完成打包。面粉涨价是最早的猜测，随后作者才说出被忽略的人工成本。"
+      },
+      {
+        "q": "Why did some regular customers welcome the new arrangement?",
+        "options": [
+          "They could order smaller quantities of bread.",
+          "They were offered lower prices in the evening.",
+          "They had a better idea of when their bread would arrive.",
+          "They could select any hour without paying extra."
+        ],
+        "correct": 2,
+        "why": "knowing roughly when to expect us 等于能估计送达时间。roughly 表示大致，指定准确时间的配送仍需额外付费。"
+      },
+      {
+        "q": "What does the speaker say about the bakery today?",
+        "options": [
+          "It earns more on each loaf despite a slight decline in sales.",
+          "Its sales have risen above the previous record.",
+          "Its assistant now makes both daily delivery rounds.",
+          "It has stopped accepting orders for specific times."
+        ],
+        "correct": 0,
+        "why": "结尾将销量与原活动高峰作比较。销量稍低，每条面包的收益却更高。原文没有说助手负责配送，也没有说取消了指定时间的订单。"
+      }
+    ],
+    "words": [
+      [
+        "go through the accounts",
+        "核对账目"
+      ],
+      [
+        "profit",
+        "利润"
+      ],
+      [
+        "free delivery",
+        "免费配送"
+      ],
+      [
+        "at the customer's expense",
+        "由顾客承担费用"
+      ],
+      [
+        "at the height of",
+        "在……的高峰期"
+      ]
+    ],
+    "focus": [
+      "What we had failed to consider was the amount of work that stopped whenever one of us left the kitchen.",
+      "我们未曾考虑的是，每当有一个人离开厨房时，会有多少工作停下来。",
+      "What 引导主语从句，was 后接表语 the amount of work。that 修饰 work，whenever 引导时间状语从句，强调每次外出都会打断工作。"
+    ],
+    "speak": "Explain how the bakery improved its earnings and describe a possible disadvantage of the new arrangement for customers."
+  }
+]

@@ -1,0 +1,70 @@
+[
+  {
+    "day":7,"kind":"write","title":"提出校园建议与介绍社区书房","en":"Making Room for Quiet Study",
+    "tip":"用一个具体场景说明需求，再提出可执行的改进办法。",
+    "prompt":"Your university is collecting suggestions on how to make better use of campus space. Write a proposal for a change that would benefit students. Explain the problem and how your proposal would work.",
+    "model":[
+      "I suggest opening two unused classrooms for quiet study in the evening. During the weeks before examinations, the library is so crowded that some students spend more time looking for a seat than reviewing their notes.",
+      "The university could begin with a four-week trial in the building next to the dining hall. Students could check the room schedule on their phones and walk in without making a reservation. To keep noise down, anyone who needs to discuss a project could use the common room across the hall. A student volunteer could record how many seats are occupied at eight each evening.",
+      "At the end of the trial, the university would have enough information to decide whether to extend the opening hours. This small change would give students a reliable place to work without requiring a new building."
+    ],
+    "checks":["开头明确提出一项空间改造建议","用具体场景说明受益人以及现有困难","交代如何试行、如何判断效果"],
+    "cn":"近几年，一些城市把闲置的小商店改造成社区书房。书房通常建在居民步行就能到达的地方，读者可以凭借书证免费借阅图书。考虑到许多人白天要上班，部分书房还延长了晚间开放时间。这里除了提供安静的阅读空间，还会定期举办面向儿童的故事会。居民也可以提出购书建议，让书架上的书更加符合社区的实际需要。有的书房还允许读者在网上提前预约座位。",
+    "ref":"In recent years, some cities have turned vacant shops into community reading rooms. These rooms are usually within walking distance of local residents, who can borrow books free of charge with a library card. Since many people work during the day, some reading rooms now stay open later in the evening. Besides providing a quiet place to read, they regularly hold storytelling sessions for children. Residents can also suggest books to buy so that the collections better meet the needs of the community. Some reading rooms also allow readers to reserve seats online in advance.",
+    "tips":["把“改造成”译为 turn A into B，注意空置的 vacant。","“步行就能到达”可用 within walking distance of，不必逐字硬译。","用 since 引出延时开放的原因，用 so that 引出征集建议的目的。"],
+    "words":[["make a reservation","提前预约"],["be occupied","被占用"],["within walking distance","在步行可达的距离内"],["free of charge","免费"],["meet the needs of","满足……的需求"]],
+    "focus":["During the weeks before examinations, the library is so crowded that some students spend more time looking for a seat than reviewing their notes.","考前几周图书馆拥挤不堪，有些学生找座位的时间比复习笔记还长。","so ... that 引出结果。more time 后用两个并列的动名词短语作比较，than 后省略了重复成分。"],
+    "speak":"Which room on your campus would you change, and how would you test your idea?"
+  },
+  {
+    "day":14,"kind":"write","title":"讨论志愿服务与介绍传统工艺","en":"Should Volunteering Be Required?",
+    "tip":"先表明观点，再回应反方最有力的理由。让例子说明因果关系。",
+    "prompt":"Some universities require students to complete a certain number of hours of community service before graduation. Write an essay giving your view on this practice. Support your position with reasons and an example.",
+    "model":[
+      "Community service can teach students things they would never learn in a classroom. However, I doubt that counting hours is the best way to encourage students to take part.",
+      "A compulsory programme does have one advantage. It introduces students to local projects they might otherwise overlook. Yet a fixed target can also reward the wrong behaviour. A friend of mine designed a simple map that helped older visitors find their way around a hospital. The design took her only one afternoon, although patients continued to use it for months. Under an hourly system, her contribution would receive little recognition.",
+      "Universities should offer a wide range of projects and ask students to explain what they achieved. A short report from the organisation they worked with could help teachers judge the value of their work more fairly."
+    ],
+    "checks":["明确支持或反对规定服务时长","承认另一种观点的合理部分","用例子和理由支持自己的结论并提出替代方案"],
+    "cn":"在中国，剪纸是一种常见的民间艺术。过去，每逢春节，人们常把红纸剪成花鸟等图案，贴在窗户上，表达对美好生活的向往。不同地区的剪纸作品在风格上各有特色。如今，一些学校邀请当地艺人走进课堂，教学生使用简单的工具创作自己的作品。通过亲手尝试，年轻人能够更好地理解这项传统技艺所包含的文化意义。他们还可以把自己的剪纸作品带回家，送给家人和朋友。",
+    "ref":"Paper cutting is a popular form of folk art in China. In the past, during the Spring Festival, people often cut red paper into the shapes of flowers and birds and put them on windows to express their hopes for a better life. The style of paper cutting varies from region to region. Today, some schools invite local artists into classrooms to teach students how to create their own works with simple tools. By trying it themselves, young people can better understand the cultural significance of this traditional craft. They can also take their paper cuttings home as gifts for family and friends.",
+    "tips":["“民间艺术”可译为 folk art，剪纸作整体概念时谓语用单数。","“剪、贴、表达”前两个动作用 and 并列，最后一个用不定式表目的。","用 vary from region to region 表示地区差异，by doing 表示方式。"],
+    "words":[["compulsory","必须参加的，强制的"],["overlook","忽略，未留意"],["receive recognition","得到认可"],["vary from region to region","因地区而异"],["cultural significance","文化意义"]],
+    "focus":["It introduces students to local projects they might otherwise overlook.","它让学生接触到原本可能会忽略的本地项目。","projects 后省略作宾语的关系代词 that。otherwise 表示如果没有这项安排，说明前文提到的优势。"],
+    "speak":"Describe a useful contribution that cannot be measured by counting hours."
+  },
+  {
+    "day":21,"kind":"write","title":"说明图表变化与介绍绿色出行","en":"How Students Get to Class",
+    "tip":"区分百分比和百分点。先描述数据，再解释可能原因，避免把猜测写成事实。",
+    "prompt":"In an imaginary campus survey, the shares of students walking, cycling and taking a bus to class were 50%, 20% and 30% in 2022. In 2025 the figures were 40%, 35% and 25%. Describe the changes and discuss one possible explanation.",
+    "model":[
+      "The survey shows a clear shift towards cycling between 2022 and 2025. The proportion of students travelling to class by bicycle rose from 20 percent to 35 percent, an increase of fifteen percentage points. Walking remained the most common choice, although its share fell from half of all students to two fifths. Bus travel also declined slightly.",
+      "One possible explanation is that cycling has become more convenient. If students can borrow a bicycle near their accommodation and return it outside a lecture hall, they may prefer riding to waiting for a bus. Those who used to walk may also welcome the chance to save time.",
+      "The figures alone cannot tell us why students changed their habits. A follow-up survey about journey times and bicycle access would help the university decide where to invest next."
+    ],
+    "checks":["准确描述三种出行方式的变化及排序","至少一次正确使用 from ... to ... 或 percentage points","明确区分观察结果和可能的解释"],
+    "cn":"在不少中国城市，骑自行车已经成为短途出行的一种方便选择。人们用手机扫描车上的二维码，就可以租用一辆共享单车。为了让骑车更加安全，一些城市在地铁站附近增设了自行车道，并划出了专门的停车区域。对于住处离车站还有一段距离的乘客来说，骑车既能节省时间，也有助于减少对私家车的依赖。与此同时，使用者也应当遵守交通规则，把车停在指定地点。",
+    "ref":"In many Chinese cities, cycling has become a convenient option for short trips. People can rent a shared bicycle by scanning the QR code on it with a mobile phone. To make cycling safer, some cities have added bicycle lanes near underground stations and set aside special parking areas. For passengers who live some distance from a station, cycling can save time and help reduce their dependence on private cars. Users should also follow traffic rules and leave their bicycles in designated areas.",
+    "tips":["把短途出行处理为 short trips，用 cycling 作主语。","“通过扫码”可用 by scanning the QR code。","“划出”可译作 set aside。who 引导定语从句修饰 passengers。"],
+    "words":[["proportion","比例，部分"],["percentage points","百分点"],["decline slightly","略有下降"],["designated areas","指定区域"],["dependence on","对……的依赖"]],
+    "focus":["Walking remained the most common choice, although its share fell from half of all students to two fifths.","尽管步行的比例从全体学生的一半降至五分之二，步行仍是最常见的选择。","主句用 remained 加表语描述排名，although 引导让步从句。两个分数由 from ... to ... 连接。"],
+    "speak":"What might persuade you to change the way you travel to work or class?"
+  },
+  {
+    "day":28,"kind":"write","title":"用实例论证与介绍数字化保护","en":"Checking Information Before Sharing",
+    "tip":"把笼统的建议写成可以执行的步骤，用一个反例说明忽略步骤的后果。",
+    "prompt":"Your student newspaper is asking for contributions on responsible use of online information. Write an article explaining why students should check a message before sharing it and suggest practical ways to do so.",
+    "model":[
+      "A message can reach an entire class in seconds, but correcting a mistake often takes much longer. Before forwarding information, students should check both its source and its date.",
+      "Last month, a classmate found a notice saying that applications for a summer course would close on Friday. Several students immediately began to prepare their documents. Only when someone opened the original notice did we realise that it referred to the previous year. The new deadline was still a month away.",
+      "Two simple habits could have prevented the confusion. First, look for the announcement on the website of the organisation responsible for the event. Second, include a link to the original page when passing the news on. This allows readers to see the full context and check for any later changes themselves."
+    ],
+    "checks":["说明核实信息的必要性","用一个具体情境展示误传的影响","提出两项能立即实行的做法，并说明作用"],
+    "cn":"为了让更多人了解中国的历史文化，许多博物馆开始利用数字技术展示馆藏。观众即使不出家门，也能通过网络仔细观察文物的细节。有些展览还配有简短的语音介绍，帮助观众了解每件展品背后的故事。数字化工作为研究人员提供了便利，也让居住在偏远地区的学生有机会接触到丰富的文化资源。当然，参观实体博物馆仍然能给人带来独特的体验。",
+    "ref":"To help more people learn about Chinese history and culture, many museums have begun using digital technology to display their collections. Visitors can examine objects in detail online without leaving home. Some exhibitions also offer short audio guides that help visitors discover the story behind each object. The work of making these collections available in digital form has made research easier and given students in remote areas access to a wealth of cultural resources. Of course, visiting a museum in person still offers a unique experience.",
+    "tips":["先处理目的状语 To help ...，主语是 many museums。","“即使不出家门”可简化为 without leaving home。","用 give somebody access to 表达“让某人有机会接触到”，与 made research easier 并列。"],
+    "words":[["forward a message","转发一条消息"],["refer to","指的是，涉及"],["prevent confusion","避免混乱"],["in detail","详细地"],["have access to","能够接触或使用"]],
+    "focus":["Only when someone opened the original notice did we realise that it referred to the previous year.","直到有人打开原始通知，我们才意识到它指的是上一年。","Only 加时间状语从句置于句首，主句部分倒装，助动词 did 位于主语 we 前。when 从句本身不倒装。"],
+    "speak":"How would you check whether an online announcement was still valid?"
+  }
+]

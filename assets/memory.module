@@ -1,0 +1,60 @@
+/* 逐卡记忆模型。输入全是时间戳；FSRS 状态里的两个日期序列化后同样可用。 */
+(function(lib){
+  'use strict';
+  const DAY=86400000, choices=[85,90,95], cache=new Map();
+  const scheduler=target=>{
+    if(!choices.includes(target))target=90;
+    if(!cache.has(target))cache.set(target,lib.fsrs({request_retention:target/100,enable_fuzz:false,enable_short_term:true,
+      learning_steps:['1m','10m'],relearning_steps:['10m'],maximum_interval:365}));
+    return cache.get(target);
+  };
+  function valid(r){
+    const m=r?.fs;
+    return !!m && m.last_review!=null && m.due!=null && [1,2,3].includes(m.state) && Number.isFinite(m.stability) && m.stability>0 &&
+      m.stability<1e6 && m.difficulty>=1 && m.difficulty<=10 && Number.isFinite(+new Date(m.last_review)) && Number.isFinite(+new Date(m.due)) &&
+      Number.isInteger(m.reps) && m.reps>=1 && Number.isInteger(m.learning_steps);
+  }
+  function due(r){
+    if(!r)return Infinity;
+    if(valid(r))return +new Date(r.fs.due);
+    if(Number.isFinite(r.at))return r.at;
+    const old=+new Date(String(r.d)+'T00:00:00');
+    return Number.isFinite(old)?old:0;
+  }
+  function chance(r,at){
+    if(!valid(r))return null;
+    return scheduler(90).model.forgettingCurve(r.fs, Math.max(0,at-(+new Date(r.fs.last_review)))/DAY);
+  }
+  function grade(r,g,now,target){
+    const prior=valid(r), model=scheduler(target);
+    const date=new Date(now), card=prior?{...r.fs,due:new Date(r.fs.due),last_review:new Date(r.fs.last_review)}:lib.createEmptyCard(date);
+    const next=model.next(card,date,g+1).card;
+    const at=+next.due;
+    const b=g===0?0:next.state===2&&next.stability>=14?4:next.state===2?2:1;
+    const log=Array.isArray(r?.log)?r.log.slice(-23):[];
+    // 只记满 24 小时的到期回忆。同一天的补练不会抬高这个比率。
+    const delayed=prior&&now>=due(r)&&now-card.last_review.getTime()>=DAY;
+    log.push([now,g,delayed?1:0]);
+    return {fs:next,at,t:now,b,log,mark:g,failures:(Number(r?.failures)||0)+(g===0?1:0),
+      newAt:r?.newAt||(r?0:now),target:target||90};
+  }
+  function order(a,b,now){
+    const rank=r=>!valid(r)?(r?.b===0?-1:1):r.fs.state===2?2:0;
+    const p=rank(a)-rank(b);if(p)return p;
+    const ra=chance(a,now),rb=chance(b,now);
+    return ra!==null&&rb!==null&&ra!==rb?ra-rb:due(a)-due(b);
+  }
+  function dueText(ms){
+    if(ms<=0)return '现在';
+    if(ms<3600000)return Math.ceil(ms/60000)+' 分钟';
+    if(ms<DAY)return Math.round(ms/360000)/10+' 小时';
+    return Math.max(1,Math.round(ms/DAY))+' 天';
+  }
+  function retarget(r,target,now){
+    if(!valid(r)||r.fs.state!==2||due(r)<=now||r.target===target)return r;
+    const n=Math.max(1,Math.min(365,scheduler(target).model.nextInterval(r.fs,target/100)));
+    const d=new Date(r.fs.last_review);d.setDate(d.getDate()+n);
+    return {...r,fs:{...r.fs,scheduled_days:n,due:d},at:+d,t:now,target};
+  }
+  window.StudyMemory={valid,grade,order,chance,due,dueText,retarget,DAY};
+})(StudyFSRS);

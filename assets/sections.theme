@@ -1,0 +1,90 @@
+/* 首页入口和切换面板共用图形、颜色和进度文案。 */
+[data-section=english]{--paper:#fff0ce;--ink:#79471b}
+[data-section=java]{--paper:#e2edff;--ink:#284879}
+[data-section=neural]{--paper:#d9efdf;--ink:#195645}
+[data-section=applied]{--paper:#ebe6fc;--ink:#513d8a}
+[data-section=review]{--paper:#ffe3d7;--ink:#823e2e}
+[data-section=shelf]{--paper:#d8eeef;--ink:#21575c}
+.section-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.section-grid .section-item{
+  position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  border:0;background:var(--paper);color:var(--ink);border-radius:19px;
+  padding:13px 2px 12px;gap:0;margin:0;line-height:1.5;text-align:center;
+  text-decoration:none;transition:transform .16s ease
+}
+.section-art{width:55px;height:43px;display:block;flex:none}
+.section-item b{font-size:15px;letter-spacing:-.2px;font-weight:700;margin:7px 0 1px}
+.section-item small{font-size:12px;font-weight:500}
+.section-item .has-due{font-weight:700}
+.section-item .has-due:before{content:"";display:inline-block;margin:0 4px 2px 0;width:6px;height:6px;border-radius:50%;background:#c84c2c}
+.section-item[aria-current]{box-shadow:inset 0 0 0 2px var(--ink)}
+.section-item[aria-current]:after{content:"当前";position:absolute;top:0;right:0;font:600 10px/19px var(--font);color:white;background:var(--ink);padding:0 7px;border-radius:1px 16px 1px 9px}
+.home-sections{margin-bottom:24px}
+.home-sections .en-quick{margin-top:11px}
+.switch-command{padding:0;gap:2px;align-self:center;justify-content:center;font-weight:680;color:var(--accent)}
+.tab.switch-command svg{width:40px;height:29px;padding:4px 8px;background:var(--accent);color:var(--accent-contrast);border-radius:11px;stroke-width:2}
+.tab.switch-command:before{display:none}
+.choosing-section{overflow:hidden}
+.switch-panel{
+  position:fixed;inset:auto 0 0;margin:0 auto;border:0;padding:0;width:100%;max-width:540px;
+  background:var(--bg);color:var(--text);border-radius:26px 26px 0 0;
+  max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;
+  box-shadow:0 -8px 50px #08271a20
+}
+.switch-panel::backdrop{background:rgba(9,31,27,.52)}
+.switch-body{padding:14px clamp(14px,4.6vw,23px) calc(17px + env(safe-area-inset-bottom))}
+.switch-header,.switch-extra,.switch-extra a,.switch-header button,.track-intro>div,.track-intro>a,.review-intro{display:flex;align-items:center}
+.switch-header{justify-content:space-between;margin-bottom:12px}
+.switch-header h2{font-size:21px;margin:0;font-weight:700}
+.switch-header button{width:44px;height:44px;justify-content:center;color:var(--text);border-radius:50%}
+.switch-header svg{width:23px;height:23px}
+.switch-extra{justify-content:space-evenly;gap:4px;margin-top:15px;background:var(--bg-raised);border:1px solid var(--border);border-radius:15px}
+.switch-extra a{gap:6px;min-height:49px;justify-content:center;font-size:14px;font-weight:600}
+.switch-extra svg{width:18px;height:18px}
+.track-intro,.review-intro{background:var(--paper);color:var(--ink);border-radius:22px;padding:17px;margin-bottom:17px}
+.track-intro>div,.review-intro{gap:14px}
+.track-intro>div{margin:0 0 14px}
+.view .track-intro h1,.view .review-intro h1{margin:0 0 2px;font-size:22px;color:inherit}
+.track-intro span,.review-intro span{font-size:13px}
+.track-intro>a{background:#ffffffc9;color:inherit;padding:12px 13px;gap:7px;justify-content:space-between;border-radius:15px}
+.track-intro>a b{display:block;font-size:15px;line-height:1.4;margin-top:3px}
+.track-intro>a small,.review-intro small{font-size:12px;font-weight:560}
+.track-intro>a svg{flex:none;width:20px;height:20px}
+.track-intro~.tracks .track-top{display:none}
+.track-intro~.tracks .unit-row:first-of-type{border-top:0}
+.review-intro .section-art{width:66px;height:54px}
+:root[data-theme=dark] .section-item,:root[data-theme=dark] .track-intro,:root[data-theme=dark] .review-intro{filter:brightness(.91) saturate(.82)}
+@media(max-width:375px){
+ .section-grid{gap:7px}
+ .section-item b{font-size:14px;margin-top:5px}
+ .section-item small{font-size:11px}
+ .section-art{width:48px;height:38px}
+ .section-grid .section-item{padding-block:11px;border-radius:16px}
+ .home-sections{margin-bottom:18px}
+ .switch-extra a{font-size:12px;gap:4px}
+ .switch-extra svg{width:15px;height:15px}
+ .review-intro{gap:10px;padding:15px 12px}
+ .view .review-intro h1{font-size:19px}
+}
+@media(min-width:700px){
+ .home-sections .section-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .switch-panel{inset:0;margin:auto;border-radius:26px}
+ .switch-body{padding:20px 24px 24px}
+}
+@media(min-width:900px){
+ .home-sections .section-grid{gap:15px}
+ .home-sections .section-item{padding:17px 2px 14px}
+ .home-sections .section-art{width:68px;height:53px}
+ .home-sections .section-item b{font-size:17px;margin:8px 0 1px}
+ .home-sections .en-quick{display:flex;gap:10px}
+ .home-sections .en-quick a{min-height:40px;padding:0 19px}
+ .switch-command{gap:7px}
+ .track-intro~.tracks{display:block}
+ .track-intro>div{margin:0}
+ .track-intro{display:flex;align-items:center;gap:5%;padding:20px 25px}
+ .track-intro>a{flex:1;padding-inline:18px}
+ #app[data-page=courses] .view:has(.track-intro){max-width:900px}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .section-item:hover{transform:translateY(-3px)}
+}

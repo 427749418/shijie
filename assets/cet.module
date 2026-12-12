@@ -1,0 +1,311 @@
+  // 四级专项。题目用 day 索引，词组前缀 c 与已有的入门课程隔离。
+  const CET=DATA.cet||[],cetDay=n=>CET[Number(n)-1];
+  const cetKinds={read:'仔细阅读',bank:'选词填空',match:'长篇匹配',news:'短篇新闻',conversation:'长对话',talk:'听力篇章',write:'写作与翻译'};
+  const cetMinutes={read:10,bank:8,match:12,news:5,conversation:7,talk:7,write:30};
+  const useCet=()=>CET.length>0&&currentPref('englishLevel','cet')!=='basic';
+  const isListening=u=>['talk','conversation','news'].includes(u.kind);
+  const cetState=u=>S.cet[u.day]||{};
+  const needsCetReview=u=>!!cetState(u).needsReview;
+  const cetDone=()=>CET.filter(u=>cetState(u).done).length;
+  const cetNext=()=>CET.filter(u=>!cetState(u).done&&cetState(u).t).sort((a,b)=>cetState(b).t-cetState(a).t)[0]||
+    CET.find(u=>!cetState(u).done)||CET[CET.length-1];
+  const cetStep=u=>{
+    const r=cetState(u);
+    if(u.kind==='write')return r.done?2:r.essayDone?1:0;
+    return r.graded?2:r.answers?.some(Number.isInteger)?1:0;
+  };
+  const cetPath=(u,step)=>'#/cet/'+u.day+(step===undefined?'':'?step='+step);
+  const levelButton=level=>'<button class="level-btn" data-cet="level" data-level="'+level+'">'+(level==='cet'?'切到四级':'切回入门')+'</button>';
+  const cetLetter=i=>String.fromCharCode(65+i);
+  function cetUpdate(u,patch){
+    S.cet[u.day]={...cetState(u),...patch,t:Date.now()};
+    touch('cet');
+  }
+  function cetText(u){
+    if(u.kind==='write')return [...u.model,u.ref];
+    if(u.kind!=='bank')return u.paras;
+    return u.paras.map(p=>p.replace(/\{\{(\d+)\}\}/g,(_,n)=>u.bank[u.quiz[+n-1].correct]));
+  }
+  function cetScore(u,choices){
+    return (u.quiz||[]).filter((q,i)=>q.correct===choices?.[i]).length;
+  }
+  function cetReport(){
+    const tally=listen=>{
+      let count=0,hits=0;
+      CET.filter(u=>u.quiz&&!!cetState(u).first&&isListening(u)===listen).forEach(u=>{
+        count+=u.quiz.length;hits+=cetScore(u,cetState(u).first);
+      });
+      return count?hits+' / '+count:'待测';
+    };
+    return section('四级英语','#/cet-map','四级计划')+'<div class="surface cet-summary"><div class="figures"><div><b>'+cetDone()+' / 28</b>已完成</div><div><b>'+tally(false)+'</b>阅读首答</div><div><b>'+tally(true)+'</b>听力首答</div></div>'+
+      rowLink('#/cet-map/retry','redo','coral','四级错题',CET.filter(u=>needsCetReview(u)).length+' 课待订正 · 只统计首次交卷')+'</div>';
+  }
+  function cetQueue(u){
+    const now=Date.now();
+    u.words.forEach((_,i)=>{
+      const k='c'+u.day+'_'+i;
+      if(!S.phrases[k])S.phrases[k]={at:now+(i<2?600000:M.DAY),t:now,b:1};
+    });
+    touch('phrases');
+  }
+  function cetMeta(u){
+    const r=cetState(u);
+    if(u.kind==='write')return r.done?'两项已自评':r.essayDone?'待翻译':r.transDone?'待写作':'各 30 分钟';
+    if(r.first)return (r.needsReview?'待订正':r.graded?'已完成':'重练中')+' · 首答 '+cetScore(u,r.first)+'/'+u.quiz.length;
+    return cetKinds[u.kind]+' · '+u.quiz.length+' 题'+(r.answers?' · 继续':'');
+  }
+  VIEWS['cet-map']={html(route){
+    const next=cetNext(),done=cetDone();
+    const filters={all:'全部',read:'阅读',listen:'听力',write:'写译',retry:'待订正'};
+    const key=Object.hasOwn(filters,route.arg)?route.arg:'all';
+    const shown=CET.filter(u=>key==='all'||(key==='read'&&u.quiz&&!isListening(u))||
+      (key==='listen'&&isListening(u))||(key==='write'&&u.kind==='write')||(key==='retry'&&needsCetReview(u)));
+    const rows=[1,2,3,4].map(w=>{
+      const days=shown.filter(u=>Math.ceil(u.day/7)===w);
+      if(!days.length)return '';
+      return section('第 '+w+' 周','#/shelf/'+w,'书影加餐')+'<div class="surface">'+days.map(u=>{
+        const r=cetState(u);
+        return '<a href="'+cetPath(u)+'" class="unit-row '+(next===u?'due-day':'')+'"><span class="num '+(r.done?'pass':'')+'">'+(r.done?icon('check'):pad(u.day))+'</span><div class="copy"><b>'+esc(u.title)+'</b><small>'+esc(cetMeta(u))+'</small></div>'+arrow()+'</a>';
+      }).join('')+'</div>';
+    }).join('');
+    return crumb('#/today','首页',levelButton('basic'))+
+      '<section class="cet-cover"><small>CET-4 · 28 天专项训练</small><h1>大学英语四级</h1><span>已完成 '+done+' / 28 课 · 原创练习</span>'+bar(done,CET.length)+
+      '<a href="'+cetPath(next)+'">'+(done===CET.length?'回顾':'继续')+'第 '+pad(next.day)+' 课 · '+cetKinds[next.kind]+icon('arrow')+'</a></section>'+
+      '<div class="en-quick"><a href="#/phrases">'+icon('redo')+'词汇复习 · '+phraseQueue().length+'</a><a href="#/report">'+icon('pulse')+'首答记录</a></div>'+
+      '<div class="segments cet-filter">'+Object.entries(filters).map(([id,label])=>'<a class="'+(key===id?'on':'')+'" href="#/cet-map/'+id+'">'+label+'</a>').join('')+'</div>'+
+      (rows||notice('当前没有待订正的课。','#/cet-map','回到计划'))+
+      '<section class="surface inset cet-foot"><b>离线练习</b><p>英语音频为本地合成，首次听读后自动缓存。也可一次下载全部四级音频。</p>'+
+      '<button class="btn ghost" data-en="offline" data-cet-offline>下载 28 课音频 · '+(CET.reduce((n,u)=>n+u.bytes,0)/1048576).toFixed(1)+' MB</button>'+
+      '<p>按四级笔试题型分项练习。建议时间供自测使用，练习正确率不换算成考试分数。</p><a target="_blank" rel="noopener noreferrer" href="https://cet.neea.edu.cn/html1/folder/16113/1586-1.htm">中国教育考试网 · 四级笔试结构 ↗</a></section>';
+  }};
+  const cetControl=(u,label)=>'<div class="cet-control"><button data-en="playall" data-label="'+label+'">'+icon('volume')+label+'</button><button data-en="speed">'+(slowAudio(u)?'慢速 0.85×':'常速 1×')+'</button><span class="cet-audio-state" aria-live="polite"></span></div>';
+  function cetBlanks(p,u,answers){
+    return esc(p).replace(/\{\{(\d+)\}\}/g,(_,n)=>{
+      const i=Number(n)-1,value=answers?.[i];
+      return '<button class="cet-blank '+((cetState(u).i||0)===i?'current-blank':'')+'" data-cet="jump" data-i="'+i+'">'+n+' '+esc(u.bank[value]||'_____')+'</button>';
+    });
+  }
+  function cetPassage(u,reveal=false){
+    const r=cetState(u),bank=u.kind==='bank'&&!reveal,match=u.kind==='match',listening=isListening(u);
+    const paras=bank?u.paras:cetText(u);
+    return '<article class="surface cet-passage">'+(bank?'<p class="cet-advice">点文中的空格选词，或在答题页集中填写。每词限用一次。</p>':cetControl(u,listening?'重听录音':'听全文'))+
+      paras.map((p,i)=>{
+        const tag=match?cetLetter(i):u.kind==='conversation'?(i%2?'B':'A'):String(i+1);
+        return '<div class="cet-para en-line" id="para-'+i+'"><p lang="en"><span class="cet-mark">'+tag+'</span>'+(bank?cetBlanks(p,u,r.answers):esc(p))+'</p>'+
+         (bank?'':'<button class="listen-para" data-phrase="'+esc(p)+'" aria-label="听第 '+(i+1)+' 段">'+icon('volume')+'</button>')+
+         (listening?'<details><summary>查看译文</summary><p>'+esc(u.translations[i])+'</p></details>':'')+'</div>';
+      }).join('')+'</article>';
+  }
+  function cetPlayer(u){
+    return '<section class="surface cet-player"><div class="cet-signal" aria-hidden="true">'+[12,32,21,43,34,15,29,47,31,20,13,26,42,23,34,15,25,45,29,17,28,11,24].map(n=>'<i class="wave-'+(n%5)+'"></i>').join('')+'</div>'+
+      '<h2>'+cetKinds[u.kind]+' · '+u.quiz.length+' 题</h2><p>先完整听一遍，再逐题听问题。交卷后开放双语原文和逐段重听。</p>'+
+      cetControl(u,'播放录音')+'<small>'+(u.kind==='conversation'?'A 为女方，B 为男方 · ':'')+'合成音频 · 可重听</small></section>';
+  }
+  const cetTimerKey=(u,step)=>'study.timer.'+u.day+'.'+(u.kind==='write'?step:0);
+  function cetClock(u,step){
+    return '<button class="cet-timer" data-cet="timer" data-min="'+cetMinutes[u.kind]+'" data-clock="'+cetTimerKey(u,step)+'">'+icon('clock')+'<span>计时 '+cetMinutes[u.kind]+' 分钟</span></button>';
+  }
+  const timers=new Map();
+  function drawCetTime(){
+    const button=$('[data-clock]');if(!button)return;
+    const id=button.dataset.clock,t=timers.get(id);if(!t)return;
+    const left=Math.max(0,Math.ceil((t-Date.now())/1000));
+    $('span',button).textContent=left?pad(Math.floor(left/60))+':'+pad(left%60)+' · 停止':'时间到 · 重计';
+    if(!left)timers.delete(id);
+  }
+  setInterval(drawCetTime,500);
+  function cetReading(u){
+    const r=cetState(u),audio=isListening(u);
+    return (audio&&!r.graded?cetPlayer(u):cetPassage(u,!!r.graded))+
+      jump(cetPath(u,1),r.graded?'查看答卷':audio?'听问题，开始作答':'开始答题 · '+u.quiz.length+' 题');
+  }
+  function cetQuestion(u){
+    const r=cetState(u),answers=r.answers||[],size=u.quiz.length;
+    const i=u.quiz[r.i]?Number(r.i):0,q=u.quiz[i],count=answers.filter(Number.isInteger).length;
+    const match=u.kind==='match',bank=u.kind==='bank',audio=isListening(u);
+    const opts=bank?u.bank:match?u.paras.map((_,j)=>cetLetter(j)):q.options;
+    const number=n=>'<button data-cet="jump" data-i="'+n+'" class="'+(i===n?'current ':'')+
+      (Number.isInteger(answers[n])?r.graded?(answers[n]===u.quiz[n].correct?'hit-ok':'hit-miss'):'selected':'')+'" aria-label="第 '+(n+1)+' 题" aria-pressed="'+(n===i)+'">'+(n+1)+'</button>';
+    const controls='<div class="cet-nums">'+u.quiz.map((_,n)=>number(n)).join('')+'</div>';
+    const prompt=bank?'<div class="cet-excerpt" lang="en">'+cetBlanks(u.paras.find(p=>p.includes('{{'+(i+1)+'}}')),u,answers)+'</div>':
+      audio&&!r.graded?'<button data-phrase="'+esc(q.q)+'" class="cet-play-q">'+icon('volume')+'听第 '+(i+1)+' 题的问题</button><details class="cet-help"><summary>需要提示？显示英文问题</summary><p lang="en">'+esc(q.q)+'</p></details>':
+      '<h2 lang="en">'+esc(q.q)+'</h2>';
+    const selected=answers[i];
+    let detail='';
+    if(match&&Number.isInteger(selected))detail='<div class="cet-excerpt"><b>段落 '+cetLetter(selected)+'</b><p lang="en">'+esc(u.paras[selected])+'</p></div>';
+    const options=opts.map((s,j)=>{
+      const hit=j===selected,used=bank?answers.indexOf(j):-1;
+      return '<button data-cet="pick" data-value="'+j+'" aria-pressed="'+hit+'" class="'+(bank||match?'cet-choice':'answer')+(hit?' chosen':'')+'" '+(r.graded||r.locked?.includes(i)?'disabled':'')+'>'+
+        (match?'':'<span>'+cetLetter(j)+'</span>')+'<b lang="en">'+esc(s)+'</b>'+
+        (used>=0&&used!==i?'<small>已填 '+(used+1)+'</small>':'')+'</button>';
+    }).join('');
+    const correct=selected===q.correct;
+    const source=match||u.kind==='read'?'<details class="cet-help"><summary>查看原文找依据</summary>'+
+      u.paras.map((p,j)=>'<p lang="en"><b>'+(match?cetLetter(j):j+1)+'</b> '+esc(p)+'</p>').join('')+'</details>':'';
+    return '<div class="cet-task"><div class="cet-qhead"><b>第 '+(i+1)+' / '+size+' 题</b><span>'+(r.graded?'已交卷':r.locked?.includes(i)?'此题已答对':'已选 '+count+' 题')+'</span></div>'+
+      controls+prompt+(bank?'<small>选择已用词会将它移到本空。再点一次可取消。</small>':'')+
+      '<div class="'+(bank?'cet-options bank':match?'cet-options match':'cet-options')+'">'+options+'</div>'+detail+
+      (r.graded?'<div class="feedback '+(correct?'right':'miss')+'"><b>'+(correct?'正确':'答案为 '+cetLetter(q.correct))+'</b><p>'+esc(q.why)+'</p></div>':'')+source+
+      '<div class="cet-move">'+(i?'<button data-cet="jump" data-i="'+(i-1)+'">上一题</button>':'')+
+      (i+1<size?'<button data-cet="jump" data-i="'+(i+1)+'">下一题'+icon('arrow')+'</button>':'')+'</div>'+
+      (r.graded?jump(cetPath(u,2),'查看全部解析'):'<button class="btn" data-cet="submit">'+(count<size?'还有 '+(size-count)+' 题未答，去完成':'交卷并看解析')+'</button>')+'</div>';
+  }
+  function cetResults(u){
+    const r=cetState(u),write=u.kind==='write';
+    if(write){
+      return '<section class="surface inset cet-feedback"><h2>写译自评</h2><p>查看参考表达，修改最不满意的一句。参考译文只是其中一种写法。</p>'+
+        [['essay','作文'],['trans','翻译']].map(([mode,title],i)=>
+          rowLink(cetPath(u,i),'notes',i?'mint':'lilac',title+(r[mode+'Done']?' · 已自评':' · 待自评'),wordCount(r[mode]||'')+' 词 · 返回修改')).join('')+'</section>'+
+        (r.done?jump(cetPath(u,3),'继续复习词汇'):jump(cetPath(u,r.essayDone?1:0),'继续写译练习'));
+    }
+    const score=cetScore(u,r.answers);
+    const name=(q,j)=>j==null?'未选':cetLetter(j)+(u.kind==='match'?'':' · '+esc(u.kind==='bank'?u.bank[j]:q.options[j]));
+    const head='<section class="cet-result"><div><small>首次答对</small><b>'+cetScore(u,r.first)+' / '+u.quiz.length+'</b></div><div><small>本次答对</small><b>'+score+' / '+u.quiz.length+'</b></div><div><small>还需订正</small><b>'+(u.quiz.length-score)+' 题</b></div></section>';
+    const action=!r.needsReview?jump(cetPath(u,3),'精读长句，复习 5 个词组'):'<button class="btn" data-cet="retry">重做错题 · 保留首答记录</button>';
+    return head+action+'<p class="cet-advice">5 个词组已加入复习，首次交卷成绩单独保留。</p>'+
+      u.quiz.map((q,i)=>{
+        const a=r.answers[i],correct=a===q.correct;
+        return '<section class="surface inset cet-feedback"><small class="'+(correct?'':'cet-missed')+'">第 '+(i+1)+' 题 · '+(correct?'正确':'待订正')+'</small>'+
+          '<h2 lang="en">'+esc(q.q)+'</h2>'+(correct?'':'<p class="cet-missed">你的选择 '+name(q,a)+'</p>')+
+          '<p><b>正确答案 '+name(q,q.correct)+'</b></p><p>'+esc(q.why)+'</p>'+
+          (u.kind==='match'?'<details><summary>对照段落 '+cetLetter(q.correct)+'</summary><p lang="en">'+esc(u.paras[q.correct])+'</p></details>':'')+'</section>';
+      }).join('')+(isListening(u)?section('听力原文与翻译')+cetPassage(u,true):jump(cetPath(u,0),'对照完整原文','ghost'))+
+      (!r.needsReview?'<button class="btn plain" data-cet="practice">再练整套 · 保留首答和完成记录</button>':'');
+  }
+  const wordCount=s=>(s.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*|\d+(?:\.\d+)?%?/g)||[]).length;
+  function cetWriting(u,step){
+    const mode=step?'trans':'essay',r=cetState(u),writing=!step,text=r[mode]||'';
+    const checks=writing?u.checks:u.tips,marked=r[mode+'Checks']||[];
+    const model=writing?u.model:[u.ref];
+    return '<section class="surface inset cet-prompt"><small>'+(writing?'英文写作 · 120–180 词':'段落翻译 · 汉译英')+'</small><p lang="'+(writing?'en':'zh')+'">'+esc(writing?u.prompt:u.cn)+'</p></section>'+
+      '<div class="cet-qhead"><label for="cet-text">我的'+(writing?'作文':'译文')+'</label><small id="cet-counter">'+wordCount(text)+' 词</small></div>'+
+      '<textarea id="cet-text" lang="en" spellcheck="false" autocomplete="off" maxlength="2200" data-cet-text="'+mode+'" placeholder="直接用英文写，切换板块会保留草稿。">'+esc(text)+'</textarea>'+
+      '<details class="surface inset cet-model"><summary>对照参考'+(writing?'范文':'译文')+'</summary>'+model.map(p=>'<p lang="en">'+esc(p)+speakButton(p)+'</p>').join('')+'</details>'+
+      '<section class="surface inset cet-check"><h2>逐项自查</h2>'+checks.map((s,i)=>'<label><input type="checkbox" data-cet-check="'+i+'" data-mode="'+mode+'" '+(marked[i]?'checked':'')+'><span>'+esc(s)+'</span></label>').join('')+'</section>'+
+      '<button class="btn" data-cet="self" data-mode="'+mode+'">'+(r[mode+'Done']?'已自评 · 继续':'自评完成')+icon('arrow')+'</button>'+
+      '<p class="cet-advice">写译由自己核对，不计入客观题正确率。</p>';
+  }
+  function cetDeep(u){
+    const r=cetState(u),[en,cn,note]=u.focus;
+    const next=CET.find(x=>x.day>u.day&&!cetState(x).done)||CET.find(x=>!cetState(x).done);
+    return '<section class="surface inset cet-model"><small>长难句拆解</small><p lang="en">'+esc(en)+speakButton(en)+'</p>'+
+      '<details><summary>先自己翻译，再展开核对</summary><p>'+esc(cn)+'</p><p>'+esc(note)+'</p></details></section>'+
+      section('本课核心表达','#/phrases','到期复习')+'<div class="surface">'+u.words.map(([s,t])=>'<div class="step-row"><div class="copy"><b lang="en">'+esc(s)+'</b><small>'+esc(t)+'</small></div>'+speakButton(s)+'</div>').join('')+'</div>'+
+      section('口头复述')+'<section class="surface inset cet-model"><p lang="en">'+esc(u.speak)+speakButton(u.speak)+'</p><small>用上两个新表达，试着脱稿讲 30 秒。</small></section>'+recorder()+
+      (r.needsReview&&r.graded?jump(cetPath(u,2),'返回解析并订正'):next?jump(cetPath(next),'继续第 '+pad(next.day)+' 课'):jump('#/cet-map','回到四级计划'));
+  }
+  VIEWS.cet={html(route){
+    const u=cetDay(route.arg)||cetNext(),r=cetState(u);
+    const write=u.kind==='write',listening=isListening(u);
+    const step=[0,1,2,3].includes(+route.q.step)?+route.q.step:cetStep(u);
+    const tabs=write?['作文','翻译','自评','精讲']:[listening?'听录音':'读原文','答题','解析','精讲'];
+    const meta=write?'每项 30 分钟':(listening?'听力':cetText(u).join(' ').split(/\s+/).length+' 词')+' · '+u.quiz.length+' 题';
+    let body;
+    if(step<2)body=write?cetWriting(u,step):step===1?cetQuestion(u):cetReading(u);
+    else if(write?(step===3&&!r.done):!r.graded){
+      body=notice(write?'完成作文和翻译自评后开放精讲。':'交卷后开放解析和精讲，先独立作答。',cetPath(u,write&&!r.essayDone?0:1),'继续作答');
+    }else body=step===2?cetResults(u):cetDeep(u);
+    return '<div class="cet-room"><div class="en-head"><a href="#/cet-map">'+icon('courses')+'四级计划</a><a href="#/phrases">复习 '+phraseQueue().length+'</a>'+levelButton('basic')+'</div>'+
+      '<div class="cet-cover"><small>CET-4　/　DAY '+pad(u.day)+'　·　'+cetKinds[u.kind]+'</small>'+
+      '<h1 lang="en">'+esc(u.en)+'</h1><div class="cet-split"><span>'+meta+'</span>'+(step<2&&(write?!r.done:!r.graded)?cetClock(u,step):'<span>'+esc(cetMeta(u))+'</span>')+'</div></div>'+
+      '<nav class="lesson-steps">'+tabs.map((title,i)=>'<a class="'+(i===step?'on':'')+'" href="'+cetPath(u,i)+'">'+title+'</a>').join('')+'</nav>'+
+      '<div id="sound-msg" hidden role="status"></div>'+(step===0&&!r.graded&&!r.done?'<p class="cet-tip">'+icon('bookmark')+'<span>'+esc(u.tip)+'</span></p>':'')+body+'</div>';
+  },mount(){drawCetTime();}};
+  function cetCheckin(){
+    if(!S.checkins.includes(today()))S.checkins.push(today());
+    if(!S.start){S.start=today();S.u.start=Date.now();}
+  }
+  function cetRefresh(position){
+    stopSound();
+    render();
+    if(position!==undefined)window.scrollTo({top:position,behavior:'instant'});
+    else $('.cet-room .lesson-steps')?.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  app.addEventListener('click',e=>{
+    const b=e.target.closest('[data-cet]');if(!b)return;
+    const op=b.dataset.cet;
+    if(op==='level'){
+      const basic=b.dataset.level==='basic';
+      pref('englishLevel',basic?'basic':'cet');
+      location.hash=basic?byDay(englishNext().day):cetPath(cetNext());
+      return;
+    }
+    if(ROUTE.name!=='cet')return;
+    const u=cetDay(ROUTE.arg)||cetNext(),r=cetState(u);
+    const step=ROUTE.q.step===undefined?cetStep(u):Number(ROUTE.q.step);
+    if(op==='timer'){
+      const id=b.dataset.clock;
+      if(timers.has(id)){
+        timers.delete(id);$('span',b).textContent='计时 '+b.dataset.min+' 分钟';
+      }else{
+        timers.set(id,Date.now()+Number(b.dataset.min)*60000);drawCetTime();
+      }
+      return;
+    }
+    if(op==='self'&&u.kind==='write'){
+      const mode=b.dataset.mode,essay=mode==='essay',n=wordCount(r[mode]||'');
+      if(essay&&(n<120||n>180))return toast('请将作文调整到 120–180 词，目前 '+n+' 词。');
+      if(!essay&&n<25)return toast('先写出完整的英文译文，再对照自评。');
+      if(![0,1,2].every(j=>r[mode+'Checks']?.[j]))return toast('请先逐项核对 3 个自查点。');
+      const done=!!r[essay?'transDone':'essayDone'];
+      if(done&&!r.done)cetQueue(u);
+      cetCheckin();
+      cetUpdate(u,{[mode+'Done']:true,done});
+      timers.delete(cetTimerKey(u,step));
+      location.hash=cetPath(u,done?2:essay?1:0);
+      return;
+    }
+    if(!u.quiz)return;
+    const answers=(r.answers||[]).slice(),i=Number(r.i||0);
+    if(op==='jump'&&u.quiz[+b.dataset.i]){
+      cetUpdate(u,{i:+b.dataset.i});
+      if(step!==1)location.hash=cetPath(u,1);
+      else cetRefresh();
+    }
+    if(op==='pick'&&!r.graded&&u.quiz[i]){
+      const value=Number(b.dataset.value);
+      if(r.locked?.includes(i))return toast('这一题已经答对，直接去做空白题。');
+      if(u.kind==='bank'){
+        const prev=answers.indexOf(value);
+        if(r.locked?.includes(prev))return toast('该词已用于答对的空格。');
+        if(prev>=0)answers[prev]=null;
+        if(prev!==i)answers[i]=value;
+      }else answers[i]=value;
+      cetUpdate(u,{answers,i});
+      cetRefresh(scrollY);
+    }
+    if(op==='submit'&&!r.graded){
+      const missing=u.quiz.findIndex((q,j)=>!Number.isInteger(answers[j]));
+      if(missing!==-1){cetUpdate(u,{i:missing});cetRefresh();return;}
+      const done=cetScore(u,answers)===u.quiz.length;
+      if(!r.first)cetQueue(u);
+      cetCheckin();
+      cetUpdate(u,{first:r.first||answers.slice(),graded:true,done:done||!!r.done,needsReview:!done,locked:[],tries:(r.tries||0)+1});
+      timers.delete(cetTimerKey(u,0));
+      location.hash=cetPath(u,2);
+    }
+    if(op==='retry'&&r.graded&&r.needsReview){
+      const locked=[];
+      u.quiz.forEach((q,j)=>{if(q.correct===answers[j])locked.push(j);else answers[j]=null;});
+      cetUpdate(u,{answers,i:answers.indexOf(null),locked,graded:false});
+      location.hash=cetPath(u,1);
+    }
+    if(op==='practice'&&r.graded&&!r.needsReview){
+      cetUpdate(u,{answers:[],graded:false,locked:[],i:0});
+      location.hash=cetPath(u,0);
+    }
+  });
+  app.addEventListener('input',e=>{
+    const el=e.target,mode=el.dataset.cetText;if(!mode)return;
+    const u=cetDay(ROUTE.arg)||cetNext(),text=el.value.slice(0,2200);
+    $('#cet-counter').textContent=wordCount(text)+' 词';
+    if(cetState(u)[mode+'Done'])$('[data-cet="self"]').textContent='自评完成';
+    cetUpdate(u,{[mode]:text,[mode+'Done']:false,done:false});
+  });
+  app.addEventListener('change',e=>{
+    const el=e.target;if(!el.matches('[data-cet-check]'))return;
+    const u=cetDay(ROUTE.arg)||cetNext(),mode=el.dataset.mode;
+    const list=(cetState(u)[mode+'Checks']||[]).slice();list[+el.dataset.cetCheck]=el.checked;
+    if(!el.checked)$('[data-cet="self"]').textContent='自评完成';
+    cetUpdate(u,{[mode+'Checks']:list,...(!el.checked?{[mode+'Done']:false,done:false}:{})});
+  });

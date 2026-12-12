@@ -1,0 +1,844 @@
+[
+  {
+    "day": 3,
+    "kind": "bank",
+    "title": "面包店的最后一小时",
+    "en": "The Last Hour at the Bakery",
+    "tip": "先判断空格处的词性。遇到表示转折的词，读到下一句再决定答案。",
+    "paras": [
+      "At closing time, a bakery near the station used to have two choices. It could throw away the bread left on its shelves or sell it at a heavy {{1}}. Neither approach worked particularly well. The first wasted food, while the second encouraged regular customers to {{2}} their purchases until the final hour.",
+      "The owner decided to try a different arrangement. Customers could pay in advance for a paper bag of bread, but the exact {{3}} of each bag would remain a surprise. A customer who needed a particular kind of loaf would still have a reason to pay the {{4}} price earlier in the day.",
+      "At first the new service was available every evening. On busy days, however, the shop sometimes ran out of bread before it could {{5}} all the orders. To avoid disappointing people, the bakers began to produce {{6}} loaves just to fill the bags. A scheme intended to reduce waste was {{7}} creating more of it.",
+      "Now the staff count the unsold items at five and {{8}} the number of bags accordingly. Customers receive a message when bags become available. The owner also keeps a separate {{9}} of how much bread goes into the bin. This allows her to judge whether the scheme is serving its original {{10}}, even on days when very few bags are sold."
+    ],
+    "bank": [
+      "actually",
+      "adjust",
+      "brief",
+      "compete",
+      "contents",
+      "delay",
+      "discount",
+      "extra",
+      "fulfil",
+      "full",
+      "narrowly",
+      "permit",
+      "purpose",
+      "record",
+      "surface"
+    ],
+    "quiz": [
+      {
+        "q": "Blank 1",
+        "correct": 6,
+        "why": "第 1 段的 sell it at a heavy discount 表示“大幅打折出售”。后文顾客等到最后一小时再买，说明价格下降。"
+      },
+      {
+        "q": "Blank 2",
+        "correct": 5,
+        "why": "第 1 段 encourage sb. to do 后接动词原形。until the final hour 说明顾客把购买推迟到最后一小时。"
+      },
+      {
+        "q": "Blank 3",
+        "correct": 4,
+        "why": "第 2 段 each bag 限定了空格，买之前不知道袋里有哪些面包。contents 用复数表示容器里装的东西。"
+      },
+      {
+        "q": "Blank 4",
+        "correct": 9,
+        "why": "第 2 段中想要特定面包的人仍愿意提前付原价，pay the full price 正好与第一段的折扣呼应。"
+      },
+      {
+        "q": "Blank 5",
+        "correct": 8,
+        "why": "第 3 段 could 后接原形。前面说面包已卖光，店里没法履行所有订单，fulfil orders 是固定搭配。"
+      },
+      {
+        "q": "Blank 6",
+        "correct": 7,
+        "why": "第 3 段 just to fill the bags 点出生产目的。原有面包已经卖完，只好再烤一些，extra 表示额外的。"
+      },
+      {
+        "q": "Blank 7",
+        "correct": 0,
+        "why": "第 3 段空格修饰 creating。原意是减少浪费，实际结果却相反，actually 引出这个反差。"
+      },
+      {
+        "q": "Blank 8",
+        "correct": 1,
+        "why": "第 4 段 count 与此处动词并列。accordingly 表示“据此”，根据未售出数量调整袋数，方向可增可减。"
+      },
+      {
+        "q": "Blank 9",
+        "correct": 13,
+        "why": "第 4 段 keep a record of 表示“记录”。后文要判断浪费是否减少，店主得记录丢掉的面包量。"
+      },
+      {
+        "q": "Blank 10",
+        "correct": 12,
+        "why": "第 4 段 serve its original purpose 指实现最初的目的。结合第 3 段 intended to reduce waste，可知目的在于减少浪费。"
+      }
+    ],
+    "words": [
+      [
+        "at a heavy discount",
+        "以很大的折扣"
+      ],
+      [
+        "in advance",
+        "预先，提前"
+      ],
+      [
+        "ran out of",
+        "用完了，售罄了"
+      ],
+      [
+        "accordingly",
+        "相应地，据此"
+      ],
+      [
+        "intended to",
+        "旨在，原本打算"
+      ]
+    ],
+    "focus": [
+      "A scheme intended to reduce waste was actually creating more of it.",
+      "一个原本想减少浪费的方案，实际上却制造了更多浪费。",
+      "主干是 A scheme was creating more of it。过去分词短语 intended to reduce waste 后置修饰 scheme，句末 it 回指 waste。"
+    ],
+    "speak": "Why did selling more surprise bags fail to prove that the bakery was wasting less bread?"
+  },
+  {
+    "day": 6,
+    "kind": "match",
+    "title": "一条公交线路的隐形成本",
+    "en": "The Minutes Missing from a Bus Timetable",
+    "tip": "先在题干里圈出对象和变化，再找意思相同的段落。多个段落会提到同一条公交线，单靠关键词不够。",
+    "paras": [
+      "When Monday's timetable appeared, the transport committee at Westport College had reason to celebrate. The bus from the railway station to the campus now took twenty minutes, down from twenty-six. A few weeks later, however, students were still complaining that the journey was taking too long. To understand why, the committee asked Mia, a student in the geography department, to travel with a few of them.",
+      "On her first morning out, Mia accompanied a student who lived across the road from the station. Although the stop was clearly visible from his window, a fence along the centre of the road prevented him from crossing directly. By the time the pair reached a crossing and walked back to the stop, they had covered nearly half a kilometre.",
+      "At the ticket office, Mia found another source of delay. Visitors often joined the queue to ask which ticket they needed. Some returned a second time because they had been directed to a machine that accepted cards but no cash. A notice explaining the payment options stood beside the machine, beyond the point where passengers had to choose a queue.",
+      "Mia then turned her attention to people who changed from a train to the bus. One train arrived just two minutes before a scheduled departure. The walk from the platform took four minutes even without luggage. For these passengers, a delay of three minutes on the bus route could actually shorten the time they spent getting to college by allowing them to catch an earlier service.",
+      "An afternoon at the stop revealed a different difficulty. Buses that were supposed to arrive at regular intervals sometimes came in pairs. Once the first vehicle fell behind, it picked up passengers who would normally have taken the next one. Loading them took extra time. Meanwhile, the vehicle behind had fewer people to collect and quickly caught up.",
+      "Waiting was particularly uncomfortable in bad weather. The roof at the station kept the seats dry, but people sitting there could not see around a large advertising board. Whenever they heard an engine, they stepped out into the rain to check whether their bus was coming. Eventually most chose to remain outside, close to the edge of the pavement.",
+      "Mia gave the students diaries and asked them to record the time they left home and the time they entered their classroom. She also asked when they thought they had reached the bus stop. The students' answers to that question sometimes differed by several minutes from the times recorded by an observer. Those who were worried about being late tended to believe they had waited longer than they had.",
+      "The diaries raised a question about the college entrance. To keep traffic away from teaching buildings, the new service ended at the sports field. This saved the bus several turns. Yet it left its passengers with a long walk uphill, which proved especially difficult for those carrying musical instruments. Passengers on foot were spending some of the very minutes the bus had saved.",
+      "When the report was presented, a committee member asked whether running more buses would solve most of the problems. The operator explained that finding additional drivers would take months. For the next term, it offered instead to move one morning departure five minutes later. The change could be made without hiring anyone, provided that a short break at the far end of the route was moved as well.",
+      "The students had a proposal of their own. They placed a temporary map at the entrance to the ticket office. It showed the different ways to pay, with arrows pointing to the correct lines. On alternate mornings they removed it. By counting the passengers who changed queues under each condition, they could judge how useful the map was before ordering a permanent one.",
+      "The committee still publishes the time spent on the bus. Alongside it, readers can now find estimates of the total journey from several common starting points, including the station platforms. Each estimate is given as a range. For someone deciding which train to take on the morning of an examination, knowing how long a trip can take on a difficult day may be more useful than knowing its average length."
+    ],
+    "quiz": [
+      {
+        "q": "A change that made the driver's route simpler added a burden for students with heavy equipment.",
+        "correct": 7,
+        "why": "H 段说汽车少拐几次弯，带乐器的乘客却得带着器材爬坡。heavy equipment 对应 musical instruments。"
+      },
+      {
+        "q": "A vehicle running slightly late could help some passengers reach their destination sooner.",
+        "correct": 3,
+        "why": "D 段给出换乘只留两分钟、步行要四分钟。公交若晚三分钟，乘客反而能赶上更早一班。"
+      },
+      {
+        "q": "Students tested a possible solution by comparing mornings with and without a new sign.",
+        "correct": 9,
+        "why": "J 段的 on alternate mornings they removed it 是关键。学生隔天撤下临时地图，比较改换队伍的人数。"
+      },
+      {
+        "q": "Seeing the bus stop from home gave a misleading impression of the distance a passenger had to walk.",
+        "correct": 1,
+        "why": "B 段从窗口能看见车站，但道路中间有栏杆，必须绕行近半公里。可见距离与实际步行距离不同。"
+      },
+      {
+        "q": "Concern about arriving on time appeared to affect passengers' judgement of how many minutes had passed.",
+        "correct": 6,
+        "why": "G 段末尾把担心迟到与高估等车时间联系起来。只有这一段对照了乘客感受与观察员记录。"
+      },
+      {
+        "q": "The revised information allows passengers to plan for journeys that take longer than usual.",
+        "correct": 10,
+        "why": "K 段用 a range 给出耗时范围。乘客可以根据不顺利时的上限预留时间，而非只看平均值。"
+      },
+      {
+        "q": "An uneven distribution of customers between two buses could cause the vehicles to travel closer together.",
+        "correct": 4,
+        "why": "E 段第一辆载客多、上车慢，后一辆载客少，逐渐追上。travel closer together 对应 came in pairs。"
+      },
+      {
+        "q": "A small timetable adjustment depended on a change to the timing of a rest period.",
+        "correct": 8,
+        "why": "I 段 provided that 引出条件。早班车要改到五分钟后发车，另一端的短暂休息也得改时间。"
+      },
+      {
+        "q": "Passengers learned about a restriction on payment only after deciding where to wait.",
+        "correct": 2,
+        "why": "C 段提醒机器只能刷卡的告示在机器旁边，乘客排好队才看得到。J 段则描述了改进方案。"
+      },
+      {
+        "q": "A commercial display discouraged passengers from using a facility intended to protect them from the weather.",
+        "correct": 5,
+        "why": "F 段广告牌遮挡视线，乘客担心漏车，宁愿站在雨中。facility 指有顶棚的座位。"
+      }
+    ],
+    "words": [
+      [
+        "at regular intervals",
+        "每隔固定时间"
+      ],
+      [
+        "fell behind",
+        "落后，未能按时行进"
+      ],
+      [
+        "tended to",
+        "倾向于，往往会"
+      ],
+      [
+        "provided that",
+        "只要，条件是"
+      ],
+      [
+        "on alternate mornings",
+        "每隔一天的早晨"
+      ]
+    ],
+    "focus": [
+      "Once the first vehicle fell behind, it picked up passengers who would normally have taken the next one.",
+      "头一辆车一旦晚点，就会接走平时本应搭乘下一辆车的乘客。",
+      "Once 引出条件。who 后的定语从句修饰 passengers。would normally have taken 描述按正常班次本会发生但这次没有发生的事。"
+    ],
+    "speak": "Which change in Westport would be most useful in your own neighbourhood, and why?"
+  },
+  {
+    "day": 10,
+    "kind": "bank",
+    "title": "一张鸟类地图能说明什么",
+    "en": "What a Bird Map Leaves Out",
+    "tip": "区分“没有观察到”和“确实不存在”。先顺着作者的论证找证据，再用语法排除干扰词。",
+    "paras": [
+      "When a student nature club invited residents to report sightings of birds, the response was encouraging. Within a week, coloured dots began to appear on an online map. Each dot {{1}} a place where someone had seen a bird of a particular species.",
+      "The club wanted to use the map to identify areas in need of protection. There was, however, a striking {{2}} between the two sides of town. The riverside park was covered in dots, whereas a large area of wet ground in the east was almost {{3}}.",
+      "Before drawing any conclusions, a member suggested looking at the paths people took. The park was {{4}} accessible by bus, and many people walked through it on their way to work. The eastern site, by contrast, had only one narrow entrance. A lack of reports could simply {{5}} a lack of visitors.",
+      "The club therefore began a second project. Volunteers were {{6}} to different locations by drawing names from a box. They spent an equal {{7}} of time at each site and reported every visit, even if they saw nothing. This made it possible to {{8}} an unsuccessful search from a visit that never took place.",
+      "Keeping the first map still made sense. Its reports could draw {{9}} to an unusual visitor. But for a fair comparison of two neighbourhoods, the club needed information about the search itself as well as the {{10}}."
+    ],
+    "bank": [
+      "amount",
+      "assigned",
+      "attention",
+      "blank",
+      "borrow",
+      "contrast",
+      "distinguish",
+      "easily",
+      "generous",
+      "number",
+      "reflect",
+      "represented",
+      "results",
+      "seldom",
+      "willing"
+    ],
+    "quiz": [
+      {
+        "q": "Blank 1",
+        "correct": 11,
+        "why": "第 1 段主语 Each dot 后缺谓语，place 是点所代表的地点。前文 began 确定过去时。"
+      },
+      {
+        "q": "Blank 2",
+        "correct": 5,
+        "why": "第 2 段 a striking ___ between 要填可数名词。下文 whereas 对照河边公园和东部湿地，形成鲜明反差。"
+      },
+      {
+        "q": "Blank 3",
+        "correct": 3,
+        "why": "第 2 段 was almost 后接形容词。河边全是标记，东边在地图上几乎空白。"
+      },
+      {
+        "q": "Blank 4",
+        "correct": 7,
+        "why": "第 3 段空格修饰 accessible，要用副词。公交可达又有通勤者经过，说明前往公园很方便。"
+      },
+      {
+        "q": "Blank 5",
+        "correct": 10,
+        "why": "第 3 段 could 后接动词原形。很少有人去可能导致很少有人上报，报告少反映了游客少。注意因果方向。"
+      },
+      {
+        "q": "Blank 6",
+        "correct": 1,
+        "why": "第 4 段 were ___ to different locations 是被动语态。抽签决定每个人负责的地点，be assigned to 意为“被分配到”。"
+      },
+      {
+        "q": "Blank 7",
+        "correct": 0,
+        "why": "第 4 段 time 在这里是不可数名词。an equal amount of time 表示等长的时间，不能用修饰可数名词的 number。"
+      },
+      {
+        "q": "Blank 8",
+        "correct": 6,
+        "why": "第 4 段 distinguish A from B 表示区分两种情况。志愿者连一无所获的走访也记录，才能分清没看到和没去过。"
+      },
+      {
+        "q": "Blank 9",
+        "correct": 2,
+        "why": "第 5 段 draw attention to 是“使人注意到”。偶然的目击报告能让大家留意到罕见鸟类。"
+      },
+      {
+        "q": "Blank 10",
+        "correct": 12,
+        "why": "第 5 段 as well as 将搜索过程和它产生的结果并列。要比较两个地区，观察记录之外还要知道怎样找、找了多久。"
+      }
+    ],
+    "words": [
+      [
+        "sightings",
+        "目击记录"
+      ],
+      [
+        "drawing any conclusions",
+        "得出任何结论"
+      ],
+      [
+        "accessible",
+        "便于到达的，可使用的"
+      ],
+      [
+        "in need of",
+        "需要……"
+      ],
+      [
+        "distinguish",
+        "区分，辨别"
+      ]
+    ],
+    "focus": [
+      "This made it possible to distinguish an unsuccessful search from a visit that never took place.",
+      "这使人们能够分清找过却没找到和压根儿没去过这两种情况。",
+      "made 后的 it 是形式宾语，真正的宾语是 to distinguish A from B。that never took place 是修饰 a visit 的定语从句。"
+    ],
+    "speak": "If your class mapped quiet places on campus, what would you record besides the locations?"
+  },
+  {
+    "day": 13,
+    "kind": "match",
+    "title": "给老市场留一份声音档案",
+    "en": "The Voices Behind the Market Stalls",
+    "tip": "记录每段的主人公、问题和解决办法。同一段可能对上两条陈述，有些段落则不对应任何题目。",
+    "paras": [
+      "Until the roof was taken down, the old vegetable market was one of the most familiar buildings in Bridge Street. Its replacement would contain flats and a smaller row of shops. The public library had collected plans of the building and photographs of its entrance, but the librarian felt there was a gap in the collection. What had it been like to earn a living there?",
+      "A group of college students agreed to interview former traders. Their first list of names came from a printed guide to the market. It included the people who rented stalls and paid the fees. Missing were the relatives who served customers at lunchtime, the teenagers who carried boxes before school and the cleaners who came in after everyone else had gone.",
+      "To reach a wider group, the students spent a Saturday outside the nearby post office with an empty wooden box from the market. They asked passers-by whether they recognised the mark on its side. The question started conversations with several people who had never thought of themselves as part of the market, including a retired driver who had once delivered fruit there.",
+      "Initially the students wanted each interview to follow the same list of questions. One of these asked how much traders had earned in their first year. Few could give a figure. When asked instead what they had done with their first week's wages, people remembered buying a coat or paying a particular bill. From there it was easier to discuss the household budget.",
+      "Some of the most valuable material came after what sounded like the end of an answer. When a former flower seller stopped speaking, the interviewer waited rather than moving straight to the next item on her list. After a long silence the woman began describing how the traders had taken turns looking after a neighbour's stall while he was ill.",
+      "Stories did not always agree. Two brothers who had worked together gave different years for the introduction of electric lighting. An old bill showed when the market had first paid for electricity. It did little to settle the disagreement, however, since the brothers had been talking about the lights above their own stall. Those could have been fitted considerably later.",
+      "While preparing the recordings for public use, the students discovered a problem with spelling. A local word for a small basket had several written forms. Someone searching for one version would miss interviews in which another version appeared. A volunteer built a list linking the different forms, so that entering any one of them would bring up all the relevant recordings.",
+      "The library also had to decide what to do with background noise. In one interview the sound of a bell repeatedly interrupted a conversation. An editor proposed cutting it out. The speaker explained that the bell belonged to a nearby school and that traders used to set their watches by it. The recording was kept as it was, with a brief note explaining the sound.",
+      "Before the material went online, each speaker received a copy and was invited to decide which parts could be shared. A woman who discussed a business disagreement agreed to make the interview available in the library but preferred to keep it off the internet. The students arranged for visitors to listen through headphones at a desk, without providing a downloadable file.",
+      "The first exhibition placed headphones next to a map, allowing visitors to select recordings by stall number. It soon became clear that this arrangement gave little space to people whose work took them from one end of the building to the other. A second version included a line across the map that visitors could follow to hear a cleaner describe a typical evening.",
+      "The project has changed the way the library collects material about businesses that are still open. Once a month a member of staff visits a local shop and asks someone there to explain a routine task in detail. A baker recently demonstrated how she decides when dough is ready. What seems too ordinary to mention today might be exactly what a future listener wants to know."
+    ],
+    "quiz": [
+      {
+        "q": "A document giving a precise date failed to establish which of two accounts was correct.",
+        "correct": 5,
+        "why": "F 段的账单能说明市场首次用电的日期，却无法证明某个摊位装灯的年份。问题出在记录范围不同。"
+      },
+      {
+        "q": "An official-looking list left out a number of people who contributed to the daily running of the market.",
+        "correct": 1,
+        "why": "B 段名单只包含租摊缴费的人。Missing were 后面列出帮忙的家人、少年和清洁人员。"
+      },
+      {
+        "q": "A sound that seemed to interfere with an interview turned out to have a practical use in the traders' lives.",
+        "correct": 7,
+        "why": "H 段铃声一度让编辑想删掉录音片段，受访者解释商贩曾靠它校表。practical use 指校准时间。"
+      },
+      {
+        "q": "A question about a purchase helped interviewees recall economic details they had found difficult to discuss.",
+        "correct": 3,
+        "why": "D 段直接问年收入很难得到数字，改问首周工资花在哪，则能引出家庭预算。"
+      },
+      {
+        "q": "The library has started documenting familiar activities before they disappear.",
+        "correct": 10,
+        "why": "K 段记录仍在营业的商店里的日常操作。面包师示范判断面团状态，正说明记录从事后追忆提前到了当下。"
+      },
+      {
+        "q": "A search tool was adapted so that users would not need to know exactly how a local expression had been written.",
+        "correct": 6,
+        "why": "G 段把同一方言词的多种拼写关联起来，输入任一种拼法都能找到全部有关录音。"
+      },
+      {
+        "q": "Designing the exhibition around fixed locations made some kinds of work difficult to represent.",
+        "correct": 9,
+        "why": "J 段原先按摊位号码选择录音，忽略了来回走动的工作人员。后来用线条展示清洁工的路线。"
+      },
+      {
+        "q": "An interviewer obtained an example of cooperation by allowing a speaker time to continue.",
+        "correct": 4,
+        "why": "E 段采访者没有马上追问，沉默过后，卖花人主动提到轮流帮生病邻居看摊。"
+      },
+      {
+        "q": "One participant permitted access to her contribution only at a particular place.",
+        "correct": 8,
+        "why": "I 段受访者不希望有关生意纠纷的录音上网，只允许读者到图书馆收听。"
+      },
+      {
+        "q": "Visitors were given the option of hearing a worker's story by tracing a route.",
+        "correct": 9,
+        "why": "J 段 a line across the map 和 follow 对应 tracing a route。此题问改进后的做法，与上面问原设计缺陷的题同段。"
+      }
+    ],
+    "words": [
+      [
+        "earn a living",
+        "谋生"
+      ],
+      [
+        "taken turns",
+        "轮流做某事"
+      ],
+      [
+        "settle the disagreement",
+        "解决分歧"
+      ],
+      [
+        "bring up",
+        "调出，显示"
+      ],
+      [
+        "set their watches by it",
+        "以它为准校对手表"
+      ]
+    ],
+    "focus": [
+      "What seems too ordinary to mention today might be exactly what a future listener wants to know.",
+      "今天看来平常得不值一提的事情，或许恰恰是未来听众想知道的。",
+      "第一个 What 引导主语从句，too ordinary to mention 表示平常得不值一提。主句的谓语是 might be，第二个 what 引导表语从句。"
+    ],
+    "speak": "Whom would you interview to record the history of a place you know well? What would you ask first?"
+  },
+  {
+    "day": 17,
+    "kind": "bank",
+    "title": "当课程字幕需要校对",
+    "en": "The Cost of a Missing Word",
+    "tip": "分清一个词在不同位置的词性。再看上下文，找出技术问题和解决办法的对应关系。",
+    "paras": [
+      "At the start of term, a college bought software that could turn a recorded lecture into written captions within minutes. Staff hoped it would {{1}} students who had difficulty hearing the lecturer or who needed to study in a noisy environment.",
+      "The first complaints concerned the way the text was divided. A line would often end in the middle of a phrase, forcing readers to wait for the next line before the meaning became {{2}}. The college asked a group of students to mark the places where they would {{3}} pause when reading aloud. These marks helped editors choose better points at which to break the lines.",
+      "A more serious issue came to light when a lecturer {{4}} the captions with her original recording. The software had left out the word 'not' from the sentence, 'The two materials do not weigh the same.' The sentence was still {{5}} correct, yet it now suggested that the materials had the same weight.",
+      "The college could hardly afford to have every word checked twice. Instead, it gave {{6}} to parts of the lecture in which a small error might have a major effect. Editors were asked to pay {{7}} attention to figures, units and comparisons.",
+      "Students can now report a mistake by clicking on the {{8}} line. The system attaches the time to the report {{9}}, so the lecturer can go straight to the right point. This small change has made it easier to {{10}} errors after a lecture is published."
+    ],
+    "bank": [
+      "annual",
+      "automatically",
+      "benefit",
+      "clear",
+      "compared",
+      "competition",
+      "correct",
+      "delayed",
+      "grammatically",
+      "joint",
+      "monthly",
+      "naturally",
+      "particular",
+      "priority",
+      "relevant"
+    ],
+    "quiz": [
+      {
+        "q": "Blank 1",
+        "correct": 2,
+        "why": "第 1 段 would 后用动词原形，students 是直接宾语。字幕能让有听课困难的学生受益，benefit 可作及物动词。"
+      },
+      {
+        "q": "Blank 2",
+        "correct": 3,
+        "why": "第 2 段 became 后需要表语。短语被断开，读者要等到下一行意思才清楚，clear 符合语境。"
+      },
+      {
+        "q": "Blank 3",
+        "correct": 11,
+        "why": "第 2 段指学生朗读时自然会停顿的位置。读者的习惯可以帮助决定断句位置，因此用 naturally 修饰 pause。"
+      },
+      {
+        "q": "Blank 4",
+        "correct": 4,
+        "why": "第 3 段主句用过去时，when 从句也在讲当时的动作。compare A with B 表示“把 A 和 B 对照”。"
+      },
+      {
+        "q": "Blank 5",
+        "correct": 8,
+        "why": "第 3 段删掉 not 后句子仍符合语法，却改变了事实。副词 grammatically 指明在哪个方面仍然正确。"
+      },
+      {
+        "q": "Blank 6",
+        "correct": 13,
+        "why": "第 4 段 give priority to 表示优先处理。预算有限，编辑先检查一旦出错就影响很大的部分。"
+      },
+      {
+        "q": "Blank 7",
+        "correct": 12,
+        "why": "第 4 段 pay particular attention to 表示特别留意。数字、单位和比较关系正是前文提到的重点。"
+      },
+      {
+        "q": "Blank 8",
+        "correct": 14,
+        "why": "第 5 段 the ___ line 指与该处错误对应的字幕行。relevant 表示与所谈问题直接相关。"
+      },
+      {
+        "q": "Blank 9",
+        "correct": 1,
+        "why": "第 5 段系统作为主语，自动给报告附上对应时间。automatically 修饰 attaches，解释了教师为何能快速定位。"
+      },
+      {
+        "q": "Blank 10",
+        "correct": 6,
+        "why": "第 5 段 make it easier to 后接动词原形。定位到出错时间点，方便老师更正已经发布的字幕。correct 在此是动词。"
+      }
+    ],
+    "words": [
+      [
+        "captions",
+        "字幕"
+      ],
+      [
+        "came to light",
+        "显露出来，被发现"
+      ],
+      [
+        "left out",
+        "遗漏，省去"
+      ],
+      [
+        "priority",
+        "优先处理的事，优先权"
+      ],
+      [
+        "figures",
+        "数字，数值"
+      ]
+    ],
+    "focus": [
+      "A line would often end in the middle of a phrase, forcing readers to wait for the next line before the meaning became clear.",
+      "一行字幕常常在短语中间断开，读者不得不等到下一行出现才能弄懂意思。",
+      "would often 描写过去反复发生的事。逗号后的 forcing 引出结果，force sb. to do 表示迫使某人做某事。before 从句交代读懂的时点。"
+    ],
+    "speak": "Which part of a recorded lesson would you check first if you only had five minutes to edit the captions?"
+  },
+  {
+    "day": 20,
+    "kind": "match",
+    "title": "修理站的安静时段",
+    "en": "Who Answers the Phone While the Repairs Get Done?",
+    "tip": "先分清哪些段落在讲试验措施，哪些段落在讲意外后果。题干可能把一个具体事例概括成一般现象。",
+    "paras": [
+      "When a customer phoned North Street Cycles to ask whether a bicycle was ready, any mechanic could answer. It was a feature of the business that the owner, Dan, mentioned with pride. Customers could speak directly to someone who understood their problem. As the workshop grew, however, the mechanics began to miss the dates on which they had promised to return bicycles.",
+      "Dan spent a day beside the phone, noting the reason for each call and how long it lasted. Even on a Friday, the busiest day of the week, the total time seemed too small to explain the delays. He was about to look elsewhere for an explanation when he saw a mechanic remove the same wheel for the second time that morning.",
+      "The mechanic had been called away just as she was about to check a small part behind the wheel. On her return, she had fitted the wheel back onto the bicycle. Only when she reached the final item on her inspection sheet did she realise that she could not remember doing the check. The phone call had lasted barely a minute. Repeating the work took nearly fifteen.",
+      "At the next staff meeting a suggestion was made that all calls should go to a recorded message before noon. That would leave the mornings free for complicated jobs. The sales assistant pointed out that many customers called on their way to work to arrange to leave their bicycles at the shop. By lunchtime they might well have made arrangements elsewhere.",
+      "The team settled on a different experiment. One mechanic would be responsible for all enquiries for two hours at a time, leaving the others free to concentrate. Someone on phone duty could still carry out simple tasks such as sorting spare parts. Each member of the team would take a turn, so that no one would spend an entire working day at the front desk.",
+      "A weakness in the arrangement soon became apparent. The person taking calls often had to cross the workshop to find out whether a part had arrived or when a job would be finished. The interruptions had changed form. A colleague tapping a mechanic on the shoulder could break her concentration just as effectively as the sound of a telephone.",
+      "To make progress visible, each mechanic put a card on a board and moved it along a row as the repair advanced. When a job was held up, a note on the card explained why. Dan had originally suggested writing down the expected finishing time too. The team preferred to put the time of the next update on the card, since a delivery might be delayed without warning.",
+      "At first it appeared that the new system had reduced the amount of work being done. Dan was counting the number of completed repairs per person each week. The mechanic who had taken the most calls usually came last. Once he began counting completed jobs for the workshop as a whole, he could see that the people at the back were getting through enough extra work to cover the difference.",
+      "Young workers identified another cost. They had learnt a great deal by listening to experienced mechanics explain unusual faults to customers. Working at opposite ends of the building meant fewer chances to hear those conversations. Now, at the end of each shift, the person coming off phone duty describes one interesting enquiry and invites the others to suggest how they would have handled it.",
+      "Calls about urgent matters still get through immediately. Once a customer rang to report that the wrong bicycle had been loaded into a delivery van. The driver had yet to leave the yard. In a case like that, the few minutes saved by passing on a message at once can prevent a considerably longer delay later.",
+      "After a month Dan asked customers a different question. Had they needed to contact the shop more than once about the same repair? A few people said yes. Their answers led to a small change in practice. Whoever promised to call back now wrote the customer's name and number on the board, along with the name of the person expected to make the call."
+    ],
+    "quiz": [
+      {
+        "q": "Judging output at the level of the business gave a different impression from comparing individual workers.",
+        "correct": 7,
+        "why": "H 段把每名技工完成的维修数改为全店完成总数。接电话的人产出少，但其他人的增量弥补了差额。"
+      },
+      {
+        "q": "A proposal to stop answering the phone for part of the day could have driven potential customers to competitors.",
+        "correct": 3,
+        "why": "D 段建议上午全部转语音留言。想在上班途中送修的顾客可能等不到中午就找了别家。"
+      },
+      {
+        "q": "A change in the source of disturbances initially did little to reduce their effect.",
+        "correct": 5,
+        "why": "F 段电话声变成了同事拍肩询问，打断注意力的效果一样。关键是 changed form 和 just as effectively。"
+      },
+      {
+        "q": "Feedback from customers led to a clearer record of who was to carry out a particular promise.",
+        "correct": 10,
+        "why": "K 段顾客反映同一件事还要多次联系，店里于是把负责回电的员工姓名也写在板上。"
+      },
+      {
+        "q": "A measurement made on the day with the heaviest demand left the owner puzzled.",
+        "correct": 1,
+        "why": "B 段提到最忙的星期五。电话总时长仍短得无法解释延期，因此店主打算寻找别的原因。"
+      },
+      {
+        "q": "The new distribution of responsibilities reduced opportunities for staff to learn informally.",
+        "correct": 8,
+        "why": "I 段年轻员工以前靠旁听积累经验，分开工作后少了这样的机会。informally 对应日常旁听。"
+      },
+      {
+        "q": "Staff chose to tell people when more information would be available instead of predicting an uncertain outcome.",
+        "correct": 6,
+        "why": "G 段送货时间可能变动，因此技工记录下次更新进度的时间，避免承诺完工时刻。"
+      },
+      {
+        "q": "Uncertainty about whether a task had been performed resulted in work being done twice.",
+        "correct": 2,
+        "why": "C 段工人不能确定是否已经检查过车轮后的零件，只能返工。B 段只是观察到拆了两次车轮，没有交代原因。"
+      },
+      {
+        "q": "A mistake involving transport illustrated why some interruptions were still necessary.",
+        "correct": 9,
+        "why": "J 段举例说送货车装错了自行车，司机还没出发，需要立刻传话才能避免更大的延误。"
+      },
+      {
+        "q": "Work that required little concentration could be combined with handling enquiries.",
+        "correct": 4,
+        "why": "E 段轮值接听电话时仍能做简单的零件整理。sorting spare parts 是对 little concentration 的具体说明。"
+      }
+    ],
+    "words": [
+      [
+        "with pride",
+        "自豪地"
+      ],
+      [
+        "settled on",
+        "选定，决定采用"
+      ],
+      [
+        "held up",
+        "被耽搁，受阻"
+      ],
+      [
+        "as a whole",
+        "作为一个整体"
+      ],
+      [
+        "had yet to",
+        "当时尚未"
+      ]
+    ],
+    "focus": [
+      "Only when she reached the final item on her inspection sheet did she realise that she could not remember doing the check.",
+      "直到检查表的最后一项，她才意识到自己想不起来是否做过那项检查。",
+      "Only when 引导的状语放到句首，主句部分倒装，助动词 did 提到 she 前。remember doing 表示记得做过某事。"
+    ],
+    "speak": "How could a student group keep interruptions to a minimum without losing useful opportunities to learn from each other?"
+  },
+  {
+    "day": 24,
+    "kind": "bank",
+    "title": "一把椅子的第二次寿命",
+    "en": "A Second Life for Office Chairs",
+    "tip": "注意多义词和固定搭配。读完整段，找出描述采购原则发生变化的线索。",
+    "paras": [
+      "An office chair may travel no farther than a few metres in a typical working day. Yet when a single wheel breaks, the whole chair may be sent away for disposal. At a small design firm, the office manager decided to find out why such a {{1}} fault could bring years of service to an end.",
+      "The answer lay partly in the way the firm bought furniture. Each department had been free to {{2}} its own chairs. As a result, the building contained more than a dozen models. Even when two wheels looked {{3}}, the metal pins holding them in place could differ in length. Keeping a supply of spare parts for every model took up {{4}} space.",
+      "The manager asked suppliers to provide a list of parts that could be replaced using {{5}} tools such as a screwdriver. She also wanted a written {{6}} that these parts would remain available for at least five years. A low purchase price alone would no longer be {{7}} to win a contract.",
+      "The firm now gives each chair a label bearing a code. By entering the code, staff can {{8}} the instructions for removing a damaged part. The system also records how {{9}} each model needs repairs. When the next order is placed, these records will help the manager take the cost of maintenance into {{10}}."
+    ],
+    "bank": [
+      "access",
+      "account",
+      "cancel",
+      "closely",
+      "considerable",
+      "expense",
+      "frequently",
+      "guarantee",
+      "identical",
+      "minor",
+      "ordinary",
+      "remark",
+      "select",
+      "smoothly",
+      "sufficient"
+    ],
+    "quiz": [
+      {
+        "q": "Blank 1",
+        "correct": 9,
+        "why": "第 1 段 a single wheel 与 the whole chair 形成对照。一个小故障就让整把椅子报废，minor 表示较小的。"
+      },
+      {
+        "q": "Blank 2",
+        "correct": 12,
+        "why": "第 2 段 be free to 后接动词原形。每个部门能自行挑选椅子，才有了后面型号繁多的问题。"
+      },
+      {
+        "q": "Blank 3",
+        "correct": 8,
+        "why": "第 2 段 looked 后接形容词作表语。Even when 引出让步，外观完全相同，里面的金属销长度却可能不同。"
+      },
+      {
+        "q": "Blank 4",
+        "correct": 4,
+        "why": "第 2 段 take up space 表示占空间。型号多，每一种都要备货，就需要相当大的空间。"
+      },
+      {
+        "q": "Blank 5",
+        "correct": 10,
+        "why": "第 3 段 such as 给出 screwdriver 这个例子，说明员工只要用螺丝刀一类普通工具就能换零件。"
+      },
+      {
+        "q": "Blank 6",
+        "correct": 7,
+        "why": "第 3 段 a written ___ 后由 that 从句交代具体内容。对未来至少五年供应零件作书面保证，用 guarantee。"
+      },
+      {
+        "q": "Blank 7",
+        "correct": 14,
+        "why": "第 3 段 be sufficient to do 表示足以做某事。采购条件增加，低价这一项已不足以赢得合同。"
+      },
+      {
+        "q": "Blank 8",
+        "correct": 0,
+        "why": "第 4 段 can 后接动词原形。输入编号可以查阅说明，access 作动词时直接接宾语。"
+      },
+      {
+        "q": "Blank 9",
+        "correct": 6,
+        "why": "第 4 段记录的是每种椅子需要维修的频率。how frequently 表示“多频繁”，为下次估算维护费用提供依据。"
+      },
+      {
+        "q": "Blank 10",
+        "correct": 1,
+        "why": "第 4 段 take ... into account 是“把……考虑在内”。这里宾语较长，先找出两端的 take 和 into。"
+      }
+    ],
+    "words": [
+      [
+        "disposal",
+        "处置，废弃处理"
+      ],
+      [
+        "in place",
+        "在原位，固定到位"
+      ],
+      [
+        "spare parts",
+        "备用零件"
+      ],
+      [
+        "sufficient",
+        "足够的，充分的"
+      ],
+      [
+        "maintenance",
+        "维护，保养"
+      ]
+    ],
+    "focus": [
+      "Even when two wheels looked identical, the metal pins holding them in place could differ in length.",
+      "即便两个轮子外观看起来完全一样，固定它们的金属销也可能长短不同。",
+      "Even when 引导让步意味的时间从句。主句主语是 the metal pins，holding them in place 修饰 pins，them 回指 wheels。differ in 表示在某方面不同。"
+    ],
+    "speak": "Why might a company be willing to pay more for a chair that is easy to repair?"
+  },
+  {
+    "day": 27,
+    "kind": "match",
+    "title": "城市的树荫该落在哪里",
+    "en": "A Map of Shade for a Changing City",
+    "tip": "把题干中表示时间、比较范围和衡量标准的词标出来。尤其要区分已完成的措施、尚待检验的预测和居民提出的意见。",
+    "paras": [
+      "A photograph taken from the air made the southern district of Bellford look surprisingly green. A broad strip of trees ran along the river and the roofs of houses were barely visible through the leaves. Yet when the city invited residents to suggest places where summer heat was a problem, more requests came from this district than from any other. What had the photograph failed to show?",
+      "Part of the explanation emerged when a planning officer drew the boundaries of private property on the photograph. Much of the green area belonged to houses with large gardens. The trees grew towards the rear of the properties, a long way from the pavement. A person walking down the main road could pass a whole row of these gardens without once getting out of the sun.",
+      "Even a detailed map of public trees would have left an important question unanswered. A tall building can cast a shadow across a street in the morning and leave the same street exposed a few hours later. A map made from a single flight records conditions at one particular moment. The people who wrote to the city were describing journeys made throughout the day.",
+      "To find out when shade was needed, the city recruited volunteers to walk along selected routes at different hours. Each person carried a paper map and marked the places where they stopped. At first, the instructions said nothing about the length of these stops. That changed after a volunteer pointed out that she spent longer waiting at one busy crossing than walking the entire length of the street beyond it.",
+      "The team also interviewed people who rarely walked anywhere in summer. Finding them meant going beyond the pavements on which the volunteers had been counting pedestrians. At a local community centre, several older residents explained that they had given up their afternoon trips to the shops because there was nowhere cool to rest on the way. An empty street could be evidence of demand that was never being met.",
+      "Officials had planned to rank streets by the total number of people using them. The interviews persuaded them to add another measure. They would count the extra minutes needed to reach the same destination by a shaded route. A sunny pavement with a comfortable alternative just across the road would be given less attention than the only path connecting a housing estate to a station.",
+      "On one of the highest-ranking streets, work stopped almost as soon as it began. Under a narrow section of pavement lay a collection of pipes and cables that left little room for roots. An engineer suggested moving two parking spaces to the next block. This would allow the planting area to extend into a section of road where there were no underground services.",
+      "Outside the public swimming pool, the difficulty was different. There was plenty of space for planting, but the trees chosen for the site would take years to provide much cover. The pool manager arranged to put up a large piece of cloth above the queue each summer. The supports could be removed once the branches reached far enough over the waiting area.",
+      "When the council drew up its budget, it set aside money for watering and replacing trees during their first few summers. This meant that fewer could be planted in the first year. Some members objected until the gardener showed them two streets where young trees from an earlier campaign had died. The old budget had covered the cost of buying and planting them and had ended there.",
+      "The public can now see two versions of the map. One shows the shade available today. The other gives an estimate of the cover that existing trees could provide in ten years if they survived and grew as expected. By moving between the two, a resident can see whether a gap is likely to disappear on its own or will require further work.",
+      "In the coming summer the city plans to repeat the walks. Volunteers will also return to the community centre to ask whether anyone has resumed a journey previously abandoned in hot weather. For the planning officer, a particularly encouraging result would be a shopping street that looked busier on a warm afternoon, even if its appearance from the air had changed very little."
+    ],
+    "quiz": [
+      {
+        "q": "Relying on observations of people already outdoors would have excluded residents whose travel had been most restricted.",
+        "correct": 4,
+        "why": "E 段一些居民因无处乘凉干脆取消了出行。在街上数行人就会漏掉这些人，必须去社区中心访谈。"
+      },
+      {
+        "q": "Evidence of the failure of an earlier effort helped justify a reduction in the initial planting target.",
+        "correct": 8,
+        "why": "I 段以前的树因缺少后续养护而枯死，园丁用这个例子解释为何先留出养护费、第一年少种一些。"
+      },
+      {
+        "q": "The movement of shadows limits what can be learned from a picture taken at a single point in time.",
+        "correct": 2,
+        "why": "C 段早晨被楼影覆盖的街道，几小时后可能已在烈日下。一次航拍只能反映某个时刻的状况。"
+      },
+      {
+        "q": "The inconvenience of taking a different path became a factor in deciding which locations deserved priority.",
+        "correct": 5,
+        "why": "F 段新指标是走有树荫的替代路线要多花多少分钟。绕行成本越高，原路段越应优先改善。"
+      },
+      {
+        "q": "A future assessment will examine whether improvements have enabled people to make trips they had stopped making.",
+        "correct": 10,
+        "why": "K 段计划明年夏天回访居民，看他们是否 resumed a journey。E 段解释失去的出行，这里才是未来的评估。"
+      },
+      {
+        "q": "Changing where vehicles could be left was proposed as a way round a physical barrier to planting.",
+        "correct": 6,
+        "why": "G 段地下管线占了树根的空间。工程师提议挪走两个停车位，把种植区延伸到没有管线的路面。"
+      },
+      {
+        "q": "The position of trees within residential land limited their value to people passing by.",
+        "correct": 1,
+        "why": "B 段私家花园的树长在房屋后部，离人行道远，过路行人享受不到它们的阴凉。"
+      },
+      {
+        "q": "Forecasts shown to the public depend on assumptions about the continued development of trees already in place.",
+        "correct": 9,
+        "why": "J 段预测图带有 if 条件。十年后能有多少树荫，取决于现有树木是否存活并按预期生长。"
+      },
+      {
+        "q": "A participant's experience led the organisers to collect information about time spent standing still.",
+        "correct": 3,
+        "why": "D 段一位志愿者发现等过马路比走完整条街还久，促使组织者开始关注每次停留的时长。"
+      },
+      {
+        "q": "A temporary structure was designed to serve the same purpose as natural cover until the latter became adequate.",
+        "correct": 7,
+        "why": "H 段泳池外先用布遮阳，等树枝长到足以覆盖排队区再撤掉支架。the latter 指 natural cover。"
+      }
+    ],
+    "words": [
+      [
+        "cast a shadow",
+        "投下阴影"
+      ],
+      [
+        "throughout the day",
+        "一整天，在一天中的不同时间"
+      ],
+      [
+        "barely visible",
+        "几乎看不见的"
+      ],
+      [
+        "on its own",
+        "自行，独自"
+      ],
+      [
+        "resumed",
+        "恢复，重新开始"
+      ]
+    ],
+    "focus": [
+      "By moving between the two, a resident can see whether a gap is likely to disappear on its own or will require further work.",
+      "居民在两幅地图间来回切换，就能看出某处遮阴的缺口能否自行消失，还是需要进一步干预。",
+      "By doing 引出手段，the two 指现状图和预测图。whether 引导 see 的宾语从句，or 连接两个共用主语 a gap 的谓语。"
+    ],
+    "speak": "How would you decide which public space in your city should get more shade first?"
+  }
+]

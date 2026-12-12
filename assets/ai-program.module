@@ -1,0 +1,47 @@
+  // 每个任务各用一条带时间的偏好记录，让手机和网页能分别勾选不同任务。
+  const aiWeeks=DATA.aiProgram||[];
+  const aiFlags=n=>aiWeeks[n-1].tasks.map((_,i)=>currentPref('ai8-w'+n+'d'+i,false)===true);
+  const aiCount=n=>aiFlags(n).filter(Boolean).length;
+  function aiEntry(){
+    if(!aiWeeks.length)return '';
+    const i=aiWeeks.findIndex((w,j)=>aiCount(j+1)<6), n=i<0?8:i+1;
+    const total=aiWeeks.reduce((s,_,j)=>s+aiCount(j+1),0);
+    return '<a class="ai-start" href="#/ai-plan/'+n+'">'+picture('neural')+
+      '<span><b>AI 研究生进阶</b><small>'+(i<0?'全部完成 · 复盘答辩':'第 '+n+' 周 · '+esc(aiWeeks[n-1].title))+'</small></span>'+
+      '<strong>'+total+' / 48</strong>'+arrow()+'</a>';
+  }
+  function aiResources(w){
+    const links=(pairs,label,cls)=>pairs.map(([name,url])=>
+      '<a class="ai-resource" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><span class="'+cls+'">'+label+'</span><b>'+esc(name)+'</b><i aria-hidden="true">↗</i></a>').join('');
+    return '<div class="surface">'+links(w.videos,'B 站','video')+links(w.docs,'文档','doc')+'</div>';
+  }
+  VIEWS['ai-plan']={html(r){
+    if(!aiWeeks.length)return notice('请联网刷新课程数据。','#/today','首页');
+    const n=/^[1-8]$/.test(r.arg)?Number(r.arg):1, w=aiWeeks[n-1], flags=aiFlags(n);
+    const weeks=aiWeeks.map((v,i)=>'<a href="#/ai-plan/'+(i+1)+'" aria-label="第 '+(i+1)+' 周 '+esc(v.title)+'" '+(n===i+1?'aria-current="page"':'')+'><b>'+pad(i+1)+'</b><small data-ai-count="'+(i+1)+'">'+aiCount(i+1)+'/6</small></a>').join('');
+    const tasks=w.tasks.map((task,i)=>'<label class="ai-check"><input type="checkbox" data-ai-check="'+i+'" '+(flags[i]?'checked':'')+'><b>周'+'一二三四五六'[i]+'</b><span>'+esc(task)+'</span></label>').join('');
+    const units=w.ids.map(k=>UNIT[k]);
+    return crumb('#/today','首页','<a href="#/review">到期复习</a>')+
+      '<div class="ai-page"><div class="ai-heading"><small>AI 研究生进阶　/　第 '+n+' 周</small><h1>'+esc(w.title)+'</h1><p>'+esc(w.goal)+'</p></div>'+
+      '<nav aria-label="切换进阶周次" class="ai-weeks">'+weeks+'</nav>'+
+      '<p class="ai-tip">前四周训练与评测，后四周做语言模型与研究。每天按 2 小时推导、3 小时实验、1 小时英语安排，周六验收。</p>'+
+      section('视频与文档')+aiResources(w)+'<p class="ai-tip">点开后在站外学习，需联网。下方讲义与任务可离线使用。</p>'+
+      section('本周讲义')+'<div class="surface ai-guide"><p>'+esc(w.guide)+'</p><b>先独立回答</b><p>'+esc(w.question)+'</p><details><summary>展开核对思路</summary><p>'+esc(w.answer)+'</p></details></div>'+
+      section('配套精读 · '+numDone(units)+' / '+units.length+' 课通过')+'<div class="surface">'+units.map(unitRow).join('')+'</div>'+
+      section('实验任务')+'<p class="ai-tip">完成后手动勾选。任务与随堂成绩分开记录。</p><div class="surface">'+tasks+'</div>'+
+      section('实验记录')+'<textarea aria-label="本周实验记录" data-ai-log maxlength="1800" rows="5" placeholder="写下假设、数据版本、结果、失败原因与下次改动">'+esc(String(currentPref('ai8-log'+n,'')))+'</textarea>'+
+      '<p class="ai-tip" data-ai-save>记录随学习进度同步，同一周笔记以最后一次编辑为准。</p>'+
+      '<div class="lesson-next">'+(n>1?'<a class="btn plain" href="#/ai-plan/'+(n-1)+'">上一周</a>':'')+
+      (n<8?jump('#/ai-plan/'+(n+1),'第 '+(n+1)+' 周'):jump('#/report','学习报告'))+'</div></div>';
+  },mount(r){
+    const n=/^[1-8]$/.test(r.arg)?Number(r.arg):1;
+    $$('[data-ai-check]').forEach(el=>el.onchange=()=>{
+      pref('ai8-w'+n+'d'+el.dataset.aiCheck,el.checked);
+      $('[data-ai-count="'+n+'"]').textContent=aiCount(n)+'/6';
+    });
+    const note=$('[data-ai-log]');
+    if(note)note.oninput=()=>{
+      pref('ai8-log'+n,note.value.slice(0,1800));
+      $('[data-ai-save]').textContent='已记录 '+note.value.length+' / 1800 字 · 随学习进度同步';
+    };
+  }};

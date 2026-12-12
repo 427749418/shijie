@@ -1,0 +1,257 @@
+  // 日常英语：听读 / 理解 / 开口 / 自己说。进度独立，词组复用 FSRS 引擎。
+  const EN=DATA.english||[], engDay=n=>EN[Number(n)-1];
+  const englishState=u=>S.english[u.day]||{};
+  const englishDone=()=>EN.filter(u=>englishState(u).done).length;
+  const byDay=n=>'#/english/'+n;
+  const englishNext=()=>EN.find(u=>!englishState(u).done)||EN[EN.length-1];
+  const navEn=(u,i)=>byDay(u.day)+'?step='+i;
+  function phraseSource(key){
+    const m=/^(c?)(\d{1,2})_([0-4])$/.exec(key);
+    if(!m)return;
+    const unit=(m[1]?DATA.cet:DATA.english)?.[+m[2]-1];
+    return unit?.words?.[+m[3]]?unit:undefined;
+  }
+  function phraseQueue(){
+    const now=Date.now();
+    return Object.entries(S.phrases||{}).filter(([key,r])=>phraseSource(key)&&M.due(r)<=now)
+      .sort((a,b)=>M.order(a[1],b[1],now));
+  }
+
+  function nextStage(u){
+    const r=englishState(u);
+    if(r.done)return 0;
+    if(!r.read && !r.answers?.some(Number.isInteger))return 0;
+    if(!understood(u))return 1;
+    if(!spoken(u))return 2;
+    return 3;
+  }
+  function understood(u){return u.quiz.every((q,i)=>englishState(u).answers?.[i]===q.correct);}
+  function spoken(u){return u.say.every((_,i)=>englishState(u).spoken?.[i]);}
+  function enUpdate(u,values){
+    const prev=englishState(u);
+    S.english[u.day]={...prev,...values,t:Date.now()};touch('english');
+  }
+  function tongue(){return '<svg class="tongue" viewBox="0 0 92 68" aria-hidden="true"><circle cx="54" cy="34" r="30" fill="#ffcb88"/><path d="M23 12h38q8 0 8 8v18q0 8-8 8H40L28 56V46h-5q-8 0-8-8V20q0-8 8-8" fill="#175947"/><g stroke="#fff6dc" stroke-linecap="round" stroke-width="3"><path d="M29 26v7m7-12v18m7-14v10m7-16v22m7-15v7"/></g><path d="M76 4v12m-6-6h12" stroke="#ae5420" stroke-width="2.5" stroke-linecap="round"/></svg>';}
+  Object.assign(ICONS,{
+    english:'<path d="M4 4h16q2 0 2 2v10q0 2-2 2h-7l-5 4v-4H4q-2 0-2-2V6q0-2 2-2ZM7 12v-2m3 4V8m4 7V7m3 5v-2"/>',
+    volume:'<path d="M3 9h4l5-4v14l-5-4H3ZM16 8q4 4 0 8m3-11q7 7 0 14"/>',
+    mic:'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-3 0h6"/>',
+    movie:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3zM3 8h3m12 0h3M3 16h3m12 0h3"/>'
+  });
+  const duolingoURL="https://www.duolingo.com/learn";
+  const duoLink=(cls='')=>'<a href="'+duolingoURL+'" class="'+cls+'" rel="noopener noreferrer">'+icon('open')+'打开多邻国</a>';
+  ICONS.open='<path d="M14 4h6v6M20 4 10 14M10 5H5q-2 0-2 2v12q0 2 2 2h12q2 0 2-2v-5"/>';
+  function duoCheck(home=false){
+    const marked=currentPref('duoDay','')===today();
+    let pending=false;
+    try{pending=sessionStorage.getItem('study.duoOpened')===today();}catch{}
+    return '<button data-en="warmup" aria-pressed="'+marked+'" class="'+(home?'duo-return ':'')+(marked?'marked':'')+'"'+(home&&!pending&&!marked?' hidden':'')+'>'+(home?'多邻国 · ':'')+(marked?'今日已练 · 撤销':'我今天练过了')+'</button>';
+  }
+  // 仅记住本次跳转，用户回来后自行确认。外部账户和成绩不会被读取。
+  app.addEventListener('click',evt=>{
+    if(evt.target.closest('a')?.href!==duolingoURL)return;
+    try{sessionStorage.setItem('study.duoOpened',today());}catch{}
+    const check=$('.duo-return');if(check)check.hidden=false;
+  });
+  function warmup(){
+    return '<section class="duo">'+duoLink()+duoCheck()+'<p>可选热身 · 在多邻国点哑铃，选听力或口语练 5 分钟。回来手动勾选即可。</p></section>';
+  }
+  function dailyEnglish(){
+    return '<div class="en-quick">'+duoLink()+'<a href="#/docs">'+icon('docs')+'学习资料</a></div>'+duoCheck(true);
+  }
+  function englishSummary(){
+    const finished=englishDone(),due=phraseQueue().length;
+    const responses=EN.flatMap(u=>u.quiz.flatMap((q,i)=>{const v=englishState(u).first?.[i];return Number.isInteger(v)?[q.correct===v]:[];}));
+    const said=EN.reduce((n,u)=>n+(englishState(u).spoken||[]).filter(Boolean).length,0);
+    return section('入门英语','#/english-map','全部 28 天')+'<div class="surface en-summary"><div class="figures"><div><b>'+finished+'</b>完成天数</div><div><b>'+(responses.length?percent(responses.filter(Boolean).length,responses.length)+'%':'待测')+'</b>阅读首答</div><div><b>'+said+'</b>自评开口轮数</div></div>'+
+      rowLink('#/phrases','english','mint','词组回忆',Object.keys(S.phrases).length+' 个已排期 · '+due+' 个到期')+'</div>';
+  }
+  const shelfData=[
+    {day:3,kind:'book',name:'Text messages to a friend',cn:'给朋友发短信',site:'British Council · A1 免费短文',url:'https://learnenglish.britishcouncil.org/free-resources/reading/a1/text-messages-friend',job:'先遮住词典，找出朋友们什么时候、在哪里见面。把约定改成自己的周末计划。',frame:'Let’s meet at ___ on ___.'},
+    {day:7,kind:'film',name:'Winnie the Pooh',cn:'小熊维尼（2011）',site:'Disney · 影片与预告',url:'https://movies.disney.com/winnie-the-pooh',job:'挑一段大家一起找东西的对话。只听谁丢了什么，不必听懂歌词。用一句话问朋友能不能帮忙。',frame:'I can’t find my ___. Can you help me?'},
+    {day:10,kind:'book',name:'Robin Hood',cn:'罗宾汉',site:'Penguin Readers · Starter 简写本',url:'https://www.penguinreaders.co.uk/ladybird-books/robin-hood/',job:'读开头两页，找到地点和人物。先用一句话说罗宾住在哪，再说他帮助了谁。',frame:'He lives in ___. He helps ___.'},
+    {day:14,kind:'film',name:'Finding Nemo',cn:'海底总动员',site:'Pixar · 影片介绍',url:'https://www.pixar.com/finding-nemo',job:'从尼莫和爸爸说话的片段开始。先根据动作猜心情，再听一个问句。用英语问路或说明要找谁。',frame:'I’m looking for ___. Where can I find ___?'},
+    {day:17,kind:'book',name:'The Happy Prince',cn:'快乐王子',site:'Penguin Readers · Starter 简写本',url:'https://www.penguinreaders.co.uk/ladybird-books/the-happy-prince/',job:'先看插画再读一页。圈出一个人、一件物品和一个动作，试着讲清楚谁给了谁什么。',frame:'He gives ___ to ___. It helps ___.'},
+    {day:21,kind:'film',name:'Toy Story',cn:'玩具总动员',site:'Pixar · 影片与短片',url:'https://www.pixar.com/toy-story',job:'可以先看官网的 I’m Woody 片段。注意角色如何介绍自己。换成自己的名字，介绍一位朋友。',frame:'Hi, I’m ___. This is my friend ___.'},
+    {day:24,kind:'book',name:'The Knight’s Tale',cn:'骑士的故事',site:'Penguin Readers · Starter 简写本',url:'https://www.penguinreaders.co.uk/ladybird-books/the-knights-tale/',job:'先看两页，挑出两个人物并指出他们在做什么。遇到长句，先只找主语和动词。',frame:'They are ___. One of them wants to ___.'},
+    {day:28,kind:'film',name:'Inside Out',cn:'头脑特工队',site:'Pixar · 影片介绍',url:'https://www.pixar.com/inside-out',job:'选莱莉谈新生活的片段，观察表情和声音。用自己的经历说一次开心、紧张或想家的原因。',frame:'I feel ___ when ___. Today I feel ___.'}
+  ];
+  const advancedShelf=[
+    {day:3,lesson:1,kind:'book',name:'The Gift of the Magi',cn:'麦琪的礼物 · 欧·亨利',url:'https://www.gutenberg.org/ebooks/7256',job:'精读开头 300 词。注意反复出现的金额，找出两个体现主人公处境的细节。读完故事后，用 50 词说明结局为何出人意料。',frame:'What initially appears to be ___ turns out to be ___.'},
+    {day:7,lesson:4,kind:'film',name:'Ratatouille',cn:'美食总动员',url:'https://www.pixar.com/ratatouille',job:'选一段关于谁有资格成为厨师的争论。记录双方各一个理由，关字幕后用一句让步句评价其中一方。',frame:'Although ___ may matter, it does not necessarily follow that ___.'},
+    {day:10,lesson:8,kind:'book',name:'The Secret Garden',cn:'秘密花园 · 弗朗西丝·霍奇森·伯内特',url:'https://www.gutenberg.org/ebooks/113',job:'读第一章开头约 350 词。划出作者对玛丽的评价，再各找一条与家庭环境、个人行为有关的证据。',frame:'The narrator describes ___ as ___, partly because ___.'},
+    {day:14,lesson:11,kind:'film',name:'Finding Nemo',cn:'海底总动员',url:'https://www.pixar.com/finding-nemo',job:'选父子就安全和独立产生分歧的片段。记下父亲没有明说的担心，复听后用间接引语转述两人的理由。',frame:'While the father is concerned about ___, his son believes that ___.'},
+    {day:17,lesson:15,kind:'book',name:'The Adventures of Sherlock Holmes',cn:'福尔摩斯探案集 · 阿瑟·柯南·道尔',url:'https://www.gutenberg.org/ebooks/1661',job:'在第一篇 A Scandal in Bohemia 中找到福尔摩斯观察华生的段落。把观察到的事实和推断分两栏，用英语解释一条推理。',frame:'The fact that ___ suggests that ___, but it does not prove ___.'},
+    {day:21,lesson:18,kind:'film',name:'Inside Out',cn:'头脑特工队',url:'https://www.pixar.com/inside-out',job:'选莱莉谈论搬家前后的片段。先听语气判断情绪，再核对字幕，用两处细节论证自己的判断。',frame:'Judging by ___ and ___, I would say that ___.'},
+    {day:24,lesson:26,kind:'book',name:'The Time Machine',cn:'时间机器 · 赫伯特·乔治·威尔斯',url:'https://www.gutenberg.org/ebooks/35',job:'读开头讨论第四维度的部分，约 400 词。跳过不影响主旨的术语，找出观点、举例和质疑，各改写一句。',frame:'The speaker draws a comparison between ___ and ___ to illustrate ___.'},
+    {day:28,lesson:25,kind:'film',name:'Soul',cn:'心灵奇旅',url:'https://www.pixar.com/soul',job:'选一段讨论人生目标的对话，听出两种对成功的理解。关掉字幕，用 45 秒概括分歧并给出自己的例子。',frame:'One character defines success in terms of ___, whereas the other values ___.'}
+  ].map(m=>({...m,cet:true,site:m.kind==='book'?'Project Gutenberg · 英文原著':'Pixar · 影片介绍'}));
+  function mediaCard(m){
+    const read=m.kind==='book',checked=S.shelf[(m.cet?'c':'')+m.day]?.done;
+    const companion=engDay(({3:7,7:26,10:2,14:8,17:24,21:1,24:26,28:28})[m.day]);
+    const paired=m.cet?cetDay(m.lesson):companion;
+    return '<article class="surface media-card '+m.kind+'"><div class="media-head">'+glyph(read?'courses':'movie')+'<span class="copy"><small>DAY '+pad(m.day)+' · '+(read?'读一小段':'看一个片段')+'</small><b lang="en">'+m.name+'</b><span>'+m.cn+'</span></span></div><div class="inset"><p>'+m.job+'</p><p class="frame" lang="en">'+m.frame+'</p>'+
+      '<a class="media-link" href="'+m.url+'" target="_blank" rel="noopener noreferrer">'+m.site+' ↗</a>'+
+      '<a class="companion" href="'+(m.cet?cetPath(paired,0):navEn(paired,0))+'">'+icon('volume')+(m.cet?'四级练习':'站内跟读')+' · '+esc(paired.title)+'</a>'+
+      '<button class="en-save '+(checked?'marked':'')+'" data-en="media" data-level="'+(m.cet?'cet':'basic')+'" data-index="'+m.day+'">'+(checked?'已练习 · 撤销':'我已用英语说过一次')+'</button></div></article>';
+  }
+  VIEWS.shelf={html(r){
+    const w=[1,2,3,4].includes(+r.arg)?+r.arg:Math.ceil((useCet()?cetNext():englishNext()).day/7);
+    const advanced=useCet(),picks=advanced?advancedShelf:shelfData;
+    return crumb(advanced?'#/cet-map':'#/english-map','英语计划')+(advanced?head('四级书影选读','每周一段英文原著、一段电影对白。先找证据，再用自己的话概括。'):head('每周读一篇，看一段','每次 5～10 分钟。没有书或片源时，直接点站内跟读。'))+
+      '<div class="segments week-pick">'+[1,2,3,4].map(i=>'<a class="'+(w===i?'on':'')+'" href="#/shelf/'+i+'">第 '+i+' 周</a>').join('')+'</div>'+
+      '<div class="media-pair">'+picks.slice((w-1)*2,w*2).map(mediaCard).join('')+'</div>'+
+      (advanced?'<section class="surface inset"><h2>一段对白听三遍</h2><p>挑 45～90 秒。第一遍不看字幕，记下立场和关键词。第二遍开英文字幕，核对听漏的否定和转折。第三遍关字幕，用自己的例子复述。</p><small>选读是拓展材料。原著请选择网页版阅读，电影链接为片方介绍。完整影片需自行使用授权片源。外站不可用时可直接练站内四级题。</small></section>'+jump('#/cet-map','返回四级计划','ghost'):
+      '<section class="surface inset"><h2>电影只练 30～60 秒</h2><p>第一遍看画面和中文字幕，弄清谁在做什么。第二遍切英文字幕，选一句能用的话，暂停跟读两次。第三遍关字幕，用上面的句框讲自己的事。</p><small>官网提供书目、影片介绍或预告，部分内容可能需要购买或受地区限制。阅读请选择标注的分级简写本，长片请使用已授权片源。示范句均为练习用语。</small></section>'+
+      section('随时可以练的免费材料')+
+      '<div class="surface en-sources"><a href="https://learnenglish.britishcouncil.org/free-resources/reading/a1" target="_blank" rel="noopener noreferrer">British Council · A1 短文与练习 ↗</a><a href="https://learnenglish.britishcouncil.org/free-resources/speaking/a1/meeting-new-people" target="_blank" rel="noopener noreferrer">British Council · 初次见面视频 ↗</a><a href="https://learningenglish.voanews.com/p/5644.html" target="_blank" rel="noopener noreferrer">VOA · Let’s Learn English 入门课 ↗</a></div>');
+  }};
+  VIEWS['english-map']={html(){
+    const n=englishDone(),u=englishNext();
+    return crumb(byDay(u.day),'入门英语',levelButton('cet'))+head('28 天日常英语',n+' / 28 天 · 每天约 15 分钟，按自己的节奏完成。')+bar(n,EN.length)+
+      '<div class="surface en-nav">'+rowLink('#/phrases','cards','mint','词组复习',phraseQueue().length+' 个到期')+rowLink('#/shelf','movie','coral','读物与电影','四周选片和口语小任务')+'</div>'+
+      [1,2,3,4].map((w,i)=>section('第 '+w+' 周 · '+['先开口','出行与购物','生活社交','分享经历'][i],'#/shelf/'+w,'本周书影')+
+      '<div class="surface">'+EN.slice(i*7,w*7).map(l=>{
+        const x=englishState(l),m=shelfData.find(k=>k.day===l.day);
+        return '<a class="unit-row '+(u.day===l.day?'due-day':'')+'" href="'+byDay(l.day)+'"><span class="num '+(x.done?'pass':'')+'">'+(x.done?icon('check'):pad(l.day))+'</span><div class="copy"><b>'+esc(l.title)+'</b><small>'+esc(l.en)+'</small></div>'+(m?'<small>'+(m.kind==='book'?'读物':'电影')+'</small>':'')+arrow()+'</a>';
+      }).join('')+'</div>').join('');
+  }};
+  function speakButton(text,title='听示范'){
+    return '<button data-phrase="'+esc(text)+'" class="voice-btn" aria-label="'+esc(title)+'">'+icon('volume')+(title==='听示范'?'':esc(title))+'</button>';
+  }
+  function audioBar(full){
+    return '<div class="listen-bar">'+(full?'<button data-en="playall">'+icon('volume')+'听全文</button>':'')+'<button data-en="speed">'+(currentPref('englishSlow',true)?'慢速 0.85×':'常速 1×')+'</button><button data-en="stop">停止</button></div>';
+  }
+  function recorder(){
+    return '<section class="surface recording"><div><b>听听自己说得怎么样</b><small>自愿录音，最长 45 秒，仅在本机回放。不开麦也能完成。</small></div>'+
+      '<div class="rec-buttons"><button data-en="record">'+icon('mic')+'开始录音</button><button data-en="play">回放</button><button data-en="clear">删除</button></div>'+
+      '<small id="rec-state" role="status"></small></section>';
+  }
+  app.addEventListener('change',e=>{if(e.target.matches('[data-role=echo]'))pref('echo',e.target.checked);});
+  let translations=false;
+  function reading(u){
+    return '<article class="en-article surface"><div class="listen-bar">'+speakAllBtn()+'<button data-en="speed">'+(currentPref('englishSlow',true)?'慢速 0.85×':'常速 1×')+'</button><button data-en="translate" aria-pressed="'+translations+'">'+(translations?'隐藏中文':'显示中文')+'</button></div>'+
+      u.lines.map(([en,cn],i)=>'<div class="en-line" data-line="'+i+'"><button data-phrase="'+esc(en)+'" aria-label="朗读 '+esc(en)+'"><span lang="en">'+esc(en)+'</span>'+icon('volume')+'</button><span class="translation" '+(translations?'':'hidden')+'>'+esc(cn)+'</span></div>').join('')+
+      '</article><div class="echo-control"><label><input type="checkbox" data-role="echo" '+(currentPref('echo',false)?'checked':'')+'>逐句留白，跟我读</label><span>每句结束后留出跟读时间</span></div>'+section('今天会用的 3 个词组')+'<div class="surface">'+u.words.map(([en,cn])=>'<div class="step-row"><span class="copy"><b lang="en">'+esc(en)+'</b><small>'+esc(cn)+'</small></span>'+speakButton(en)+'</div>').join('')+'</div>'+
+      '<button data-en="read" class="btn">读完了，做 2 道理解题'+icon('arrow')+'</button>';
+  }
+  function speakAllBtn(){return '<button data-en="playall">'+icon('volume')+'听全文</button>';}
+  function comprehension(u){
+    const r=englishState(u);
+    return u.quiz.map((q,i)=>{
+      const choice=r.answers?.[i],ok=choice===q.correct;
+      return '<section class="surface en-quiz" id="en-q'+i+'"><h2>'+(i+1)+'. '+esc(q.q)+'</h2>'+
+        q.options.map((s,j)=>'<button class="answer '+(j===choice?(ok?'right':'miss'):'')+'" data-en="answer" data-index="'+i+'" data-choice="'+j+'" '+(ok?'disabled':'')+'><span>'+String.fromCharCode(65+j)+'</span><b>'+esc(s)+'</b></button>').join('')+
+        (ok?'<p class="en-good">答对了 · '+esc(q.why)+'</p>':Number.isInteger(choice)?'<p class="en-bad">再想想。可以回到短文找线索，再选一次。</p>':'')+'</section>';
+    }).join('')+(understood(u)?jump(navEn(u,2),'开口练对话'):jump(navEn(u,0),'回短文找线索','plain'));
+  }
+  function dialogues(u){
+    const r=englishState(u);
+    return audioBar(false)+'<p class="en-hint">先听对方说，自己回答一句，再打开示范核对。两轮都要开口。</p>'+
+      u.say.map(([ask,cn,reply,translation],i)=>'<section class="surface roleplay" id="en-say'+i+'"><div class="eyebrow">第 '+(i+1)+' 轮 · 对方</div><div class="said"><b lang="en">'+esc(ask)+'</b>'+speakButton(ask)+'</div><small>'+esc(cn)+'</small>'+
+        '<details><summary>我来回答 · 查看示范 '+icon('down')+'</summary><div class="said"><b lang="en">'+esc(reply)+'</b>'+speakButton(reply)+'</div><small>'+esc(translation)+'</small></details>'+
+        '<button class="en-save '+(r.spoken?.[i]?'marked':'')+'" data-en="spoke" data-index="'+i+'">'+(r.spoken?.[i]?'已开口 · 撤销':'我已开口回答')+'</button></section>').join('')+recorder()+jump(navEn(u,3),'换成自己的话');
+  }
+  function ownWords(u){
+    const r=englishState(u),media=shelfData.find(m=>m.day===u.day);
+    return '<section class="surface inset"><h2>不用背课文，说说你自己</h2><p>'+esc(u.task)+'</p><p class="frame" lang="en">'+esc(u.frame)+'</p>'+
+      '<details><summary>听一段示范 '+icon('down')+'</summary><div class="said"><b lang="en">'+esc(u.sample)+'</b>'+speakButton(u.sample)+'</div></details></section>'+
+      recorder()+(media?section('今日书影加餐','#/shelf/'+Math.ceil(u.day/7),'本周推荐')+mediaCard(media):'')+
+      (!understood(u)?jump(navEn(u,1),'先完成两道理解题','plain'):!spoken(u)?jump(navEn(u,2),'先完成两轮口语','plain'):r.done?
+        '<div class="en-good">今天的短文和口语已完成，3 个词组已排入复习。</div>'+jump('#/english-map','查看学习计划'):
+        '<button class="btn" data-en="finish">我已独立表达，完成今天的英语</button>');
+  }
+  VIEWS.english={html(r){
+    const u=engDay(r.arg)||englishNext(),step=[0,1,2,3].includes(+r.q.step)?+r.q.step:nextStage(u);
+    if(!r.arg || r.q.step===undefined){
+      const hash=navEn(u,step);
+      history.replaceState(null,"",hash);ROUTE=parse();
+    }
+    const title=englishState(u).done?'已完成':'约 15 分钟';
+    return '<div class="english"><div class="en-head"><a href="#/english-map">'+icon('courses')+'入门计划</a><a href="#/phrases">词组 '+phraseQueue().length+'</a><a href="#/shelf">'+icon('movie')+'书影</a>'+levelButton('cet')+'</div>'+
+      '<div class="en-cover"><div><small>DAY '+pad(u.day)+' · '+title+'</small><h1 lang="en">'+esc(u.en)+'</h1><b>'+esc(u.title)+'</b></div>'+tongue()+'</div>'+
+      '<div class="lesson-steps">'+['听读','理解','开口','复述'].map((s,i)=>'<a class="'+(step===i?'on':'')+'" href="'+navEn(u,i)+'">'+(i+1)+' '+s+'</a>').join('')+'</div>'+
+      '<div id="sound-msg" hidden role="status"></div>'+(step===0?warmup():'')+[reading,comprehension,dialogues,ownWords][step](u)+
+      (step===0?'<div class="en-footer"><span>点英文逐句听，听第二遍时再看中文。</span><button data-en="offline">离线下载 28 课音频</button></div>':'')+'</div>';
+  }};
+  let activePhrase='',phraseShown=false;
+  function nextPhraseText(){
+    const at=Object.values(S.phrases).map(M.due).filter(t=>t>Date.now());
+    return at.length?dueLabel(Math.min(...at)):'学完一天英语后自动安排';
+  }
+  VIEWS.phrases={html(){
+    const due=phraseQueue(),n=Object.keys(S.phrases).length;
+    let h=crumb('#/english','每日英语')+head('看中文，说英文','已收录 '+n+' 个词组 · '+due.length+' 个到期')+'<div id="sound-msg" hidden role="status"></div>';
+    if(!due.length)return h+notice('当前没有到期词组。下次复习：'+nextPhraseText(),useCet()?'#/cet-map':'#/english-map','选择一天学习');
+    const [key,record]=due[0];if(key!==activePhrase){activePhrase=key;phraseShown=false;}
+    const i=key.split('_')[1],u=phraseSource(key),[en,cn]=u.words[i];
+    h+='<section class="flashcard"><div class="flash-tag">'+(u.kind?'四级':'入门')+' · DAY '+pad(u.day)+' · '+esc(u.title)+'</div><h1>'+esc(cn)+'</h1>'+
+      (phraseShown?'<div class="said"><b lang="en">'+esc(en)+'</b>'+speakButton(en)+'</div>':'<p>先开口说一遍，再核对。</p><button class="btn ghost" data-en="flip">显示英文</button>')+'</section>';
+    if(phraseShown){
+      const now=Date.now();
+      h+='<div class="rate-row adaptive">'+['忘了','困难','记得','轻松'].map((name,i)=>'<button class="rate '+['again','fuzzy','good','easy'][i]+'" data-en="rate" data-index="'+i+'">'+name+'<small>'+M.dueText(M.grade(record,i,now,targetRate()).at-now)+'</small></button>').join('')+'</div>';
+    }
+    return h+jump(u.kind?cetPath(u,3):navEn(u,0),u.kind?'回本课看精讲':'回原文听例句','plain');
+  }};
+  app.addEventListener('click',evt=>{
+    const el=evt.target.closest('[data-en]');if(!el)return;
+    const op=el.dataset.en,i=Number(el.dataset.index);
+    if(op==='warmup'){
+      const value=currentPref('duoDay','')===today()?'':today();pref('duoDay',value);
+      el.setAttribute('aria-pressed',String(!!value));
+      el.textContent=(el.matches('.duo-return')?'多邻国 · ':'')+(value?'今日已练 · 撤销':'我今天练过了');el.classList.toggle('marked',!!value);
+      return;
+    }
+    if(op==='media'&&shelfData.some(m=>m.day===i)){
+      const k=(el.dataset.level==='cet'?'c':'')+i;
+      const checked=!S.shelf[k]?.done;S.shelf[k]={t:Date.now(),done:checked};touch('shelf');
+      el.classList.toggle('marked',checked);el.textContent=checked?'已练习 · 撤销':'我已用英语说过一次';return;
+    }
+    if(ROUTE.name==='phrases'){
+      if(op==='flip'){phraseShown=true;render();}
+      if(op==='rate'&&phraseShown&&[0,1,2,3].includes(i)&&activePhrase&&M.due(S.phrases[activePhrase])<=Date.now()){
+        S.phrases[activePhrase]=M.grade(S.phrases[activePhrase],i,Date.now(),targetRate());activePhrase='';phraseShown=false;
+        if(!S.checkins.includes(today()))S.checkins.push(today());
+        touch('phrases');render();
+      }
+      return;
+    }
+    if(ROUTE.name!=='english')return;
+    const u=engDay(ROUTE.arg)||englishNext(),state=englishState(u);
+    if(op==='read'){enUpdate(u,{read:true});location.hash=navEn(u,1);}
+    if(op==='translate'){
+      translations=!translations;el.setAttribute('aria-pressed',String(translations));
+      el.textContent=translations?'隐藏中文':'显示中文';$$('.translation').forEach(node=>node.hidden=!translations);
+    }
+    if(op==='answer'&&u.quiz[i]){
+      const j=Number(el.dataset.choice);if(!u.quiz[i].options[j])return;
+      const answers=(state.answers||[]).slice(),first=(state.first||[]).slice();
+      if(answers[i]===u.quiz[i].correct)return;
+      answers[i]=j;if(!Number.isInteger(first[i]))first[i]=j;
+      enUpdate(u,{read:true,answers,first});render();
+      $('#en-q'+i)?.scrollIntoView({block:'center',behavior:'instant'});
+    }
+    if(op==='spoke'&&u.say[i]){
+      const a=(state.spoken||[]).slice();a[i]=!a[i];enUpdate(u,{spoken:a});
+      el.classList.toggle('marked',a[i]);el.textContent=a[i]?'已开口 · 撤销':'我已开口回答';
+    }
+    if(op==='finish'&&!state.done&&understood(u)&&spoken(u)){
+      const now=Date.now();
+      u.words.forEach((_,j)=>{
+        const key=u.day+'_'+j;
+        if(!S.phrases[key])S.phrases[key]={t:now,at:now+[10*60000,M.DAY,M.DAY][j],b:1};
+      });
+      if(!S.checkins.includes(today()))S.checkins.push(today());
+      if(!S.start){S.start=today();S.u.start=now;}
+      enUpdate(u,{done:true,finished:now});
+      if(!ROUTE.arg)location.hash=navEn(u,3);else render();
+      toast('完成第 '+u.day+' 天，10 分钟后复习第一个词组');
+    }
+  });
+  function englishMounted(){
+    if(ROUTE.name!=='phrases'){activePhrase='';phraseShown=false;}
+    if(ROUTE.name==='english')prepareAudio(engDay(ROUTE.arg)||englishNext());
+    if(ROUTE.name==='phrases'&&activePhrase)prepareAudio(phraseSource(activePhrase));
+    if(ROUTE.name==='cet')prepareAudio(cetDay(ROUTE.arg));
+    reflectAudio();
+  }

@@ -1,0 +1,594 @@
+[
+  {
+    "day": 22,
+    "title": "在酒店办理入住",
+    "en": "A Room for Two",
+    "lines": [
+      [
+        "My sister and I arrive at a small hotel.",
+        "我和姐姐来到一家小旅馆。"
+      ],
+      [
+        "We have a room for two nights.",
+        "我们订了一间房，住两晚。"
+      ],
+      [
+        "I show the woman at the front desk my ID.",
+        "我把证件给前台的女士看。"
+      ],
+      [
+        "Our room is on the third floor.",
+        "我们的房间在三楼。"
+      ],
+      [
+        "Breakfast starts at seven.",
+        "早餐七点开始。"
+      ],
+      [
+        "We put our bags down and go out for dinner.",
+        "我们放下行李，出门吃晚饭。"
+      ]
+    ],
+    "words": [
+      [
+        "two nights",
+        "两晚"
+      ],
+      [
+        "at the front desk",
+        "在前台"
+      ],
+      [
+        "on the third floor",
+        "在三楼"
+      ]
+    ],
+    "quiz": [
+      {
+        "q": "姐妹俩住几晚？",
+        "options": [
+          "一晚",
+          "两晚",
+          "三晚"
+        ],
+        "correct": 1,
+        "why": "two nights 是两晚，third floor 说的是楼层。"
+      },
+      {
+        "q": "她们放下行李后做什么？",
+        "options": [
+          "睡觉",
+          "吃早餐",
+          "外出吃晚饭"
+        ],
+        "correct": 2,
+        "why": "go out for dinner 表示出去吃晚饭。"
+      }
+    ],
+    "say": [
+      [
+        "Good evening. How can I help you?",
+        "晚上好。有什么可以帮您？",
+        "Hi, I have a room for two nights.",
+        "你好，我订了两晚的房间。"
+      ],
+      [
+        "Do you have any questions?",
+        "您有什么问题吗？",
+        "What time is breakfast?",
+        "早餐是几点？"
+      ]
+    ],
+    "task": "说出你订了几晚，接着询问早餐时间。",
+    "frame": "I have a room for ___ nights. What time is breakfast?",
+    "sample": "I have a room for three nights. What time is breakfast?"
+  },
+  {
+    "day": 23,
+    "title": "取快递",
+    "en": "A Parcel for Me",
+    "lines": [
+      [
+        "I get a message on my phone.",
+        "我手机上收到一条信息。"
+      ],
+      [
+        "My parcel is at the shop near my home.",
+        "我的包裹在家附近的商店里。"
+      ],
+      [
+        "I go there after work.",
+        "我下班后去那里。"
+      ],
+      [
+        "The man asks for my name and a number.",
+        "店员问我的名字和取件码。"
+      ],
+      [
+        "I show him the message.",
+        "我给他看了信息。"
+      ],
+      [
+        "He gives me a small box.",
+        "他递给我一个小盒子。"
+      ],
+      [
+        "My new shoes are inside!",
+        "里面是我的新鞋！"
+      ]
+    ],
+    "words": [
+      [
+        "near my home",
+        "在我家附近"
+      ],
+      [
+        "after work",
+        "下班后"
+      ],
+      [
+        "a small box",
+        "一个小盒子"
+      ]
+    ],
+    "quiz": [
+      {
+        "q": "包裹放在哪里？",
+        "options": [
+          "家附近的商店",
+          "办公室",
+          "家门口"
+        ],
+        "correct": 0,
+        "why": "at the shop near my home 指家附近的商店。"
+      },
+      {
+        "q": "店员要确认什么？",
+        "options": [
+          "地址和时间",
+          "名字和取件码",
+          "鞋的尺码"
+        ],
+        "correct": 1,
+        "why": "name and a number 是名字和一串数字。"
+      }
+    ],
+    "say": [
+      [
+        "What can I do for you?",
+        "有什么可以帮你？",
+        "I am here to pick up a parcel.",
+        "我来取包裹。"
+      ],
+      [
+        "Can I see the number, please?",
+        "能让我看一下取件码吗？",
+        "Sure. Here is the message.",
+        "当然。信息在这儿。"
+      ]
+    ],
+    "task": "告诉店员你来取什么，并表示可以给他看信息。",
+    "frame": "I am here to pick up ___. Here is the message.",
+    "sample": "I am here to pick up a box. Here is the message."
+  },
+  {
+    "day": 24,
+    "title": "和邻居借东西",
+    "en": "Can I Borrow a Chair?",
+    "lines": [
+      [
+        "Two friends are coming to my flat tonight.",
+        "今晚有两个朋友要来我家。"
+      ],
+      [
+        "I have a table but only two chairs.",
+        "我有一张桌子，却只有两把椅子。"
+      ],
+      [
+        "I knock on my neighbour’s door.",
+        "我敲了敲邻居的门。"
+      ],
+      [
+        "She lends me a blue chair.",
+        "她借给我一把蓝椅子。"
+      ],
+      [
+        "Now we can all sit down for dinner.",
+        "现在我们都可以坐下来吃饭了。"
+      ],
+      [
+        "I take the chair back in the morning.",
+        "第二天早上我把椅子还了。"
+      ]
+    ],
+    "words": [
+      [
+        "only two chairs",
+        "只有两把椅子"
+      ],
+      [
+        "sit down",
+        "坐下"
+      ],
+      [
+        "in the morning",
+        "在早上"
+      ]
+    ],
+    "quiz": [
+      {
+        "q": "为什么需要再借一把椅子？",
+        "options": [
+          "椅子坏了",
+          "原来的椅子太小",
+          "三个人只有两把椅子"
+        ],
+        "correct": 2,
+        "why": "两个朋友再加上主人，一共三个人。"
+      },
+      {
+        "q": "什么时候还椅子？",
+        "options": [
+          "第二天早上",
+          "当天中午",
+          "晚餐前"
+        ],
+        "correct": 0,
+        "why": "最后一句的 in the morning 是说第二天早上。"
+      }
+    ],
+    "say": [
+      [
+        "Hi! Is everything OK?",
+        "嗨！还好吗？",
+        "Yes, thanks. Can I borrow a chair?",
+        "挺好的，谢谢。我能借一把椅子吗？"
+      ],
+      [
+        "When can you bring it back?",
+        "你什么时候可以还回来？",
+        "Tomorrow morning, if that is OK.",
+        "明天早上可以吗？"
+      ]
+    ],
+    "task": "换成家里需要借的物品，并告诉邻居归还时间。",
+    "frame": "Can I borrow ___? I can bring it back ___.",
+    "sample": "Can I borrow a pen? I can bring it back this evening."
+  },
+  {
+    "day": 25,
+    "title": "在车站确认时间",
+    "en": "The Next Train",
+    "lines": [
+      [
+        "Ben and I want to visit a small town.",
+        "本和我想去一个小镇。"
+      ],
+      [
+        "We get to the station at nine.",
+        "我们九点到车站。"
+      ],
+      [
+        "The first train has already left.",
+        "第一班车已经开走了。"
+      ],
+      [
+        "The next one leaves at half past nine.",
+        "下一班九点半发车。"
+      ],
+      [
+        "We have time for a cup of tea.",
+        "我们还有时间喝杯茶。"
+      ],
+      [
+        "We wait near the door so we can see the clock.",
+        "我们在门口附近等，这样就能看到钟。"
+      ]
+    ],
+    "words": [
+      [
+        "get to the station",
+        "到达车站"
+      ],
+      [
+        "half past nine",
+        "九点半"
+      ],
+      [
+        "a cup of tea",
+        "一杯茶"
+      ]
+    ],
+    "quiz": [
+      {
+        "q": "他们还要等多久？",
+        "options": [
+          "15 分钟",
+          "30 分钟",
+          "60 分钟"
+        ],
+        "correct": 1,
+        "why": "九点到，九点半发车，相差半小时。"
+      },
+      {
+        "q": "为什么在门口等？",
+        "options": [
+          "那里可以坐下",
+          "想买一杯茶",
+          "能看见钟"
+        ],
+        "correct": 2,
+        "why": "so we can see the clock 说明了目的。"
+      }
+    ],
+    "say": [
+      [
+        "What time is the next train?",
+        "下一班车几点？",
+        "It leaves at half past nine.",
+        "九点半开。"
+      ],
+      [
+        "Do we have time for tea?",
+        "我们来得及喝茶吗？",
+        "Yes, we have thirty minutes.",
+        "来得及，还有三十分钟。"
+      ]
+    ],
+    "task": "说出下一班车的时间，以及还剩几分钟。",
+    "frame": "It leaves at ___. We have ___ minutes.",
+    "sample": "It leaves at ten. We have twenty minutes."
+  },
+  {
+    "day": 26,
+    "title": "在图书馆找一本书",
+    "en": "A Book for the Weekend",
+    "lines": [
+      [
+        "I go to the library on Friday afternoon.",
+        "周五下午我去图书馆。"
+      ],
+      [
+        "I want a short story in English.",
+        "我想找一个英文短篇故事。"
+      ],
+      [
+        "The woman at the desk shows me a book about a dog.",
+        "服务台的女士给我看一本讲小狗的书。"
+      ],
+      [
+        "It has pictures on every page.",
+        "每一页都有图。"
+      ],
+      [
+        "I read the first page and understand most of it.",
+        "我读了第一页，大部分都能看懂。"
+      ],
+      [
+        "I take it home for the weekend.",
+        "我把书带回家周末看。"
+      ]
+    ],
+    "words": [
+      [
+        "a short story",
+        "一个短篇故事"
+      ],
+      [
+        "on every page",
+        "在每一页"
+      ],
+      [
+        "most of it",
+        "其中大部分"
+      ]
+    ],
+    "quiz": [
+      {
+        "q": "书的主角是什么？",
+        "options": [
+          "一只狗",
+          "一位老师",
+          "一只猫"
+        ],
+        "correct": 0,
+        "why": "a book about a dog 表示讲一只狗的书。"
+      },
+      {
+        "q": "读完第一页后，主人公觉得怎么样？",
+        "options": [
+          "完全看不懂",
+          "大部分能看懂",
+          "一个生词也没有"
+        ],
+        "correct": 1,
+        "why": "most of it 表示大部分，并非全部。"
+      }
+    ],
+    "say": [
+      [
+        "What kind of book would you like?",
+        "你想要什么样的书？",
+        "I would like a short story in English.",
+        "我想要一篇英文短篇故事。"
+      ],
+      [
+        "Do you like this one?",
+        "这本你喜欢吗？",
+        "Yes. The pictures help me understand it.",
+        "喜欢。图画帮我看懂了它。"
+      ]
+    ],
+    "task": "请别人推荐一本书，并说出你想读的主题。",
+    "frame": "I would like a book about ___. Do you have one with pictures?",
+    "sample": "I would like a book about trains. Do you have one with pictures?"
+  },
+  {
+    "day": 27,
+    "title": "和朋友谈电影",
+    "en": "After the Film",
+    "lines": [
+      [
+        "My friend and I watch a film at home.",
+        "我和朋友在家看电影。"
+      ],
+      [
+        "It is about a girl and her little brother.",
+        "电影讲的是一个女孩和她的弟弟。"
+      ],
+      [
+        "They get lost in a big city.",
+        "他们在大城市里迷了路。"
+      ],
+      [
+        "A kind woman helps them find their way home.",
+        "一位好心的女士帮他们找到了回家的路。"
+      ],
+      [
+        "My friend likes the music.",
+        "我朋友喜欢电影的音乐。"
+      ],
+      [
+        "I like the ending because the children are safe.",
+        "我喜欢结局，因为孩子们平安了。"
+      ]
+    ],
+    "words": [
+      [
+        "at home",
+        "在家"
+      ],
+      [
+        "get lost",
+        "迷路"
+      ],
+      [
+        "find their way home",
+        "找到回家的路"
+      ]
+    ],
+    "quiz": [
+      {
+        "q": "谁帮了两个孩子？",
+        "options": [
+          "司机",
+          "好朋友",
+          "一位女士"
+        ],
+        "correct": 2,
+        "why": "a kind woman 是一位好心的女士。"
+      },
+      {
+        "q": "主人公为什么喜欢结局？",
+        "options": [
+          "两个孩子安全了",
+          "歌很好听",
+          "去了新城市"
+        ],
+        "correct": 0,
+        "why": "because 后面给出的原因是孩子们平安了。"
+      }
+    ],
+    "say": [
+      [
+        "What is the film about?",
+        "这部电影讲什么？",
+        "It is about two children in a big city.",
+        "讲两个孩子在大城市里的故事。"
+      ],
+      [
+        "What did you like about it?",
+        "你喜欢电影的哪一点？",
+        "I liked the ending. It made me happy.",
+        "我喜欢结局。它让我很开心。"
+      ]
+    ],
+    "task": "挑一部看过的电影，不说片名，用两句话讲它的内容和你喜欢的地方。",
+    "frame": "It is about ___. I like ___ because ___.",
+    "sample": "It is about a boy and his dog. I like the dog because it is funny."
+  },
+  {
+    "day": 28,
+    "title": "把周末讲给朋友听",
+    "en": "My Weekend in Three Parts",
+    "lines": [
+      [
+        "On Saturday morning, I walked to the market.",
+        "周六早上，我步行去了市场。"
+      ],
+      [
+        "I bought some oranges for my parents.",
+        "我给父母买了些橙子。"
+      ],
+      [
+        "In the afternoon, we made orange juice together.",
+        "下午，我们一起做了橙汁。"
+      ],
+      [
+        "On Sunday, it rained all day.",
+        "周日下了一整天雨。"
+      ],
+      [
+        "I stayed at home and read a short book.",
+        "我待在家里，读了一本小书。"
+      ],
+      [
+        "It was a quiet weekend, but I was happy.",
+        "这个周末很安静，但我很开心。"
+      ]
+    ],
+    "words": [
+      [
+        "walked to the market",
+        "步行去了市场"
+      ],
+      [
+        "all day",
+        "一整天"
+      ],
+      [
+        "a quiet weekend",
+        "一个安静的周末"
+      ]
+    ],
+    "quiz": [
+      {
+        "q": "哪件事发生在周六下午？",
+        "options": [
+          "在家看书",
+          "做橙汁",
+          "步行去市场"
+        ],
+        "correct": 1,
+        "why": "In the afternoon 指周六下午，周日是下一句才开始的。"
+      },
+      {
+        "q": "作者对这个周末的感受如何？",
+        "options": [
+          "很无聊",
+          "特别忙",
+          "安静且开心"
+        ],
+        "correct": 2,
+        "why": "最后一句的 but 引出真正的感受。"
+      }
+    ],
+    "say": [
+      [
+        "How was your weekend?",
+        "周末过得怎么样？",
+        "It was quiet, but I had a good time.",
+        "挺安静的，不过我很开心。"
+      ],
+      [
+        "What did you do on Sunday?",
+        "你周日做了什么？",
+        "I stayed home and read a book.",
+        "我在家读了一本书。"
+      ]
+    ],
+    "task": "用 3 句话说清自己的周六、周日和感受。最后一次不看提示说完。",
+    "frame": "On Saturday, I ___. On Sunday, I ___. I felt ___.",
+    "sample": "On Saturday, I met a friend. On Sunday, I cooked at home. I felt happy."
+  }
+]

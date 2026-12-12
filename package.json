@@ -1,0 +1,10 @@
+{
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
+  },
+  "name": "shijie",
+  "scripts": {
+    "test": "node tools/check-memory.cjs && node tools/check-sections.cjs && node tools/check-lessons.cjs && node tools/check-english.cjs && node tools/check-cet.cjs && node tools/check-transfer.cjs"
+  },
+  "private": true
+}

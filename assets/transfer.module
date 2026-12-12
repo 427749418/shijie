@@ -1,0 +1,209 @@
+  // 迁移测验只使用未在随堂题中出现的情境。每一轮先选答案再报告把握度。
+  const DELAYS=[1,3,7], ROUNDS=['次日回忆','换景应用','一周检验'];
+  const BANK=DATA.diagnosis||[];
+  const cases=UNITS.filter(u=>u.transfer?.length===3);
+  const diagnostic=()=>{
+    const d=currentPref('baseline',null);
+    if(!d||![0,1].includes(d.set)||!Array.isArray(d.answers)||d.answers.length>6)return {set:0,answers:[]};
+    return d;
+  };
+  const drillQuestions=d=>BANK.slice(d.set*6,d.set*6+6);
+  const baselineRows=d=>d.answers.map((a,i)=>{
+    const item=drillQuestions(d)[i];
+    return {u:UNIT[item.unit],q:item,correct:a.answer===item.correct,confident:!!a.sure,answer:a.answer};
+  });
+  function weakTopics(){
+    const d=diagnostic();
+    return d.answers.length===6 ? baselineRows(d).filter(x=>(!x.correct||!x.confident)&&!done(x.u))
+        .sort((a,b)=>((a.correct?2:0)+(a.confident?0:1))-((b.correct?2:0)+(b.confident?0:1))) : [];
+  }
+  function initialCheck(u){
+    const r=S.study[u.id];
+    if(!r?.passed && !r?.passedAt)return null;
+    // 旧版仅记录完成日期。用那天最后一秒保守换算，避免虚增隔天成绩。
+    const fallback=Date.parse(String(r.day)+'T23:59:59');
+    const t=Number(r.passedAt)||fallback||Number(r.t);
+    if(!Number.isFinite(t))return null;
+    return {stage:0,t,at:t+M.DAY,first:[],history:[],missed:0};
+  }
+  function outcome(u){
+    const r=S.transfer[u.id];
+    if(!r||!Number.isInteger(r.stage)||r.stage<0||r.stage>3||!Number.isFinite(r.at)||!Array.isArray(r.history)||!Array.isArray(r.first))return initialCheck(u);
+    return r;
+  }
+  function delayedRows(){
+    return cases.map(u=>({u,r:outcome(u)})).filter(x=>x.r)
+      .sort((a,b)=>(a.r.stage===3)-(b.r.stage===3)||a.r.at-b.r.at);
+  }
+  function dueChecks(now=Date.now()){
+    return delayedRows().filter(({r})=>r.stage<3&&r.at<=now);
+  }
+  const fullTime=t=>{
+    const d=new Date(t);return (d.getMonth()+1)+' 月 '+d.getDate()+' 日 '+pad(d.getHours())+':'+pad(d.getMinutes());
+  };
+  function pillRow(name,href,tag,title,sub){
+    return '<a class="practice-prompt '+name+'" href="'+href+'"><span class="circle-play">'+icon(name==='assess'?'pulse':name==='review'?'redo':'clock')+'</span><span class="copy"><small>'+esc(tag)+'</small><b>'+esc(title)+'</b><span>'+esc(sub)+'</span></span>'+arrow()+'</a>';
+  }
+  function todayAction(){
+    const due=countDue(), waiting=dueChecks(), d=diagnostic(), state=weakTopics()[0];
+    const queue=delayedRows().find(x=>x.r.stage<3);
+    if(waiting.length){
+      const one=waiting[0];
+      return pillRow('recall','#/transfer/'+one.u.id,'隔天换题 · '+waiting.length+' 课到期',one.u.title,ROUNDS[one.r.stage]+'，先不看笔记，换个场景再答一次。');
+    }
+    if(due)return '';
+    if(d.answers.length<6)return pillRow('assess','#/diagnosis','摸底测验 · 约 3 分钟',d.answers.length?'继续摸底，已答 '+d.answers.length+' / 6 题':'先做 6 题，找准学习起点','三条路线各两题，按错因推荐下一课。');
+    if(state)return pillRow('review',urlUnit(state.u),'摸底建议 · '+TRACK[state.u.track].name,state.u.title,state.confident?'当时有把握却答错了，先核对思路。':'先回顾这一课，再独立完成随堂题。');
+    if(queue)return pillRow('recall','#/retain','下次换题 · '+fullTime(queue.r.at),queue.u.title,'查看已经安排的三轮检验。');
+    return pillRow('assess','#/diagnosis','摸底记录','回看本轮结果','查看各方向的答题依据，或用另一组题再测。');
+  }
+  function progressStrip(r){
+    return '<div class="milestones" aria-label="延迟检验进度">'+DELAYS.map((n,i)=>'<span class="'+(r.stage>i?'complete':r.stage===i?'this-round':'')+'"><i>'+(r.stage>i?icon('check'):i+1)+'</i><b>间隔 '+n+' 天</b></span>').join('')+'</div>';
+  }
+  function transferStats(){
+    const rows=delayedRows(),first=rows.flatMap(x=>x.r.first), secure=rows.filter(x=>x.r.stage===3).length;
+    const right=first.filter(x=>x.ok).length, mistaken=first.filter(x=>!x.ok&&x.sure).length;
+    return {attempts:first.length,right,mistaken,secure};
+  }
+  function checkSchedule(u){
+    const r=outcome(u);
+    return '<a class="schedule-peek surface" href="#/transfer/'+u.id+'"><div class="summary-stat"><b>隔天换题</b>'+arrow()+'</div>'+progressStrip(r)+
+      '<span>'+(r.stage===3?'三轮已通过':r.at<=Date.now()?'本轮已到期，点此检验':fullTime(r.at)+' 开放下一题')+'</span></a>';
+  }
+  function badgeLink(){
+    const s=transferStats(),due=dueChecks().length;
+    return rowLink('#/retain','clock','lilac','隔天换题',due?due+' 课到期 · 同一原理换个情境再练':'三轮通过 '+s.secure+' 课 · 间隔 1、3、7 天');
+  }
+  function diagnosisLink(){
+    const d=diagnostic(),n=d.answers.length;
+    return rowLink('#/diagnosis','pulse','coral',n===6?'查看摸底结果':'6 题摸底',n===6?('首答正确 '+baselineRows(d).filter(x=>x.correct).length+' / 6 · 查看针对性建议'):n?'已完成 '+n+' / 6 题':'定位 Java、深度学习和 AI 工程薄弱点');
+  }
+  function retestSummary(){
+    const stats=transferStats(),studied=UNITS.filter(u=>S.study[u.id]?.tries>0);
+    const initial=studied.reduce((n,u)=>n+(+S.study[u.id].first||0),0);
+    const total=studied.reduce((n,u)=>n+u.quiz.length,0);
+    const field=(count,ok,label)=>'<div><b>'+(count?percent(ok,count)+'%':'待测')+'</b><span>'+label+'</span><small>'+ok+' / '+count+' 题</small></div>';
+    const weak=delayedRows().filter(x=>x.r.history.at(-1)?.advance===false).sort((a,b)=>b.r.t-a.r.t)[0];
+    return '<section class="evidence surface inset"><h2>隔天还会用吗？</h2><div class="evidence-grid">'+field(total,initial,'随堂首答')+field(stats.attempts,stats.right,'换题首答')+'</div>'+
+      '<p>两种首答都不计重练。换题首答中，有把握却答错 '+stats.mistaken+' 次。'+(stats.attempts<6?'目前换题样本不足 6 题，暂不判断趋势。':'')+'</p>'+
+      (weak?rowLink(urlUnit(weak.u)+'?step=1','redo','coral','建议回看 · '+weak.u.title,'上次换题未过，查看案例推演'):'')+
+      badgeLink()+diagnosisLink()+'</section>';
+  }
+  function diagnosticsReport(d){
+    const rows=baselineRows(d), weak=weakTopics();
+    const hits=rows.filter(v=>v.correct).length, high=rows.filter(v=>v.confident&&!v.correct);
+    return crumb('#/today','今日')+head('摸底结果','每个方向 2 题，只用来选择学习起点。')+
+      '<div class="surface inset"><div class="summary-stat"><span>本轮答对</span><b>'+hits+' / 6</b></div>'+
+      Object.entries(TRACK).map(([k,t])=>{
+        const n=rows.filter(r=>r.u.track===k&&r.correct).length;
+        return '<div class="diag-score"><span>'+t.name+'</span>'+bar(n,2)+'<b>'+n+' / 2</b></div>';
+      }).join('')+'<p>有把握却答错 '+high.length+' 题 · 不确定但答对 '+rows.filter(v=>!v.confident&&v.correct).length+' 题</p></div>'+
+      (weak.length?section('建议按这个顺序学')+'<div class="surface">'+weak.map(({u,correct,confident})=>rowLink(urlUnit(u),TRACK[u.track].glyph,u.track,u.title,correct?'答对但不确定':confident?'有把握却答错 · 优先补':'还没掌握')).join('')+'</div>':jump(urlUnit(nextUnit()),'继续学习'))+
+      section('逐题核对')+rows.map((v,i)=>'<details class="solution"><summary>第 '+(i+1)+' 题 · '+(v.correct?'答对':'待巩固')+' '+TRACK[v.u.track].name+icon('down')+'</summary><p>'+esc(v.q.q)+'</p><p>你的选择：'+esc(v.q.options[v.answer]||'没想起来')+'</p><p>正确答案：'+esc(v.q.options[v.q.correct])+'</p><p>'+esc(v.q.why)+'</p><a href="'+urlUnit(v.u)+'">学习对应课程 →</a></details>').join('')+
+      '<details class="solution"><summary>换一组再测'+icon('down')+'</summary><p>两组题轮换，重测将替换本次摸底记录。课程、卡片和延迟检验不受影响。</p>'+action('reset-screening','','确认重测','plain')+'</details>';
+  }
+  let picked=null;
+  function testKey(r){return r.name+'/'+r.arg;}
+  function trial(q,k,label,offset=0){
+    const selected=picked?.key===k?picked.index:null;
+    const order=q.options.map((_,i)=>(i+offset)%q.options.length);
+    return '<section class="question delayed"><div class="eyebrow">'+esc(label)+'</div><h1>'+esc(q.q)+'</h1>'+
+      order.map((j,i)=>'<button class="answer '+(selected===j?'selected':'')+'" aria-pressed="'+(selected===j)+'" data-do="pick" data-k="'+j+'"><span>'+String.fromCharCode(65+i)+'</span><b>'+esc(q.options[j])+'</b>'+(selected===j?icon('check'):'')+'</button>').join('')+
+      '<div class="commit"><p>'+(selected===null?'先选答案，再按把握程度提交。':'提交后显示解析，答题把握度将一并记录。')+'</p><div>'+
+      '<button class="btn plain" data-do="submit-choice" data-k="0" '+(selected===null?'disabled':'')+'>不确定</button>'+
+      '<button class="btn" data-do="submit-choice" data-k="1" '+(selected===null?'disabled':'')+'>有把握</button></div>'+
+      '<button class="no-idea" data-do="pass-choice">想不起来，直接看解析</button></div></section>';
+  }
+  function recap(q,a,sure){
+    const ok=q.correct===a;
+    const verdict=ok?(sure?'答对了':'答对了，还不够确定'):(a===-1?'这题还没想起来':sure?'有把握，但这次答错了':'这题需要再练');
+    return '<section class="question delayed"><h1>'+esc(q.q)+'</h1><div class="feedback '+(ok?'right':'miss')+'"><b>'+verdict+'</b>'+
+      (!ok&&a>=0?'<p>你的选择：'+esc(q.options[a])+'</p>':'')+'<p>正确答案：'+esc(q.options[q.correct])+'</p><p>'+esc(q.why)+'</p></div></section>';
+  }
+  VIEWS.diagnosis={html(){
+    const d=diagnostic(),count=d.answers.length;
+    if(count===6 && !d.feedback)return diagnosticsReport(d);
+    const i=d.feedback?count-1:count,q=drillQuestions(d)[i],v=d.answers[i];
+    return crumb('#/today','今日','<b>摸底 · '+(i+1)+' / 6</b>')+bar(count,6)+
+      (d.feedback?recap(q,v.answer,v.sure)+action('continue-screening','',count===6?'查看选课建议':'下一题'):
+       trial(q,'diag/'+i,TRACK[UNIT[q.unit].track].name+' · 不影响课程成绩'));
+  }};
+  VIEWS.retain={html(){
+    const rows=delayedRows(),due=dueChecks(),s=transferStats();
+    return crumb('#/cards','练习中心')+head('隔天换题','每课 3 个新情境，检验能否独立应用。')+
+      '<div class="surface inset retain-intro"><div class="summary-stat"><span>已完成三轮</span><b>'+s.secure+' / '+cases.length+' 课</b></div>'+progressStrip({stage:-1})+
+      '<p>随堂题通过后，等 1 天再做第一轮。独立答对并有把握，才进入下一轮，依次再等 3 天、7 天。答错或拿不准，等 24 小时再试同一关。</p>'+
+      '<small>单独统计换题首答，不改变记忆卡片的 FSRS 排期。</small></div>'+
+      (due.length?section('今天可以做')+'<div class="surface">'+due.map(({u,r})=>rowLink('#/transfer/'+u.id,'clock',u.track,u.title,ROUNDS[r.stage]+' · '+dueLabel(r.at))).join('')+'</div>':'')+
+      (rows.length?section('我的排期')+'<div class="surface">'+rows.map(({u,r})=>rowLink('#/transfer/'+u.id,r.stage===3?'check':'layers',u.track,u.title,r.stage===3?'三轮已通过':r.stage+' / 3 轮 · '+(r.at<=Date.now()?'已到期':fullTime(r.at)))).join('')+'</div>':notice('通过一节课的随堂题后，就会生成第一份排期。','#/courses','选择一课'))+
+      jump('#/report','查看学习报告','ghost');
+  }};
+  VIEWS.transfer={html(route){
+    const u=UNIT[route.arg],r=u&&outcome(u);
+    if(!u||!r)return notice('请先通过这节课的随堂题。','#/courses','去选课');
+    const header=crumb('#/retain','隔天换题')+progressStrip(r);
+    if(r.stage<3 && r.at<=Date.now()){
+      const n=r.history.filter(event=>event.stage===r.stage).length;
+      return header+trial(u.transfer[r.stage],testKey(route)+'/'+r.stage,ROUNDS[r.stage]+' · '+TRACK[u.track].name,n);
+    }
+    const last=r.history.at(-1),more=dueChecks()[0];
+    return header+(last?recap(u.transfer[last.stage],last.answer,last.sure):head(u.title,'随堂题已通过，新题到期才会显示。'))+
+      '<div class="surface inset summary-next"><b>'+(r.stage===3?'三轮检验已全部通过':(last&&!last.advance?'明天再试这一关':'下一轮 · '+ROUNDS[r.stage]))+'</b><p>'+
+      (r.stage===3?'继续按记忆卡片的排期复习。':fullTime(r.at)+' 开放。'+(last&&!last.advance?' 回看推演，试着讲清选错的原因。':''))+'</p></div>'+
+      (more?jump('#/transfer/'+more.u.id,'继续下一道到期题'):'')+
+      jump(urlUnit(u)+'?step=1','回看课程案例',more?'plain':'')+jump('#/retain','查看全部排期','ghost');
+  }};
+  function commitChoice(skip,sure){
+    if(ROUTE.name==='diagnosis'){
+      const d=diagnostic(),i=d.answers.length,q=drillQuestions(d)[i];
+      if(!q||d.feedback||(!skip&&picked?.key!=='diag/'+i))return;
+      pref('baseline',{set:d.set,answers:[...d.answers,{answer:skip?-1:picked.index,sure}],feedback:true});
+    }else if(ROUTE.name==='transfer'){
+      const u=UNIT[ROUTE.arg],r=u&&outcome(u),now=Date.now();
+      if(!r||r.stage>=3||r.at>now||(!skip&&picked?.key!==testKey(ROUTE)+'/'+r.stage))return;
+      const answer=skip?-1:picked.index,ok=u.transfer[r.stage].correct===answer,advance=!!(ok&&sure);
+      const event={stage:r.stage,answer,sure,ok,advance,at:now};
+      const first=r.first.slice();if(!first[r.stage])first[r.stage]=event;
+      const stage=r.stage+Number(advance);
+      const next=stage===3?0:now+(advance?DELAYS[stage]:1)*M.DAY;
+      S.transfer[u.id]={stage,t:now,at:next,first,missed:r.missed+Number(!ok),history:r.history.slice(-11).concat(event)};
+      if(!S.checkins.includes(today()))S.checkins.push(today());
+      touch('transfer');
+    } else return;
+    picked=null;render();
+  }
+  app.addEventListener('click',e=>{
+    const el=e.target.closest('[data-do]');if(!el)return;
+    const op=el.dataset.do;
+    if(op==='pick'){
+      const d=diagnostic(),stage=outcome(UNIT[ROUTE.arg]||{})?.stage;
+      picked={key:ROUTE.name==='diagnosis'?'diag/'+d.answers.length:testKey(ROUTE)+'/'+stage,index:Number(el.dataset.k)};
+      const y=scrollY;render();window.scrollTo({top:y,behavior:'instant'});
+      const btn=$('.commit');
+      if(btn&&btn.getBoundingClientRect().bottom>innerHeight-76)btn.scrollIntoView({block:'center'});
+    }
+    if(op==='submit-choice'||op==='pass-choice')commitChoice(op==='pass-choice',el.dataset.k==='1');
+    if(op==='continue-screening'){
+      const d=diagnostic();if(!d.feedback)return;
+      pref('baseline',{...d,feedback:false});render();
+    }
+    if(op==='reset-screening'){
+      const d=diagnostic();picked=null;pref('baseline',{set:1-d.set,answers:[]});render();
+    }
+  });
+  window.addEventListener('hashchange',()=>{picked=null;});
+  // 回到前台或跨日时让“下一题”自动就绪；作答过程中不改动草稿。
+  function signature(){
+    return [today(),countDue(),phraseQueue().length,dueChecks().map(x=>x.u.id).join(',')].join('/');
+  }
+  let visibleState=signature();
+  function clockRefresh(){
+    if(doc.hidden||doc.activeElement.matches('input,textarea')||doc.querySelector('.switch-panel'))return;
+    const current=signature();
+    if(current!==visibleState&&['today','review','cards','retain','transfer','report','memory','calendar','wrong','english-map','phrases'].includes(ROUTE.name)){
+      const y=scrollY;render();window.scrollTo({top:y,behavior:'instant'});
+    }
+    visibleState=current;
+  }
+  setInterval(clockRefresh,15000);
+  doc.addEventListener('visibilitychange',clockRefresh);

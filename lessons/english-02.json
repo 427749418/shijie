@@ -1,0 +1,1230 @@
+[
+  {
+    "day": 8,
+    "title": "问路去图书馆",
+    "en": "Which Way to the Library?",
+    "lines": [
+      [
+        "I'm on King Street for the first time.",
+        "我是第一次来国王街。"
+      ],
+      [
+        "I need to find the library.",
+        "我得找到图书馆。"
+      ],
+      [
+        "A woman at the bus stop helps me.",
+        "公交站的一位女士给我指路。"
+      ],
+      [
+        "I go straight to the bank.",
+        "我一直走到银行。"
+      ],
+      [
+        "Then I turn left at the bank.",
+        "然后我在银行那儿左转。"
+      ],
+      [
+        "The library is next to a flower shop.",
+        "图书馆就在一家花店旁边。"
+      ],
+      [
+        "I can see its blue door now.",
+        "现在我看到图书馆的蓝色大门了。"
+      ]
+    ],
+    "words": [
+      [
+        "go straight",
+        "一直走"
+      ],
+      [
+        "turn left",
+        "向左转"
+      ],
+      [
+        "next to",
+        "在……旁边"
+      ]
+    ],
+    "quiz": [
+      {
+        "q": "走到银行时，我要怎么走？",
+        "options": [
+          "右转",
+          "左转",
+          "继续直走"
+        ],
+        "correct": 1,
+        "why": "先一直走到银行，下一句说 turn left at the bank，所以在这里左转。"
+      },
+      {
+        "q": "哪家店就在图书馆旁边？",
+        "options": [
+          "书店",
+          "面包店",
+          "花店"
+        ],
+        "correct": 2,
+        "why": "花店是 a flower shop。next to 说明花店和图书馆紧挨着。"
+      }
+    ],
+    "say": [
+      [
+        "Excuse me, where's the library?",
+        "不好意思，请问图书馆在哪儿？",
+        "Go straight and turn left at the bank.",
+        "一直走，到银行左转。"
+      ],
+      [
+        "Is it near the flower shop?",
+        "是在花店附近吗？",
+        "Yes, it's right next to it.",
+        "对，就在花店旁边。"
+      ]
+    ],
+    "task": "选一个家附近的地方，用两句话给朋友指路，说清在哪里转弯，目的地旁边有什么。",
+    "frame": "Turn left at the ___. The ___ is next to the ___.",
+    "sample": "Turn left at the park. The cafe is next to the school."
+  },
+  {
+    "day": 9,
+    "title": "搭公交去公园",
+    "en": "The Bus to the Park",
+    "lines": [
+      [
+        "On Sunday, I take the bus to the park.",
+        "星期天，我坐公交去公园。"
+      ],
+      [
+        "Two buses come to my stop.",
+        "有两辆公交车开到我这站。"
+      ],
+      [
+        "The number six bus goes to the zoo.",
+        "六路车去动物园。"
+      ],
+      [
+        "I get on the number ten bus.",
+        "我上了十路车。"
+      ],
+      [
+        "I sit by the window.",
+        "我坐在窗边。"
+      ],
+      [
+        "I get off at Green Park.",
+        "我在绿园站下车。"
+      ],
+      [
+        "My friends are at the gate.",
+        "朋友们在大门口。"
+      ]
+    ],
+    "words": [
+      [
+        "take the bus",
+        "乘公交车"
+      ],
+      [
+        "get on",
+        "上车"
+      ],
+      [
+        "get off",
+        "下车"
+      ]
+    ],
+    "quiz": [
+      {
+        "q": "我上了哪一路公交车？",
+        "options": [
+          "十路",
+          "六路",
+          "二路"
+        ],
+        "correct": 0,
+        "why": "六路车去动物园。说到自己上车时，用的是 get on the number ten bus。"
+      },
+      {
+        "q": "朋友们在哪里等我？",
+        "options": [
+          "车窗旁",
+          "公园门口",
+          "动物园门口"
+        ],
+        "correct": 1,
+        "why": "我在绿园站下车，朋友们在 the gate，也就是公园大门口。"
+      }
+    ],
+    "say": [
+      [
+        "Which bus goes to Green Park?",
+        "哪路公交去绿园？",
+        "Take the number ten bus.",
+        "坐十路车。"
+      ],
+      [
+        "Where do I get off?",
+        "我在哪儿下车？",
+        "Get off at Green Park.",
+        "在绿园站下车。"
+      ]
+    ],
+    "task": "想一条你常坐的公交线路，说说几路车可以到你要去的地方，在哪一站下车。",
+    "frame": "I take the number ___ bus. I get off at ___.",
+    "sample": "I take the number five bus. I get off at City Hall."
+  },
+  {
+    "day": 10,
+    "title": "坐地铁，在哪里换乘？",
+    "en": "Changing Trains",
+    "lines": [
+      [
+        "My sister and I are on the subway.",
+        "我和姐姐正在坐地铁。"
+      ],
+      [
+        "We want to visit the museum.",
+        "我们想去参观博物馆。"
+      ],
+      [
+        "We start on the Red Line.",
+        "我们先坐红线。"
+      ],
+      [
+        "At Central Station, we change trains.",
+        "到了中央站，我们换车。"
+      ],
+      [
+        "We follow the signs for the Blue Line.",
+        "我们跟着蓝线的指示牌走。"
+      ],
+      [
+        "The museum is two stops away.",
+        "再坐两站就到博物馆了。"
+      ],
+      [
+        "We leave the station through Exit A.",
+        "我们从 A 口出站。"
+      ]
+    ],
+    "words": [
+      [
+        "on the subway",
+        "在地铁上"
+      ],
+      [
+        "change trains",
+        "换乘列车"
+      ],
+      [
+        "two stops away",
+        "还有两站"
+      ]
+    ],
+    "quiz": [
+      {
+        "q": "我们到中央站后换乘哪条线？",
+        "options": [
+          "红线",
+          "绿线",
+          "蓝线"
+        ],
+        "correct": 2,
+        "why": "红线是最初乘坐的线路。换乘时，我们跟着 Blue Line 的指示牌走。"
+      },
+      {
+        "q": "从换乘站到博物馆还要坐几站？",
+        "options": [
+          "两站",
+          "一站",
+          "三站"
+        ],
+        "correct": 0,
+        "why": "two stops away 表示还差两站。Exit A 说的是出站口。"
+      }
+    ],
+    "say": [
+      [
+        "Do we change trains here?",
+        "我们在这儿换车吗？",
+        "Yes, we need the Blue Line.",
+        "对，我们要换乘蓝线。"
+      ],
+      [
+        "How many stops to the museum?",
+        "到博物馆还有几站？",
+        "Just two more stops.",
+        "再坐两站就行。"
+      ]
+    ],
+    "task": "用自己城市的地铁线路，告诉同伴在哪一站换乘，换乘后还要坐几站。没有地铁时可用课文里的站名。",
+    "frame": "We change trains at ___. It's ___ more stops to ___.",
+    "sample": "We change trains at West Lake. It's three more stops to the zoo."
+  },
+  {
+    "day": 11,
+    "title": "在超市挑水果",
+    "en": "Fruit for Two",
+    "lines": [
+      [
+        "Dad and I need fruit for tomorrow.",
+        "我和爸爸要为明天买点水果。"
+      ],
+      [
+        "At the supermarket, I pick up two apples.",
+        "在超市，我拿了两个苹果。"
+      ],
+      [
+        "Dad likes green apples, so I choose green ones.",
+        "爸爸喜欢青苹果，所以我挑的是青的。"
+      ],
+      [
+        "We also buy a bunch of bananas.",
+        "我们还买了一把香蕉。"
+      ],
+      [
+        "The grapes look good, too.",
+        "葡萄看起来也不错。"
+      ],
+      [
+        "But they cost too much today.",
+        "不过今天葡萄太贵了。"
+      ],
+      [
+        "We leave them on the shelf.",
+        "我们把葡萄留在了货架上。"
+      ]
+    ],
+    "words": [
+      [
+        "pick up",
+        "拿起"
+      ],
+      [
+        "a bunch of bananas",
+        "一把香蕉"
+      ],
+      [
+        "cost too much",
+        "价格太贵"
+      ]
+    ],
+    "quiz": [
+      {
+        "q": "我挑了什么样的苹果？",
+        "options": [
+          "两个红苹果",
+          "两个青苹果",
+          "三个青苹果"
+        ],
+        "correct": 1,
+        "why": "第二句交代数量是 two，下一句 green ones 说明挑的是青苹果。"
+      },
+      {
+        "q": "为什么最后没有买葡萄？",
+        "options": [
+          "今天价格太高",
+          "爸爸不吃葡萄",
+          "超市已经卖完了"
+        ],
+        "correct": 0,
+        "why": "葡萄虽好看，却 cost too much。最后一句的 them 指的就是葡萄。"
+      }
+    ],
+    "say": [
+      [
+        "What fruit do we need?",
+        "我们要买什么水果？",
+        "Two apples and some bananas.",
+        "两个苹果和一些香蕉。"
+      ],
+      [
+        "How about these grapes?",
+        "这些葡萄怎么样？",
+        "They look nice, but they're too expensive.",
+        "看起来不错，可是太贵了。"
+      ]
+    ],
+    "task": "假装和家人逛超市，说出你要买的水果和数量，再说一种你觉得今天太贵的水果。",
+    "frame": "I'd like ___ and ___. The ___ are too expensive today.",
+    "sample": "I'd like three pears and two oranges. The grapes are too expensive today."
+  },
+  {
+    "day": 12,
+    "title": "试穿一件外套",
+    "en": "Can I Try It On?",
+    "lines": [
+      [
+        "I see a gray jacket in a shop.",
+        "我在商店里看到一件灰色外套。"
+      ],
+      [
+        "I usually wear a medium.",
+        "我平时穿中码。"
+      ],
+      [
+        "I try on the medium jacket first.",
+        "我先试穿中码的外套。"
+      ],
+      [
+        "The sleeves are too long.",
+        "袖子太长了。"
+      ],
+      [
+        "I ask for a small one.",
+        "我请店员拿一件小码的。"
+      ],
+      [
+        "This one fits me well.",
+        "这件很合身。"
+      ],
+      [
+        "I buy it and wear it home.",
+        "我买下它，直接穿着回家了。"
+      ]
+    ],
+    "words": [
+      [
+        "try on",
+        "试穿"
+      ],
+      [
+        "too long",
+        "太长"
+      ],
+      [
+        "fits me well",
+        "我穿着很合身"
+      ]
+    ],
+    "quiz": [
+      {
+        "q": "中码外套哪里不合适？",
+        "options": [
+          "袖子太长",
+          "领子太紧",
+          "衣服太短"
+        ],
+        "correct": 0,
+        "why": "sleeves 是袖子，too long 说明长度超出了需要。"
+      },
+      {
+        "q": "我最后穿着哪件外套回家？",
+        "options": [
+          "灰色中码",
+          "灰色大码",
+          "灰色小码"
+        ],
+        "correct": 2,
+        "why": "换成 a small one 后，我说这件合身。后面的 it 指这件小码外套。"
+      }
+    ],
+    "say": [
+      [
+        "What size do you usually wear?",
+        "您平时穿什么码？",
+        "I usually wear a medium.",
+        "我平时穿中码。"
+      ],
+      [
+        "How does this jacket fit?",
+        "这件外套穿着合适吗？",
+        "It's a little big. Can I try a small?",
+        "有点大。我可以试试小码吗？"
+      ]
+    ],
+    "task": "挑一件你平时会买的衣服，告诉店员常穿的尺码，再描述试穿后的感受，提出换码。",
+    "frame": "I usually wear a ___. This ___ is too ___. Can I try a ___?",
+    "sample": "I usually wear a medium. This shirt is too small. Can I try a large?"
+  },
+  {
+    "day": 13,
+    "title": "拿着小票去换货",
+    "en": "A Different Color",
+    "lines": [
+      [
+        "I bought a black bag yesterday.",
+        "我昨天买了一个黑色的包。"
+      ],
+      [
+        "At home, I saw a hole in it.",
+        "回家后，我发现包上有一个洞。"
+      ],
+      [
+        "Today I take it back to the shop.",
+        "今天我把包带回店里。"
+      ],
+      [
+        "I show the clerk my receipt.",
+        "我给店员看了购物小票。"
+      ],
+      [
+        "There are no black bags left.",
+        "店里已经没有黑色的包了。"
+      ],
+      [
+        "I choose a brown one instead.",
+        "我改选了一个棕色的。"
+      ],
+      [
+        "It's the same price.",
+        "价格一样。"
+      ]
+    ],
+    "words": [
+      [
+        "a hole in it",
+        "上面有个洞"
+      ],
+      [
+        "take it back",
+        "把它拿回去"
+      ],
+      [
+        "the same price",
+        "相同的价格"
+      ]
+    ],
+    "quiz": [
+      {
+        "q": "我为什么把包带回店里？",
+        "options": [
+          "不喜欢黑色",
+          "觉得买贵了",
+          "包上有个洞"
+        ],
+        "correct": 2,
+        "why": "发现 a hole in it 才是回店的原因。换颜色是因为黑色已经卖完。"
+      },
+      {
+        "q": "换货时，我给店员看了什么？",
+        "options": [
+          "银行卡",
+          "购物小票",
+          "手机照片"
+        ],
+        "correct": 1,
+        "why": "my receipt 指购买时拿到的小票。文中没有提到银行卡或照片。"
+      }
+    ],
+    "say": [
+      [
+        "How can I help you?",
+        "请问需要什么帮助？",
+        "I'd like to exchange this bag. It has a hole in it.",
+        "我想换这个包。它上面有个洞。"
+      ],
+      [
+        "Would you like the brown one?",
+        "您想换成棕色的吗？",
+        "Yes, please. Is it the same price?",
+        "好，麻烦了。价格一样吗？"
+      ]
+    ],
+    "task": "假设你刚买的物品有问题，说清物品、问题和想换的颜色。",
+    "frame": "I'd like to exchange this ___. It has ___. Can I have a ___ one?",
+    "sample": "I'd like to exchange this shirt. It has a hole in it. Can I have a blue one?"
+  },
+  {
+    "day": 14,
+    "title": "在餐厅点午饭",
+    "en": "Lunch by the Window",
+    "lines": [
+      [
+        "Ben and I have lunch at a small restaurant.",
+        "我和本在一家小餐厅吃午饭。"
+      ],
+      [
+        "We ask for a table by the window.",
+        "我们请服务员安排一张靠窗的桌子。"
+      ],
+      [
+        "Ben orders chicken and rice.",
+        "本点了鸡肉和米饭。"
+      ],
+      [
+        "I have a bowl of noodles.",
+        "我要了一碗面。"
+      ],
+      [
+        "We share a plate of vegetables.",
+        "我们一起吃一盘蔬菜。"
+      ],
+      [
+        "Ben drinks tea, and I drink water.",
+        "本喝茶，我喝水。"
+      ],
+      [
+        "After lunch, I ask for the bill.",
+        "午饭后，我请服务员结账。"
+      ]
+    ],
+    "words": [
+      [
+        "by the window",
+        "靠窗"
+      ],
+      [
+        "a bowl of noodles",
+        "一碗面"
+      ],
+      [
+        "ask for the bill",
+        "请服务员结账"
+      ]
+    ],
+    "quiz": [
+      {
+        "q": "哪样菜是两个人一起吃的？",
+        "options": [
+          "鸡肉",
+          "蔬菜",
+          "面条"
+        ],
+        "correct": 1,
+        "why": "share 表示一起享用，所以两个人分着吃的是 a plate of vegetables。"
+      },
+      {
+        "q": "本点了什么吃的，喝了什么？",
+        "options": [
+          "鸡肉、米饭和水",
+          "面条和茶",
+          "鸡肉、米饭和茶"
+        ],
+        "correct": 2,
+        "why": "Ben orders chicken and rice 说明主食和菜。后面又说 Ben drinks tea，喝水的是我。"
+      }
+    ],
+    "say": [
+      [
+        "Are you ready to order?",
+        "可以点餐了吗？",
+        "Yes, I'd like a bowl of noodles, please.",
+        "可以，我想要一碗面。"
+      ],
+      [
+        "Anything to drink?",
+        "要喝点什么吗？",
+        "Just water, please.",
+        "只要水，谢谢。"
+      ]
+    ],
+    "task": "想一顿你常吃的午餐，向服务员点一道主食或菜和一种饮料，最后开口结账。",
+    "frame": "I'd like ___ and ___, please. Can I have the bill?",
+    "sample": "I'd like a chicken sandwich and a cup of tea, please. Can I have the bill?"
+  },
+  {
+    "day": 15,
+    "title": "聊天气，决定带什么",
+    "en": "Rain or Shine?",
+    "lines": [
+      [
+        "It's sunny and warm this morning.",
+        "今天早上天气晴朗又暖和。"
+      ],
+      [
+        "I want to ride my bike to the lake.",
+        "我想骑车去湖边。"
+      ],
+      [
+        "My brother looks at the sky.",
+        "哥哥抬头看看天空。"
+      ],
+      [
+        "There are dark clouds over the hills.",
+        "山上方有乌云。"
+      ],
+      [
+        "It may rain this afternoon.",
+        "今天下午可能会下雨。"
+      ],
+      [
+        "I put a raincoat in my bag.",
+        "我把雨衣放进包里。"
+      ],
+      [
+        "We go out before lunch.",
+        "我们在午饭前就出门了。"
+      ]
+    ],
+    "words": [
+      [
+        "ride my bike",
+        "骑我的自行车"
+      ],
+      [
+        "dark clouds",
+        "乌云"
+      ],
+      [
+        "may rain",
+        "可能下雨"
+      ]
+    ],
+    "quiz": [
+      {
+        "q": "哥哥看到了什么，让我们想到天气可能会变？",
+        "options": [
+          "山上方有乌云",
+          "街上有人打伞",
+          "湖面上有雾"
+        ],
+        "correct": 0,
+        "why": "哥哥抬头看天，接着提到 dark clouds，指山上方的乌云。"
+      },
+      {
+        "q": "我们出门前，我把什么放进了包里？",
+        "options": [
+          "毛衣",
+          "雨伞",
+          "雨衣"
+        ],
+        "correct": 2,
+        "why": "a raincoat 是一件雨衣。虽然早上天晴，但下午可能下雨。"
+      }
+    ],
+    "say": [
+      [
+        "What's the weather like today?",
+        "今天天气怎么样？",
+        "It's warm, but it may rain later.",
+        "挺暖和的，不过晚点可能下雨。"
+      ],
+      [
+        "Should I take an umbrella?",
+        "我要带把伞吗？",
+        "Yes, look at those dark clouds.",
+        "要的，你看那些乌云。"
+      ]
+    ],
+    "task": "看看窗外，用两句话告诉朋友现在的天气和出门打算带的东西。",
+    "frame": "It's ___ outside. I'll take ___ with me.",
+    "sample": "It's windy outside. I'll take my jacket with me."
+  },
+  {
+    "day": 16,
+    "title": "打电话，请对方转告",
+    "en": "A Message for Lucy",
+    "lines": [
+      [
+        "I call Lucy at home after school.",
+        "放学后，我打电话到露西家。"
+      ],
+      [
+        "Her dad answers the phone.",
+        "她爸爸接了电话。"
+      ],
+      [
+        "Lucy is still at the swimming pool.",
+        "露西还在游泳池。"
+      ],
+      [
+        "I leave a message for her.",
+        "我给她留了个口信。"
+      ],
+      [
+        "We have a music class tomorrow.",
+        "我们明天有音乐课。"
+      ],
+      [
+        "It starts at nine, not ten.",
+        "课九点开始，不是十点。"
+      ],
+      [
+        "Her dad writes down the new time.",
+        "她爸爸记下了新的上课时间。"
+      ]
+    ],
+    "words": [
+      [
+        "answers the phone",
+        "接电话"
+      ],
+      [
+        "leave a message",
+        "留个口信"
+      ],
+      [
+        "writes down",
+        "记下来"
+      ]
+    ],
+    "quiz": [
+      {
+        "q": "接电话的是谁？",
+        "options": [
+          "露西本人",
+          "音乐老师",
+          "露西的爸爸"
+        ],
+        "correct": 2,
+        "why": "Her dad answers the phone 说明是爸爸接听的，露西还在游泳池。"
+      },
+      {
+        "q": "我想让露西知道哪件事？",
+        "options": [
+          "明天音乐课改为九点开始",
+          "今天的游泳课取消了",
+          "明天音乐课改为十点开始"
+        ],
+        "correct": 0,
+        "why": "先说 music class tomorrow，再强调 at nine, not ten，准确时间是明天九点。"
+      }
+    ],
+    "say": [
+      [
+        "Hello, who's calling?",
+        "你好，请问哪位？",
+        "Hi, this is Sam. Is Lucy there?",
+        "你好，我是萨姆。露西在吗？"
+      ],
+      [
+        "She's out. Can I take a message?",
+        "她出去了。要我转告什么吗？",
+        "Yes, please tell her our class starts at nine.",
+        "好的，请告诉她我们九点上课。"
+      ]
+    ],
+    "task": "用自己的名字打电话找一位朋友。朋友不在，请接电话的人转告新的见面时间。",
+    "frame": "Hi, this is ___. Is ___ there? Please tell ___ we can meet at ___.",
+    "sample": "Hi, this is Lin. Is Tom there? Please tell him we can meet at six."
+  },
+  {
+    "day": 17,
+    "title": "在电影院买票选座",
+    "en": "Two Movie Tickets",
+    "lines": [
+      [
+        "My cousin and I go to the movies.",
+        "我和表姐去看电影。"
+      ],
+      [
+        "We want to see a funny movie.",
+        "我们想看一部好笑的电影。"
+      ],
+      [
+        "The six o'clock show is full.",
+        "六点那场已经满了。"
+      ],
+      [
+        "We buy two tickets for the eight o'clock show.",
+        "我们买了两张八点场的票。"
+      ],
+      [
+        "Our seats are in the last row.",
+        "我们的座位在最后一排。"
+      ],
+      [
+        "We have time for dinner first.",
+        "我们还有时间先吃个晚饭。"
+      ]
+    ],
+    "words": [
+      [
+        "go to the movies",
+        "去看电影"
+      ],
+      [
+        "two tickets",
+        "两张票"
+      ],
+      [
+        "the last row",
+        "最后一排"
+      ]
+    ],
+    "quiz": [
+      {
+        "q": "我们为什么买了八点场的票？",
+        "options": [
+          "六点场太贵",
+          "六点场已经满了",
+          "八点场有折扣"
+        ],
+        "correct": 1,
+        "why": "The six o'clock show is full 表示六点那场没空位了。"
+      },
+      {
+        "q": "我们买到的座位在哪里？",
+        "options": [
+          "最后一排",
+          "中间一排",
+          "第一排"
+        ],
+        "correct": 0,
+        "why": "row 指一排座位，last 是最后的，合起来就是最后一排。"
+      }
+    ],
+    "say": [
+      [
+        "Which show would you like?",
+        "您想看哪一场？",
+        "Two tickets for the eight o'clock show, please.",
+        "请给我两张八点场的票。"
+      ],
+      [
+        "Is the last row OK?",
+        "最后一排可以吗？",
+        "Yes, can we sit together?",
+        "可以，我们能坐在一起吗？"
+      ]
+    ],
+    "task": "假装在售票窗口，选一个场次，说明要几张票、想坐在哪排。",
+    "frame": "I'd like ___ tickets for the ___ o'clock show. Can we sit in the ___ row?",
+    "sample": "I'd like three tickets for the seven o'clock show. Can we sit in the second row?"
+  },
+  {
+    "day": 18,
+    "title": "聊聊空闲时的爱好",
+    "en": "What Do You Do for Fun?",
+    "lines": [
+      [
+        "I like taking photos in my free time.",
+        "我空闲时喜欢拍照。"
+      ],
+      [
+        "I often take pictures of birds.",
+        "我经常拍鸟。"
+      ],
+      [
+        "On Saturdays, I walk along the river.",
+        "每周六，我都沿着河边散步。"
+      ],
+      [
+        "My friend Eva comes with me.",
+        "朋友伊娃和我一起去。"
+      ],
+      [
+        "She likes drawing trees and flowers.",
+        "她喜欢画树和花。"
+      ],
+      [
+        "We sit on a bench by the water.",
+        "我们坐在水边的长椅上。"
+      ],
+      [
+        "She draws, and I take photos.",
+        "她画画，我拍照。"
+      ]
+    ],
+    "words": [
+      [
+        "taking photos",
+        "拍照"
+      ],
+      [
+        "in my free time",
+        "在我空闲时"
+      ],
+      [
+        "along the river",
+        "沿着河边"
+      ]
+    ],
+    "quiz": [
+      {
+        "q": "我经常给什么拍照？",
+        "options": [
+          "河边的树",
+          "长椅上的朋友",
+          "鸟"
+        ],
+        "correct": 2,
+        "why": "take pictures of birds 说的是给鸟拍照。树和花是伊娃画的。"
+      },
+      {
+        "q": "每周六我和伊娃去哪里？",
+        "options": [
+          "花店",
+          "河边",
+          "美术馆"
+        ],
+        "correct": 1,
+        "why": "On Saturdays 交代时间，walk along the river 交代地点。后面又提到水边的长椅。"
+      }
+    ],
+    "say": [
+      [
+        "What do you like to do for fun?",
+        "你平时有什么爱好？",
+        "I like taking photos of birds.",
+        "我喜欢给鸟拍照。"
+      ],
+      [
+        "Can I come with you next time?",
+        "下次我能跟你一起去吗？",
+        "Of course! Let's go on Saturday.",
+        "当然！我们周六去吧。"
+      ]
+    ],
+    "task": "介绍一项自己的爱好，加上常做这件事的时间和地点，然后问问对方的兴趣。",
+    "frame": "I like ___. I usually ___ on ___ at ___. What about you?",
+    "sample": "I like drawing. I usually draw on Sundays at home. What about you?"
+  },
+  {
+    "day": 19,
+    "title": "邀请朋友来家里吃饭",
+    "en": "Dinner at My Place",
+    "lines": [
+      [
+        "I'm having two friends over on Friday.",
+        "周五我要请两位朋友来家里。"
+      ],
+      [
+        "We're making pizza at my place.",
+        "我们要在我家做比萨。"
+      ],
+      [
+        "I have cheese and tomatoes.",
+        "我有奶酪和番茄。"
+      ],
+      [
+        "Nina is bringing some mushrooms.",
+        "妮娜会带些蘑菇来。"
+      ],
+      [
+        "Leo is bringing apple juice.",
+        "利奥会带苹果汁来。"
+      ],
+      [
+        "Everyone is coming at half past six.",
+        "大家六点半到。"
+      ],
+      [
+        "We can play cards after dinner.",
+        "晚饭后我们可以打牌。"
+      ]
+    ],
+    "words": [
+      [
+        "at my place",
+        "在我家"
+      ],
+      [
+        "half past six",
+        "六点半"
+      ],
+      [
+        "play cards",
+        "打牌"
+      ]
+    ],
+    "quiz": [
+      {
+        "q": "谁会带苹果汁来？",
+        "options": [
+          "利奥",
+          "妮娜",
+          "两位朋友都会带"
+        ],
+        "correct": 0,
+        "why": "Leo is bringing apple juice 说的是利奥。妮娜要带的是蘑菇。"
+      },
+      {
+        "q": "周五大家约好几点到？",
+        "options": [
+          "六点整",
+          "六点半",
+          "七点半"
+        ],
+        "correct": 1,
+        "why": "half past six 是六点过半小时，也就是六点半。"
+      }
+    ],
+    "say": [
+      [
+        "Are you free on Friday?",
+        "你周五有空吗？",
+        "Yes! Would you like to come over for dinner?",
+        "有空！你想来我家吃晚饭吗？"
+      ],
+      [
+        "I'd love to. What time?",
+        "好啊。几点？",
+        "How about half past six?",
+        "六点半怎么样？"
+      ]
+    ],
+    "task": "你来当主人，邀请朋友到家里吃饭。定好星期几、时间和想一起做的菜。",
+    "frame": "Would you like to come over on ___ at ___? We can make ___ together.",
+    "sample": "Would you like to come over on Saturday at five? We can make dumplings together."
+  },
+  {
+    "day": 20,
+    "title": "带新邻居认识社区",
+    "en": "Around My Neighborhood",
+    "lines": [
+      [
+        "A new family lives next door.",
+        "我家隔壁搬来了一户新邻居。"
+      ],
+      [
+        "I show them around our neighborhood.",
+        "我带他们在社区里转了转。"
+      ],
+      [
+        "There's a bakery across from our building.",
+        "我们楼对面有一家面包店。"
+      ],
+      [
+        "A small park is behind the bakery.",
+        "面包店后面有一个小公园。"
+      ],
+      [
+        "The children love the swings there.",
+        "孩子们喜欢那里的秋千。"
+      ],
+      [
+        "We walk to the park in five minutes.",
+        "我们走了五分钟就到了公园。"
+      ],
+      [
+        "On the way home, we buy bread.",
+        "回家路上，我们买了面包。"
+      ]
+    ],
+    "words": [
+      [
+        "next door",
+        "在隔壁"
+      ],
+      [
+        "across from",
+        "在……对面"
+      ],
+      [
+        "on the way home",
+        "在回家的路上"
+      ]
+    ],
+    "quiz": [
+      {
+        "q": "如果从我家楼下看向街对面，那里有什么店？",
+        "options": [
+          "水果店",
+          "面包店",
+          "书店"
+        ],
+        "correct": 1,
+        "why": "across from our building 表示在我们这栋楼的对面。那家店是 bakery。"
+      },
+      {
+        "q": "孩子们喜欢的秋千在哪里？",
+        "options": [
+          "我家楼里",
+          "面包店里",
+          "面包店后面的小公园里"
+        ],
+        "correct": 2,
+        "why": "前一句介绍面包店后面的公园，下一句 the swings there 中的 there 就指这个公园。"
+      }
+    ],
+    "say": [
+      [
+        "Is there a park near here?",
+        "这附近有公园吗？",
+        "Yes, there's one behind the bakery.",
+        "有，面包店后面就有一个。"
+      ],
+      [
+        "How far is it?",
+        "离这里多远？",
+        "It's a five-minute walk.",
+        "走路五分钟就到。"
+      ]
+    ],
+    "task": "给新邻居介绍一个常去的地方，说清它和附近建筑的位置关系，再估计步行时间。",
+    "frame": "There's a ___ across from the ___. It's about ___ minutes on foot.",
+    "sample": "There's a market across from the school. It's about ten minutes on foot."
+  },
+  {
+    "day": 21,
+    "title": "用英语讲述我的一天",
+    "en": "A Day in My Life",
+    "lines": [
+      [
+        "I wake up at seven on weekdays.",
+        "工作日我七点醒来。"
+      ],
+      [
+        "After breakfast, I walk to work.",
+        "吃过早饭，我走路去上班。"
+      ],
+      [
+        "I eat lunch with a friend at noon.",
+        "中午我和朋友一起吃饭。"
+      ],
+      [
+        "I finish work at five.",
+        "我五点下班。"
+      ],
+      [
+        "On my way home, I buy some food.",
+        "回家路上，我会买些食物。"
+      ],
+      [
+        "I cook dinner with my family.",
+        "我和家人一起做晚饭。"
+      ],
+      [
+        "I read for twenty minutes before bed.",
+        "睡前我读二十分钟书。"
+      ]
+    ],
+    "words": [
+      [
+        "wake up",
+        "醒来"
+      ],
+      [
+        "at noon",
+        "在中午"
+      ],
+      [
+        "before bed",
+        "睡觉前"
+      ]
+    ],
+    "quiz": [
+      {
+        "q": "工作日吃完早饭后，我怎么去上班？",
+        "options": [
+          "骑车",
+          "坐地铁",
+          "步行"
+        ],
+        "correct": 2,
+        "why": "walk to work 表示走路去上班。after breakfast 交代了出发的时间。"
+      },
+      {
+        "q": "睡前我会做什么，持续多久？",
+        "options": [
+          "读书二十分钟",
+          "散步二十分钟",
+          "读书十分钟"
+        ],
+        "correct": 0,
+        "why": "read 表示读书，for twenty minutes 说明时长是二十分钟。before bed 把这件事放在睡前。"
+      }
+    ],
+    "say": [
+      [
+        "What time do you get up on weekdays?",
+        "你工作日几点起床？",
+        "I get up at seven.",
+        "我七点起床。"
+      ],
+      [
+        "What do you do after dinner?",
+        "你晚饭后都做什么？",
+        "I read a little before bed.",
+        "我睡前会读一会儿书。"
+      ]
+    ],
+    "task": "先想三个画面，早上起床、中午、晚上。用三句英语按时间顺序说说自己平常的一天。",
+    "frame": "I get up at ___. At noon, I ___. In the evening, I ___.",
+    "sample": "I get up at eight. At noon, I eat at home. In the evening, I go for a walk."
+  }
+]

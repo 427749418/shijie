@@ -1,0 +1,480 @@
+  // 拾阶 · 课程和练习使用相同的登录、路由、离线包和进度文件。
+  const UNITS = DATA.courses || [], UNIT = Object.fromEntries(UNITS.map(u=>[u.id,u]));
+  const TRACK = {
+    neural:{name:"深度学习",tag:"神经网络与 PyTorch",desc:"从一个神经元到模型验收",glyph:"nodes"},
+    java:{name:"Java 进阶",tag:"Java 与后端工程",desc:"从并发现场到算法手写",glyph:"braces"},
+    applied:{name:"AI 工程",tag:"RAG 与智能问数",desc:"从切分证据到回答评估",glyph:"layers"}
+  };
+  const courses=k=>UNITS.filter(u=>u.track===k);
+  const done=u=>!!S.study[u.id]?.passed;
+  const numDone=items=>items.filter(done).length;
+  const currentPref=(k,d)=>S.prefs[k]?.value??d;
+  const pref=(k,value)=>{S.prefs[k]={value,t:Date.now()};touch("prefs");};
+  const put=(u,value)=>{S.study[u.id]={...S.study[u.id],...value,t:Date.now()};touch("study");};
+  const unitsByTime=()=>UNITS.slice().sort((a,b)=>(S.notes[b.id]?.t||0)-(S.notes[a.id]?.t||0));
+  const pendingWrong=()=>UNITS.flatMap(u=>(S.study[u.id]?.wrong||[]).filter(i=>u.quiz[i]).map(i=>({u,i})));
+  const urlUnit=u=>'#/learn/'+u.id;
+  const countDue=()=>deckCards('').due.length;
+  const nextUnit=()=>{
+    const pin=UNIT[currentPref('last','')];
+    if(pin && !done(pin))return pin;
+    const weak=weakTopics()[0];if(weak)return weak.u;
+    const line=courses(currentPref('track','neural'));
+    return line.find(u=>!done(u)) || UNITS.find(u=>!done(u)) || pendingWrong()[0]?.u || pin || UNITS[0];
+  };
+  const additions={
+    today:'<path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+    courses:'<path d="M3 5c4-1 6 0 9 2 3-2 5-3 9-2v14a11 11 0 0 0-9 1 11 11 0 0 0-9-1ZM12 7v13"/>',
+    docs:'<path d="M3 4h4v16H3zM10 4h3v16h-3zm6 .7 3-.7 3 15-3 .7z"/>',
+    cards:'<path d="M8 4h8v4H8zM8 6H5a1 1 0 0 0-1 1v13h16V7a1 1 0 0 0-1-1h-3M8 14l3 3 5-6"/>',
+    arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>',back:'<path d="M20 12H4m6-6-6 6 6 6"/>',
+    check:'<path d="m5 12 4 4L19 6"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1m-14 0 1-1M18 6l1-1"/>',
+    pulse:'<path d="M4 20V4m0 16h17M7 15l4-5 4 2 5-7"/>',
+    nodes:'<circle cx="6" cy="6" r="3"/><circle cx="18" cy="9" r="3"/><circle cx="8" cy="18" r="3"/><path d="m9 7 6 1m-8 1 1 6m3 1 5-5"/>',
+    layers:'<path d="m3 8 9-5 9 5-9 5zm0 4 9 5 9-5M3 16l9 5 9-5"/>',
+    braces:'<path d="M9 3H8a2 2 0 0 0-2 2v4q0 3-3 3 3 0 3 3v4a2 2 0 0 0 2 2h1m6-18h1a2 2 0 0 1 2 2v4q0 3 3 3-3 0-3 3v4a2 2 0 0 1-2 2h-1"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    notes:'<path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13q2 0 2-2v-7M9 15l1-4 9-9 3 3-9 9Z"/>',
+    bookmark:'<path d="M6 3h12v18l-6-4-6 4Z"/>',
+    redo:'<path d="M4 10a8 8 0 1 1 1.3 7M4 4v6h6"/>',
+    lab:'<path d="M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15h10"/>',
+    flame:'<path d="M12 2c3 4 2 7 6 9 3 4 1 10-6 10s-9-8-5-12l2 3c3-3 1-6 3-10Z"/>'
+  };
+  Object.assign(ICONS,additions);
+  const glyph=(id,color='')=>'<span class="glyph '+color+'">'+icon(id)+'</span>';
+  const arrow=()=>'<span class="next-arrow">'+icon('chevron')+'</span>';
+  const bar=(v,max)=>'<div class="bar"><i data-w="'+Math.round(Math.min(1,v/Math.max(1,max))*100)+'"></i></div>';
+  const section=(title,href='',link='')=>'<div class="sect"><h2>'+esc(title)+'</h2>'+(href?'<a href="'+href+'">'+esc(link)+icon('chevron')+'</a>':'')+'</div>';
+  const head=(title,sub)=>'<header class="page-head"><div><div class="page-title">'+esc(title)+'</div><div class="page-sub">'+esc(sub)+'</div></div></header>';
+  function art(){
+    return '<svg class="ridge" viewBox="0 0 350 228" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">'+
+      '<defs><linearGradient id="sky" x2=".87" y2=".58"><stop stop-color="#103e38"/><stop offset=".54" stop-color="#256759"/><stop offset="1" stop-color="#8cb799"/></linearGradient><linearGradient id="shade"><stop stop-color="#103e36"/><stop offset=".56" stop-color="#123e33" stop-opacity=".64"/><stop offset=".86" stop-color="#143b34" stop-opacity="0"/></linearGradient>'+
+      '<path id="pine" d="M0 0l-4 12 2-1-6 11 4-1-7 12h22L4 21l4 1-6-11 2 1Z"/></defs>'+
+      '<rect width="350" height="228" fill="url(#sky)"/><circle cx="282" cy="55" r="30" fill="#ffd399"/><circle cx="282" cy="55" r="39" fill="none" stroke="#ffe4b3" opacity=".3"/>'+
+      '<path fill="#bfd4ae" opacity=".75" d="M106 127 187 80l19 7 38-30 24 23 19-11 20 8 43-33v145H106Z"/>'+
+      '<path fill="#74aa8b" d="m80 159 91-70 44 23 26-15 31-17 18 15 26-13 34-24v151H80Z"/>'+
+      '<path fill="#45876e" d="m80 185 70-63 30 9 34-22 21 11 68-24 26 21 21-5v112H80Z"/>'+
+      '<path fill="#296855" d="M0 150q130-30 214 0l74-39 21 3 41-28v142H0Z"/>'+
+      '<path d="M288 112q-55 33 6 36t-20 36l-25 44h-82l95-55q78-23 16-24t10-37" fill="#efd79e"/>'+
+      '<path fill="#153f36" d="m0 182 98-79 55 23 61 47 20 18-59 37H0Zm350-49-32 38-41 26-11 31h84Z"/>'+
+      '<g fill="#103f34"><use href="#pine" x="325" y="122"/><use href="#pine" transform="translate(343 86) scale(1.9)"/><use href="#pine" x="308" y="164"/><use href="#pine" transform="translate(217 129) scale(1.5)"/><use href="#pine" x="234" y="155"/></g>'+
+      '<g stroke="#194f44" fill="none" stroke-width="1.45" stroke-linecap="round"><path d="M226 39q6-2 10 4 3-6 9-6M213 48q5 0 7 3 2-4 7-4"/></g>'+
+      '<path d="M288 113V90" stroke="#14352d" stroke-width="1.6"/><path d="M289 90l14 4-14 5Z" fill="#ff995e"/>'+
+      '<rect width="350" height="228" fill="url(#shade)"/></svg>';
+  }
+  const allSeconds=day=>Object.entries(S.ticks).filter(([k])=>k.startsWith(day+'_')).reduce((n,[k,v])=>n+(+v.value||0),0);
+  const minutes=day=>Math.floor(allSeconds(day)/60);
+  const goal=()=>Number(currentPref('minutes',20));
+  const percent=(n,d)=>Math.round(n*100/Math.max(d,1));
+  const keypad=(a,k)=>'<button type="button" data-do="'+a+'" data-k="'+esc(k)+'">';
+  const jump=(href,label,cls='')=>'<a class="btn '+cls+'" href="'+href+'">'+esc(label)+icon('arrow')+'</a>';
+  function rowLink(href,glyphId,style,title,sub,tail=''){
+    return '<a class="step-row" href="'+href+'">'+glyph(glyphId,style)+'<span class="copy"><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></span>'+tail+arrow()+'</a>';
+  }
+  function pathTiles(){
+    return '<div class="paths">'+Object.entries(TRACK).map(([key,tr])=>{
+      const units=courses(key),n=numDone(units);
+      return '<a href="#/courses/'+key+'" class="path-tile '+key+'">'+glyph(tr.glyph)+'<b>'+tr.name+'</b><small>'+n+' / '+units.length+' 课</small>'+bar(n,units.length)+'</a>';
+    }).join('')+'</div>';
+  }
+  function week(t){
+    let dates=Array.from({length:7},(_,i)=>addDays(t,i-6));
+    return '<div class="week">'+dates.map(d=>'<div class="date '+(d===t?'now ':'')+(S.checkins.includes(d)?'did':'')+'"><small>'+'日一二三四五六'[new Date(d+'T12:00:00').getDay()]+'</small><b>'+(S.checkins.includes(d)?icon('check'):Number(d.slice(8)))+'</b></div>').join('')+'</div>';
+  }
+  function hero(){
+    const unit=nextUnit(),meta=TRACK[unit.track],n=courses(unit.track).indexOf(unit)+1,st=S.study[unit.id]||{};
+    return '<section class="hero">'+art()+'<div class="hero-text"><div class="hero-tag">'+meta.name+'<span>第 '+pad(n)+' 课</span></div>'+
+      '<h1>'+esc(unit.title)+'</h1><div class="duration">'+icon('clock')+unit.minutes+' 分钟 <i></i> '+unit.quiz.length+' 道随堂题</div>'+
+      jump(st.attempt?'#/quiz/'+unit.id:urlUnit(unit),st.attempt?'继续自测':st.passed?'再次精读':st.t||S.visits[unit.id]?'继续这一课':'开始学习','go')+'</div></section>';
+  }
+  function targetMenu(){
+    return '<div class="target"><span>每天专注</span>'+[10,20,30,45,60].map(n=>'<button data-do="goal" data-k="'+n+'" class="'+(n===goal()?'on':'')+'">'+n+'</button>').join('')+'<span>分钟</span></div>';
+  }
+  VIEWS.today={html(){
+    const t=today(),day=dayNumber(t),yes=S.checkins.includes(t),due=countDue(),s=deckCards(''),errs=pendingWrong().length;
+    const now=new Date();
+    return '<header class="mast"><div class="wordmark"><img src="icon-192.png" alt="">拾阶</div><button class="record '+(yes?'complete':'')+'" data-act="checkin">'+(yes?'今日已打卡':'打卡')+'</button></header>'+
+      '<section class="home-sections" aria-label="学习板块">'+aiEntry()+sectionGrid()+dailyEnglish()+'</section>'+
+      '<div class="daytop"><div><div class="page-title">今日</div><div class="datefull">'+(now.getMonth()+1)+' 月 '+now.getDate()+' 日 · 星期'+'日一二三四五六'[now.getDay()]+'</div></div><span class="streak">'+icon('flame')+'连续 '+streak(t)+' 天</span></div>'+
+      '<div class="dash"><div class="primary">'+(due?'<a href="#/cards/session?mode=review" class="first-review">'+glyph('redo','mint')+'<span class="copy"><b>先回忆 · '+due+' 张已到期</b><small>从最容易忘记的开始，每轮最多 15 张</small></span>'+arrow()+'</a>':'')+hero()+
+      '<a href="#/focus" class="focus-row"><span>今日专注</span>'+bar(minutes(t),goal())+'<b id="daily-clock">'+minutes(t)+' / '+goal()+' 分钟</b>'+arrow()+'</a>'+
+      todayAction()+
+      section('随手练习','#/cards','练习中心')+memoryTile()+'<div class="surface">'+
+      rowLink(due?'#/cards/session?mode=review':s.fresh.length&&allowance()?'#/cards/session?mode=new':'#/cards','cards','mint',due?'复习 '+due+' 张到期卡片':s.fresh.length&&allowance()?'学习 '+Math.min(allowance(),s.fresh.length)+' 张新卡':'查看记忆卡片',due?'优先复习容易忘记的知识':'先回忆，再翻面核对')+
+      (errs?rowLink('#/errors','redo','coral','重做 '+errs+' 道错题','上次做错的随堂题'):'')+
+      rowLink('#/mock','mock','lilac','模拟面试','按场景抽题，练习口头表达')+'</div></div>'+
+      '<div class="secondary">'+section('最近七天','#/report','学习报告')+'<div class="surface">'+week(t)+'<div class="figures"><div><b>'+numDone(UNITS)+'</b>通过课程</div><div><b>'+s.mastered.length+'</b>掌握卡片</div><div><b>'+S.mock.length+'</b>模拟面试</div></div></div>'+
+      section('动手实验','#/labs','实验室')+labTeaser()+
+      '<details class="plan-block" '+(day>=1?'open':'')+'><summary>28 天备考计划 <small>'+(day>=1?'第 '+day+' 天':'打卡后开始')+'</small>'+icon('down')+'</summary>'+
+      (day>=1?planCard(day):'<p>首次打卡后按天展示基础学习、实战和口述任务。也可在「我的」选择起始日期。</p>')+'</details></div></div>';
+  }};
+  ICONS.down='<path d="m6 9 6 6 6-6"/>';
+  const labList={
+    'nn-01':['排队拐点','拖动并发数，观察预测耗时'],
+    'nn-02':['梯度下降','调整学习率，看损失如何变化'],
+    'ai-04':['检索评估','改变 K，比较查准率和召回率'],
+    'jv-02':['线程池排队','调整线程数和服务耗时，检查容量']
+  };
+  function labTeaser(){
+    const choice=Object.keys(labList).find(k=>!S.study[k]?.lab)||'nn-02',lab=labList[choice];
+    return '<a href="#/lab/'+choice+'" class="lab-link"><span>'+glyph('lab')+'<b>'+lab[0]+'</b><small>'+lab[1]+'</small></span><svg viewBox="0 0 106 64" aria-hidden="true"><path d="M3 8H102M3 24H102M3 40H102M3 56H102" stroke="currentColor" opacity=".10"/><path d="M5 53 35 48 55 44 68 40 79 27 94 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="68" cy="40" r="5" fill="#f9af50" stroke="currentColor" stroke-width="2"/></svg></a>';
+  }
+  function unitRow(u){
+    let n=courses(u.track).indexOf(u)+1,s=S.study[u.id]||{};
+    return '<a class="unit-row" href="'+urlUnit(u)+'"><span class="num '+(s.passed?'pass':'')+'">'+(s.passed?icon('check'):pad(n))+'</span><div class="copy"><b>'+esc(u.title)+'</b><small>'+u.minutes+' 分钟 · '+(outcome(u)?.stage===3?'三轮已通过':s.passed?'随堂已通过':s.t||S.visits[u.id]?'学习中':'未开始')+(labList[u.id]?' · 互动实验':'')+'</small></div>'+arrow()+'</a>';
+  }
+  VIEWS.courses={html(r){
+    let key=Object.hasOwn(TRACK,r.arg)?r.arg:'all';
+    let top=key==='all'?head('课程','共 '+UNITS.length+' 课 · 已通过 '+numDone(UNITS)+' 课'):trackHeader(key);
+    if(key!=='java')top+=aiEntry();
+    top+=
+      '<div class="segments">'+Object.entries({all:{name:'全部'},...TRACK}).map(([k,t])=>'<a href="#/courses/'+k+'" class="'+(key===k?'on':'')+'">'+t.name+'</a>').join('')+'</div>'+
+      '<div class="search-box">'+icon('search')+'<input aria-label="搜索课程" id="filter-lessons" type="search" placeholder="搜课程、知识点或案例"></div>';
+    return top+'<div id="tracks" class="tracks">'+trackList(key,'')+'</div>'+jump('#/labs','进入互动实验室','ghost');
+  },mount(r){
+    $('#filter-lessons').oninput=e=>{$('#tracks').innerHTML=trackList(Object.hasOwn(TRACK,r.arg)?r.arg:'all',e.target.value.trim().toLowerCase());};
+  }};
+  function trackList(key,q){
+    return Object.entries(TRACK).map(([k,tr])=>{
+      const all=courses(k),items=all.filter(u=>!q||[u.title,u.hook,...u.explain,u.example.body,u.example.title,...u.quiz.map(p=>p.q)].join(' ').toLowerCase().includes(q));
+      if(key!=='all'&&key!==k||!items.length)return '';
+      return '<section class="track-card"><div class="track-top '+k+'">'+glyph(tr.glyph)+'<div class="copy"><b>'+tr.name+'</b><small>'+tr.desc+'</small></div><strong>'+numDone(all)+' / '+all.length+'</strong></div>'+items.map(unitRow).join('')+'</section>';
+    }).join('')||notice('没找到符合条件的课程。');
+  }
+  function crumb(path,text,tail=''){
+    return '<div class="crumb"><a href="'+path+'">'+icon('back')+esc(text)+'</a>'+tail+'</div>';
+  }
+  const action=(doWhat,id,title,cl='')=>'<button class="btn '+cl+'" data-do="'+doWhat+'" data-k="'+esc(id)+'">'+esc(title)+'</button>';
+  function savedNote(id){return typeof S.notes[id]?.value==='string'?S.notes[id].value:'';}
+  function noteField(id,hint){
+    return '<textarea data-note="'+id+'" placeholder="'+esc(hint)+'" maxlength="1200" aria-label="'+esc(hint)+'">'+esc(savedNote(id))+'</textarea><small class="note-status">自动保存在「我的 · 笔记」</small>';
+  }
+  VIEWS.learn={html(r){
+    const u=UNIT[r.arg];if(!u)return notice('课程不存在','#/courses','全部课程');
+    const m=TRACK[u.track],s=S.study[u.id]||{},phase=[0,1,2].includes(+r.q.step)?+r.q.step:Math.min(2,Number(S.visits[u.id]?.step??s.step)||0);
+    let tabs='<div class="lesson-steps">'+['原理','推演','实践'].map((n,i)=>'<a href="'+urlUnit(u)+'?step='+i+'" class="'+(i===phase?'on':'')+'">'+(i+1)+' '+n+'</a>').join('')+'<a href="#/quiz/'+u.id+'">4 自测</a></div>';
+    let body=phase===0?'<blockquote>'+esc(u.hook)+'</blockquote>'+u.explain.map(x=>'<p>'+esc(x)+'</p>').join('')+
+      '<a class="ref" target="_blank" rel="noreferrer noopener" href="'+esc(u.source.url)+'">延伸阅读 · '+esc(u.source.name)+' ↗</a>':
+      phase===1?'<h2>'+esc(u.example.title)+'</h2><p>'+esc(u.example.body)+'</p>'+(u.example.code?'<pre><code>'+esc(u.example.code)+'</code></pre>':'')+
+      '<div class="trap"><b>常见误区</b><p>'+esc(u.pitfall)+'</p></div>'+(labList[u.id]?jump('#/lab/'+u.id,'打开互动实验','ghost'):''):
+      '<h2>换个场景，自己试试</h2><p>'+esc(u.challenge.prompt)+'</p>'+noteField(u.id,'写下你的思路、计算过程或代码')+
+      '<details class="solution"><summary>对照参考思路'+icon('down')+'</summary><p>'+esc(u.challenge.answer)+'</p></details>';
+    return crumb('#/courses/'+u.track,m.name,'<span class="reading-time">'+icon('clock')+'<span id="elapsed">00:00</span></span>')+
+      '<div class="lesson"><div class="eyebrow">第 '+pad(courses(u.track).indexOf(u)+1)+' 课 · '+u.minutes+' 分钟</div><h1>'+esc(u.title)+'</h1>'+tabs+body+
+      '<div class="lesson-next">'+(phase?'<a class="btn plain" href="'+urlUnit(u)+'?step='+(phase-1)+'">上一步</a>':'')+
+      jump(phase===2?'#/quiz/'+u.id:urlUnit(u)+'?step='+(phase+1),['看案例','动手练习','开始自测'][phase])+'</div></div>';
+  },mount(r){
+    const u=UNIT[r.arg];if(!u)return;
+    const step=Number(r.q.step||0);pref('last',u.id);pref('track',u.track);
+    const saved=S.visits[u.id]?.step??S.study[u.id]?.step??0;
+    S.visits[u.id]={step:[0,1,2].includes(step)&&r.q.step!==undefined?step:saved,t:Date.now()};touch('visits');
+  }};
+
+  // 逐题作答。保留首次得分、累计薄弱点和本轮位置，避免看一遍解析就算学会。
+  let exam=null;
+  function startQuiz(u,wrongOnly){
+    const state=S.study[u.id]||{};
+    let ids=wrongOnly && state.wrong?.length?state.wrong.slice():u.quiz.map((v,i)=>i);
+    exam={id:u.id,ids,i:0,choices:[],review:!!wrongOnly,finished:false};
+    put(u,{attempt:exam});
+  }
+  function afterQuiz(u){
+    const old=S.study[u.id]||{};
+    let wrong=new Set(old.wrong||[]),ok=0;
+    exam.ids.forEach((i,k)=>{if(exam.choices[k]===u.quiz[i].correct){wrong.delete(i);ok++;}else wrong.add(i);});
+    exam.finished=true;
+    const pass=wrong.size===0 && (!exam.review||!!old.tries);
+    const passedAt=old.passedAt || (old.passed && old.day ? Date.parse(old.day+'T23:59:59') : 0) || (pass?Date.now():0);
+    put(u,{attempt:null,wrong:[...wrong],passed:!!pass,passedAt,tries:(old.tries||0)+1,
+      first:old.first??ok,total:(old.total||0)+exam.ids.length,hits:(old.hits||0)+ok,day:today(),step:0});
+    S.visits[u.id]={step:0,t:Date.now()};
+    const tomorrow=addDays(today(),1);
+    u.recall.forEach((_,i)=>{
+      let id=u.id+'-r'+i;
+      if(!S.cards[id] || (wrong.size && i===0 && M.due(S.cards[id])>Date.now()+600000)){
+        const at=wrong.size&&i===0?Date.now()+600000:+new Date(tomorrow+'T08:00:00');
+        const original=S.cards[id]||{b:1,lesson:true};
+        S.cards[id]={...original,d:dayOf(at),at,t:Date.now()};
+        if(M.valid(original)) S.cards[id].fs={...original.fs,due:new Date(at)};
+      }
+    });
+    touch('cards');
+    if(S.checkins.indexOf(today())<0){S.checkins.push(today());if(!S.start){S.start=today();S.u.start=Date.now();}touch('checkins');}
+    pref('track',u.track);pref('last',u.id);
+    const alternatives=courses(u.track).filter(x=>!done(x)&&x.id!==u.id);
+    if(pass&&alternatives.length)pref('last',alternatives[0].id);
+  }
+  VIEWS.quiz={html(r){
+    const u=UNIT[r.arg];if(!u)return notice('课程不存在','#/courses','返回课程');
+    const saved=S.study[u.id]?.attempt;
+    if(!exam||exam.id!==u.id){
+      if(saved&&Array.isArray(saved.ids)&&saved.ids.length&&saved.ids.every(i=>Number.isInteger(i)&&u.quiz[i])&&Number.isInteger(saved.i)&&saved.i>=0&&saved.i<saved.ids.length&&Array.isArray(saved.choices)&&!r.q.retry)exam=JSON.parse(JSON.stringify(saved));
+      else startQuiz(u,r.q.retry==='wrong');
+    }
+    const total=exam.ids.length, index=exam.i;
+    if(exam.finished){
+      const wrong=S.study[u.id].wrong||[],ok=exam.choices.filter((v,i)=>v===u.quiz[exam.ids[i]].correct).length;
+      return crumb('#/courses/'+u.track,'课程目录')+
+        '<section class="finished"><div class="score">'+ok+'<small> / '+total+'</small></div><h1>'+(wrong.length?'还有 '+wrong.length+' 题需要巩固':'这节课已通过')+'</h1><p>'+esc(u.title)+'</p><p>本课回忆卡已加入复习计划。下次练习安排在 '+dueLabel(Math.min(...u.recall.map((_,i)=>M.due(S.cards[u.id+'-r'+i]))))+'。</p></section>'+
+        (wrong.length?action('redo',u.id,'只重练错题')+jump(urlUnit(u)+'?step=1','回看案例','plain'):numDone(UNITS)===UNITS.length?jump('#/report','查看学习报告'):jump(urlUnit(nextUnit()),'下一课 · '+nextUnit().title))+
+        (outcome(u)?checkSchedule(u):'')+action('repeat',u.id,'重做整课自测','ghost');
+    }
+    const q=u.quiz[exam.ids[index]],chosen=exam.choices[index],revealed=chosen!==undefined;
+    return crumb(urlUnit(u)+'?step=2','返回课程','<b>'+(index+1)+' / '+total+'</b>')+bar(index+(revealed?1:0),total)+
+      '<div class="question"><div class="eyebrow">'+esc(u.title)+'</div><h1>'+esc(q.q)+'</h1>'+
+      q.options.map((o,j)=>'<button class="answer '+(revealed?(j===q.correct?'right':j===chosen?'miss':''):'')+'" data-do="answer" data-k="'+j+'" '+(revealed?'disabled':'')+'><span>'+String.fromCharCode(65+j)+'</span><b>'+esc(o)+'</b>'+(revealed&&j===q.correct?icon('check'):'')+'</button>').join('')+
+      (revealed?'<div role="status" class="feedback '+(q.correct===chosen?'right':'miss')+'"><b>'+(q.correct===chosen?'答对了':'正确答案为 '+String.fromCharCode(65+q.correct))+'</b><p>'+esc(q.why)+'</p></div>'+action('next-question','',index+1===total?'查看结果':'下一题'):'<small>选一个答案，立即查看解析。</small>')+'</div>';
+  }};
+  VIEWS.errors={html(){
+    const wrong=pendingWrong();
+    return crumb('#/cards','回练习中心')+head('随堂错题',wrong.length?'还有 '+wrong.length+' 道题可以重练':'本轮没有未解决的错题')+
+      (wrong.length?'<div class="surface">'+UNITS.filter(u=>S.study[u.id]?.wrong?.length).map(u=>'<button class="step-row" data-do="redo" data-k="'+u.id+'">'+glyph('redo','coral')+'<span class="copy"><b>'+esc(u.title)+'</b><small>'+S.study[u.id].wrong.length+' 道待订正</small></span>'+arrow()+'</button>').join('')+'</div>':jump('#/courses','选择一门课程'));
+  }};
+  VIEWS.labs={html(){
+    return crumb('#/courses','课程')+head('互动实验室','先猜结果，再移动滑块验证。')+'<div class="surface">'+Object.entries(labList).map(([k,a])=>rowLink('#/lab/'+k,'lab',UNIT[k].track,a[0],a[1],S.study[k]?.lab?'<small>已做</small>':'')).join('')+'</div>';
+  }};
+  const labs={
+    'nn-01':{params:[['并发请求数',10,150,5,100],['排队拐点',40,120,5,80]],unit:'毫秒',hint:'把并发数调到拐点两侧，比较每增加 5 个请求的代价。',
+      calc(x,k){const f=n=>30+0.2*n+Math.max(0,n-k);return {plot:Array.from({length:31},(_,i)=>f(i*5)),focus:x/5,axis:'0 → 150 个并发请求',value:f(x),label:'预测耗时',msg:'基础耗时 '+(30+.2*x)+' 毫秒，额外排队 '+Math.max(0,x-k)+' 毫秒。超过拐点后，每增加一个并发，预测耗时由增加 0.2 毫秒变为增加 1.2 毫秒。'};}},
+    'nn-02':{params:[['学习率',0.05,1.1,.05,.25],['更新步数',1,12,1,5]],unit:'',hint:'设损失 L = (w − 3)²，从 w = 0 出发。试一试学习率 0.5、1 和 1.1。',
+      calc(lr,n){const w=i=>3-3*Math.pow(1-2*lr,i);return {plot:Array.from({length:13},(_,i)=>(w(i)-3)**2),focus:n,axis:'第 0 步 → 第 12 步',value:+((w(n)-3)**2).toFixed(5),label:'当前损失',msg:'权重 w ≈ '+w(n).toFixed(4)+'。'+(lr===1?'权重会在 0 与 6 之间振荡，损失保持不变。':lr>1?'这时每步离最优点更远，损失增长。':lr===.5?'一步正好走到最低点。':lr>.5?'权重在最低点两侧交替接近。':'权重从左侧逐渐接近 3。')};}},
+    'jv-02':{params:[['固定线程数',2,30,1,8],['单次耗时（毫秒）',20,300,10,100]],unit:'次/秒',hint:'假设每秒到达 100 个任务，没有额外开销。看看队列什么时候开始增长。',
+      calc(n,t){const r=1000*n/t;return {plot:Array.from({length:31},(_,i)=>i*1000/t),focus:n,axis:'0 → 30 个工作线程',value:+r.toFixed(1),label:'理想处理上限',msg:'每个线程每秒约处理 '+(1000/t).toFixed(1)+' 次。'+(r<100?'队列每秒约增加 '+(100-r).toFixed(1)+' 个任务。':r===100?'刚好满载，突发流量仍会排队。':'平均容量有余量。')+' 真实吞吐还受 CPU 和下游连接池限制。'};}},
+    'ai-04':{params:[['返回条数 K',1,10,1,5]],unit:'%',hint:'共 3 条相关证据，分别排第 2、5、9 名。猜猜什么时候 K 变大却没有提高召回率？',
+      calc(k){const count=n=>[2,5,9].filter(i=>i<=n).length;return {plot:Array.from({length:11},(_,i)=>count(i)/3*100),focus:k,axis:'K = 0 → K = 10',value:+(count(k)*100/3).toFixed(1),label:'召回率',msg:'前 '+k+' 条中有 '+count(k)+' 条相关，查准率为 '+(count(k)*100/k).toFixed(1)+'%。增加 K 只有跨过下一条相关结果时才会提高召回率。'};}}
+  };
+  VIEWS.lab={html(r){
+    const l=labs[r.arg];if(!l)return notice('请选择实验','#/labs','进入实验室');
+    return crumb('#/labs','互动实验室')+head(labList[r.arg][0],l.hint)+'<section class="lab-body surface"><div id="chart"></div>'+
+      l.params.map(([name,min,max,step,v],i)=>'<label class="slider">'+name+'<output id="v'+i+'">'+v+'</output><input type="range" aria-label="'+name+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"></label>').join('')+
+      '<div id="result" aria-live="polite"></div></section>'+jump(urlUnit(UNIT[r.arg])+'?step=1','查看案例推演')+action('reset-lab','','重置参数','plain');
+  },mount(r){
+    const spec=labs[r.arg];if(!spec)return;
+    const inputs=$$('.slider input');
+    function paint(){
+      const values=inputs.map((el,i)=>{ $('#v'+i).textContent=el.value;return +el.value;});
+      const {plot,focus,axis,value,label,msg}=spec.calc(...values),max=Math.max(.01,...plot);
+      const xy=i=>[18+268*i/(plot.length-1),118-98*plot[i]/max],points=plot.map((_,i)=>xy(i).join(',')).join(' '),pt=xy(focus);
+      $('#chart').innerHTML='<div class="chart-value"><small>'+label+'</small><b>'+value+' '+spec.unit+'</b></div><svg viewBox="0 0 304 136" class="chart" aria-label="'+esc(label)+'曲线" role="img"><path d="M18 20H286M18 69H286M18 118H286" stroke="currentColor" opacity=".16" stroke-dasharray="4 4"/><polygon points="18,118 '+points+' 286,118" fill="currentColor" fill-opacity=".08"/><polyline points="'+points+'" fill="none" stroke-width="2.8" stroke-linejoin="round" stroke="currentColor"/><line x1="'+pt[0]+'" x2="'+pt[0]+'" y1="'+pt[1]+'" y2="118" stroke="#e79341" stroke-dasharray="3"/><circle cx="'+pt[0]+'" cy="'+pt[1]+'" r="5" fill="#fab04b" stroke="currentColor" stroke-width="2"/></svg><div class="axis">'+axis+'</div>';
+      $('#result').textContent=msg;
+    }
+    inputs.forEach(input=>{input.oninput=paint;input.onchange=()=>put(UNIT[r.arg],{lab:true});});paint();
+  }};
+  const hasNotes=()=>UNITS.filter(u=>savedNote(u.id).trim());
+  VIEWS.notes={html(){
+    return crumb('#/me','我的')+head('学习笔记','来自每节课的实践环节，可随时补写。')+
+      (hasNotes().length?unitsByTime().filter(u=>savedNote(u.id).trim()).map(u=>'<a class="card entry-note" href="'+urlUnit(u)+'?step=2"><b>'+esc(u.title)+'</b><p>'+esc(savedNote(u.id))+'</p></a>').join(''):notice('还没有记录。打开一节课，在「实践」里写下自己的解法。','#/courses','去选课'));
+  }};
+  VIEWS.focus={html(){
+    return crumb('#/today','今日')+head('设置每日目标','只统计课程、练习、阅读和实验在前台的时间。')+
+      '<section class="surface inset">'+targetMenu()+'<p>今天已学习 '+minutes(today())+' 分钟。</p>'+bar(minutes(today()),goal())+'</section>'+jump(urlUnit(nextUnit()),'继续学习');
+  }};
+  VIEWS.report={html(){
+    const total=UNITS.reduce((a,u)=>a+(S.study[u.id]?.total||0),0),hits=UNITS.reduce((a,u)=>a+(S.study[u.id]?.hits||0),0);
+    const active=Array.from({length:7},(_,i)=>addDays(today(),i-6)),max=Math.max(goal(),...active.map(minutes));
+    return crumb('#/today','今日')+head('学习报告','真实答题和学习时长，按最新记录更新。')+'<div class="surface inset"><h2>近七天专注时长</h2><div class="hist">'+active.map(d=>'<div><b>'+minutes(d)+'</b><div class="column"><progress max="'+max+'" value="'+minutes(d)+'"></progress></div><small>'+Number(d.slice(8))+' 日</small></div>').join('')+'</div><small>单位为分钟 · 今日目标 '+goal()+' 分钟</small></div>'+
+      retestSummary()+cetReport()+englishSummary()+memoryHistory()+section('课程掌握情况')+pathTiles()+'<div class="surface">'+rowLink('#/errors','redo','coral',total?'随堂题正确率 '+percent(hits,total)+'%':'尚未答随堂题',hits+' / '+total+' 次作答正确，包含重练')+
+      rowLink('#/cards/wrong','cards','mint','记忆卡片错题本',deckCards('').wrong.length+' 张需要巩固')+rowLink('#/notes','notes','lilac','学习笔记',hasNotes().length+' 条记录')+'</div>';
+  }};
+  const cardsPage=VIEWS.cards.html,profilePage=VIEWS.me.html;
+  VIEWS.cards.html=function(){
+    const original=cardsPage();
+    const extra=memoryTile()+nextPanel()+'<div class="surface">'+badgeLink()+diagnosisLink()+rowLink('#/errors','redo','coral','随堂错题',pendingWrong().length+' 道待订正')+rowLink('#/mock','mock','lilac','模拟面试','项目追问、基础原理与 AI 设计')+
+      rowLink('#/labs','lab','mint','互动实验室','改变参数，验证你的判断')+'</div>';
+    return original.replace('<div class="stat-row">',extra+'<div class="stat-row">');
+  };
+  VIEWS.me.html=function(){
+    return profilePage().replace('</header>','</header><div class="surface">'+rowLink('#/memory','redo','mint','间隔复习与提醒','设置目标记忆保持率和每日新卡数')+rowLink('#/report','pulse','mint','学习报告','查看时间、正确率和学习进度')+
+      rowLink('#/notes','notes','lilac','学习笔记',hasNotes().length+' 条实践记录')+rowLink('#/focus','clock','coral','每日目标',goal()+' 分钟')+'</div>');
+  };
+  app.addEventListener('input',e=>{
+    const key=e.target.dataset.note;if(!key||!UNIT[key])return;
+    S.notes[key]={value:e.target.value.slice(0,1200),t:Date.now()};touch('notes');
+    const small=$('.note-status');if(small)small.textContent='已保存在本机 · '+e.target.value.length+' / 1200';
+  });
+  app.addEventListener('click',ev=>{
+    const link=ev.target.closest('[data-do]');if(!link)return;
+    const {do:op,k}=link.dataset;
+    if(op==='goal'&&[10,20,30,45,60].includes(+k)){pref('minutes',+k);render();return;}
+    if(op==='reset-lab')return render();
+    if(op==='repeat'||op==='redo'){
+      if(!UNIT[k])return;startQuiz(UNIT[k],op==='redo');
+      if(ROUTE.name==='quiz'&&ROUTE.arg===k)render();else location.hash='#/quiz/'+k;
+      return;
+    }
+    if(ROUTE.name!=='quiz'||!exam||exam.finished)return;
+    const u=UNIT[exam.id];
+    if(op==='answer'&&exam.choices[exam.i]===undefined&&u.quiz[exam.ids[exam.i]].options[+k]){
+      exam.choices[exam.i]=+k;
+      put(u,{attempt:exam});render();
+      const feedback=$('.feedback');if(feedback&&feedback.getBoundingClientRect().bottom>innerHeight-110)feedback.scrollIntoView({block:'center'});
+    }
+    if(op==='next-question'&&exam.choices[exam.i]!==undefined){
+      exam.i++;
+      if(exam.i>=exam.ids.length)afterQuiz(u);else put(u,{attempt:exam});
+      render();
+    }
+  });
+  let clockStart=0,lastTick=Date.now(),unsavedTime=0,elapsed=0;
+  let device;
+  try {device=localStorage.getItem('study.device');if(!device){device=Math.random().toString(36).slice(2,11);localStorage.setItem('study.device',device);}}catch{device='local';}
+  function flushTicks(){
+    if(!unsavedTime)return;
+    const key=today()+'_'+device;
+    S.ticks[key]={t:Date.now(),value:(Number(S.ticks[key]?.value)||0)+unsavedTime};
+    unsavedTime=0;
+    Object.keys(S.ticks).filter(k=>k.slice(0,10)<addDays(today(),-120)).forEach(k=>delete S.ticks[k]);
+    touch('ticks');
+  }
+  function tick(){
+    const now=Date.now(),secs=Math.floor((now-lastTick)/1000);
+    if(!document.hidden&&clockStart&&secs>=1&&secs<=4){elapsed+=secs;unsavedTime+=secs;}
+    if(secs>=1)lastTick=now;
+    const el=$('#elapsed');if(el)el.textContent=pad(Math.floor(elapsed/60))+':'+pad(elapsed%60);
+    if(unsavedTime>=20)flushTicks();
+  }
+  function studyMounted(){
+    const measuring=['doc','learn','quiz','lab','mock-run','session','card','transfer','diagnosis','english','cet','phrases','ai-plan'].includes(ROUTE.name);
+    if(!measuring){flushTicks();elapsed=0;const clock=$('#daily-clock');if(clock)clock.textContent=minutes(today())+' / '+goal()+' 分钟';}
+    clockStart=measuring?Date.now():0;lastTick=Date.now();
+    if(ROUTE.name!=='quiz')exam=null;
+    if(ROUTE.name==='cards'&&countDue()>15){
+      const el=$('a[href="#/cards/session?mode=new"]');if(el)el.remove();
+    }
+    if(ROUTE.name==='card'||ROUTE.name==='session'){
+      const c=ROUTE.name==='card'?CARD[ROUTE.arg]:CARD[SESSION?.queue[0]];
+      if(c&&$('.flashcard')){
+        $('.flashcard').insertAdjacentHTML('afterend','<div class="recall-box"><label for="recall-draft">先凭记忆回答</label><textarea id="recall-draft" placeholder="试着写下关键步骤，也可以直接口述" maxlength="1000"></textarea></div>');
+        const draft=$('#recall-draft'),flowNow=flow();
+        draft.value=flowNow.text||'';
+        draft.oninput=()=>flowNow.text=draft.value;
+        if(flowNow.revealed){draft.readOnly=true;if(!draft.value)$('.recall-box').hidden=true;}
+        if(M.valid(S.cards[c.id]))$('.view').insertAdjacentHTML('beforeend',cardCurve(S.cards[c.id]));
+      }
+    }
+    if(ROUTE.name==='me'&&/ShijieAndroid\//.test(navigator.userAgent)){
+      const p=$$('.card h2').find(h=>h.textContent==='装到手机桌面');if(p)p.parentElement.remove();
+    }
+  }
+  setInterval(tick,1000);
+  doc.addEventListener('visibilitychange',()=>{if(doc.hidden)flushTicks();lastTick=Date.now();});
+  window.addEventListener('pagehide',flushTicks);
+
+  // FSRS 复习台。待复习、未来负荷和实测留存都由卡片本身推导。
+  function ordered(deck){
+    const now=Date.now();
+    return CARDS.filter(c=>(!deck||deck===c.deck)&&S.cards[c.id]).map(c=>({c,r:S.cards[c.id],due:M.due(S.cards[c.id])}))
+      .sort((a,b)=>a.due<=now&&b.due<=now?M.order(a.r,b.r,now):a.due-b.due);
+  }
+  function dueLabel(at){
+    const d=new Date(at);
+    return at<=Date.now()?'已到期':(dayOf(at)===today()?'今天':dayOf(at)===addDays(today(),1)?'明天':(d.getMonth()+1)+' 月 '+d.getDate()+' 日')+' '+pad(d.getHours())+':'+pad(d.getMinutes());
+  }
+  function nextPanel(){
+    const next=ordered().find(x=>x.due>Date.now());
+    return next?'<small class="next-time">下一批 · '+dueLabel(next.due)+'</small>':'';
+  }
+  function restPanel(deck){
+    const data=deckCards(deck||''),queue=ordered(deck),next=queue.find(x=>x.due>Date.now());
+    return '<section class="card rest"><h2>'+(data.due.length?'还有 '+data.due.length+' 张已到期':'这会儿没有到期卡片')+'</h2><p>'+
+      (next?'下次复习在 '+dueLabel(next.due)+'，先做别的练习，回来时再独立回忆。':'学一组新卡后，系统会按你的回答安排复习。')+'</p>'+
+      (data.due.length?'<button data-act="again" class="btn">继续复习</button>':'')+
+      (data.fresh.length&&!allowance()?jump('#/cards/session?mode=extra'+(deck?'&deck='+deck:''),'今天额外学 5 张','ghost'):'')+
+      '<a class="link" href="#/cards">返回练习中心</a></section>';
+  }
+  function wrongPanel(list){
+    const n=list.filter(c=>M.due(S.cards[c.id])<=Date.now()).length;
+    return n?jump('#/cards/session?mode=wrong','复习到期错题 · '+n+' 张'):'<section class="card"><p>先留出回忆间隔。'+dueLabel(Math.min(...list.map(c=>M.due(S.cards[c.id]))))+' 再试。</p></section>';
+  }
+  function retention(){
+    const start=Date.now()-30*M.DAY;
+    let n=0,hits=0,lapses=0;
+    ordered().forEach(({r})=>{
+      (r.log||[]).forEach(v=>{if(v[0]>=start&&v[2]){n++;if(v[1]>0)hits++;else lapses++;}});
+    });
+    return {n,hits,lapses,label:n?percent(hits,n)+'%':'待测'};
+  }
+  function memoryTile(){
+    const stats=retention();
+    return '<a class="memory-link" href="#/memory"><span class="wave"><svg viewBox="0 0 94 47" aria-hidden="true"><path d="M2 3Q5 27 19 31L19 3Q23 25 46 31L46 3Q58 22 92 28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M2 32H93" stroke="currentColor" stroke-dasharray="3 3"/></svg></span><span class="copy"><b>间隔复习 · '+targetRate()+'%</b><small>隔天回忆 '+stats.label+' · 今天新学 '+learnedToday()+'/'+quota()+' 张</small></span>'+arrow()+'</a>';
+  }
+  function forecast(){
+    const now=Date.now(),rows=ordered(),days=Array.from({length:7},(_,i)=>addDays(today(),i));
+    const daily=days.map((day,i)=>rows.filter(x=>i===0?dayOf(x.due)<=day:dayOf(x.due)===day).length);
+    return '<div class="forecast">'+days.map((day,i)=>'<div><b>'+daily[i]+'</b><progress max="'+Math.max(1,...daily)+'" value="'+daily[i]+'"></progress><small>'+(i===0?'今天':day.slice(5).replace('-','/'))+'</small></div>').join('')+'</div>';
+  }
+  function memoryHistory(){
+    const stats=retention(),n=stats.n;
+    return '<div class="surface inset"><div class="summary-stat"><span>近 30 天 · 隔天回忆</span><b>'+stats.label+'</b></div><p>'+(n?'到期后独立想起 '+stats.hits+' 次，忘记 '+stats.lapses+' 次。'+(n<20?'样本还少，先多积累几天。':''):'还没有间隔满 24 小时的到期复习。当天重做不计入这个结果。')+'</p><small>按每张卡最近 24 次记录统计，间隔满 24 小时且已到期才计入。困难、记得、轻松均算回忆成功。</small></div>';
+  }
+  function reminderSection(){
+    if(!/ShijieAndroid\//.test(navigator.userAgent))return '';
+    const v=Number.isInteger(window.ShijieReminderMinute)?window.ShijieReminderMinute:-1;
+    return '<section class="surface inset" id="reminder"><h2>每天提醒我复习</h2><p>'+(v<0?'默认关闭。开启后会申请系统通知权限。':'已安排在 '+pad(Math.floor(v/60))+':'+pad(v%60)+' 左右，省电设置可能导致延迟。')+'</p><div class="setting-row"><input type="time" id="remindTime" aria-label="提醒时间" value="'+(v<0?'20:00':pad(Math.floor(v/60))+':'+pad(v%60))+'">'+action('reminder','',v<0?'开启提醒':'更新时间','small')+(v<0?'':action('reminder-off','','关闭','plain small'))+'</div></section>';
+  }
+  window.addEventListener('shijie-reminder',e=>{
+    if(Number.isInteger(e.detail?.minute))window.ShijieReminderMinute=e.detail.minute;
+    if($('#reminder'))$('#reminder').outerHTML=reminderSection();
+  });
+  const levels=(action,values,current,suffix)=>'<div class="target">'+values.map(n=>'<button type="button" data-do="'+action+'" data-k="'+n+'" aria-pressed="'+(n===current)+'" class="'+(n===current?'on':'')+'">'+n+suffix+'</button>').join('')+'</div>';
+  function dailyReviewPlan(){
+    const todaySet=ordered(),due=todaySet.filter(x=>x.due<=Date.now()),coming=todaySet.find(x=>x.due>Date.now());
+    const clicks=todaySet.reduce((n,x)=>n+(x.r.log||[]).filter(v=>dayOf(v[0])===today()).length,0);
+    const quotaLeft=Math.min(allowance(),deckCards('').fresh.length);
+    return '<section class="surface inset routine"><h2>今天怎么学</h2>'+
+      '<div><b>01</b><p><strong>先回忆</strong>'+(due.length?'有 '+due.length+' 张到期。先完成一轮 '+Math.min(15,due.length)+' 张。':'暂无到期卡。'+(coming?'下一批在 '+dueLabel(coming.due)+'。':''))+'</p></div>'+
+      '<div><b>02</b><p><strong>再学一个知识点</strong>'+(due.length>15?'今天先清积压，暂缓新增。':quotaLeft?'完成一个案例，关掉答案复述原因。今天还可学 '+quotaLeft+' 张新卡。':'今天的新卡任务已完成。回看一道错题，解释错因。')+'</p></div>'+
+      '<div><b>03</b><p><strong>换个场景验证</strong>做一道迁移题，写下自己的解法。新课首测有错时，第一张回忆卡安排在 10 分钟内，未学过的第二张排到次日上午。</p></div>'+
+      '<small>今天已进行 '+clicks+' 次卡片评分。只有间隔满一天的到期复习才计入隔天成绩。</small>'+
+      (due.length?jump('#/cards/session?mode=review','先做一轮到期复习'):quotaLeft?jump('#/cards/session?mode=new','学习 '+quotaLeft+' 张新卡'):jump(urlUnit(nextUnit()),'继续精读'))+'</section>';
+  }
+  VIEWS.memory={html(){
+    const rows=ordered(),s=deckCards(''),now=Date.now(),tough=rows.filter(x=>x.r.failures>=3);
+    return crumb('#/cards','练习中心')+head('间隔复习','根据每次回忆，逐张安排下次练习。')+dailyReviewPlan()+
+      '<div class="surface inset"><h2>目标记忆保持率</h2>'+levels('retention',[85,90,95],targetRate(),'%')+'<p>这是安排下次复习时希望你仍能想起答案的概率。调高会缩短多数复习间隔，增加每日题量，实际效果以隔天回忆为准。</p><h2>每日新卡上限</h2>'+
+      levels('quota',[5,10,15,20],quota(),' 张')+'<p>已到期的卡片不受上限影响。积压超过一轮时，优先清理到期卡片。</p></div>'+
+      reminderSection()+memoryHistory()+
+      '<section class="surface inset"><h2>未来 7 天</h2>'+forecast()+'<small>只统计目前已排期的卡片。今天包含逾期和稍后到期的卡片。</small></section>'+
+      (s.due.length?jump('#/cards/session?mode=review','开始到期复习 · '+s.due.length+' 张'):nextPanel())+
+      (tough.length?section('反复遗忘')+'<div class="surface">'+tough.slice(0,5).map(({c,r})=>rowLink('#/card/'+c.id,'redo','coral',c.q,'曾忘记 '+r.failures+' 次 · 回原课区分易混点')).join('')+'</div>':'')+
+      section('排期明细','#/calendar','查看全部')+(rows.length?'<div class="surface">'+rows.slice(0,4).map(memoryRow).join('')+'</div>':notice('还没有排期，先独立回忆几张卡。','#/cards/session?mode=new','学习新卡'))+
+      '<details class="solution"><summary>为什么这样安排？'+icon('down')+'</summary><p>1. 看题后先说出答案，再翻面核对。漏掉关键条件、看提示才想起来，都选「忘了」。</p><p>2. 新卡进入 1 分钟、10 分钟的短期练习。完全忘记的成熟卡再学约 10 分钟后回来。按钮下会显示实际排期。</p><p>3. FSRS-6 根据答题间隔和四档评分更新每张卡的稳定性与难度。稳定性表示模型预计回忆概率降至 90% 所需的天数。使用预设参数，尚未用你的历史重新拟合权重。</p><p>4. 每轮先做短期到期题，再优先做预计较难想起的到期题，最多 15 张。答对并且稳定性达到 14 天才记为已掌握，之后仍会复习。</p><p>旧版记录保留原到期日期，下次打分再开始用新模型。预测百分比用于排序，不能替代独立作答。</p><a href="https://open-spaced-repetition.github.io/ts-fsrs/" rel="noopener noreferrer" target="_blank">算法与参数说明 ↗</a></details>';
+  }};
+  function memoryRow({c,r,due}){
+    const p=M.chance(r,Date.now());
+    return rowLink('#/card/'+c.id,'cards',r.b===0?'coral':'mint',c.q,dueLabel(due)+(p===null?' · 等待首次回忆':' · 预计能想起 '+Math.round(p*100)+'%'));
+  }
+  VIEWS.calendar={html(){
+    const rows=ordered();return crumb('#/memory','间隔复习')+head('复习排期',rows.length+' 张已安排，临近到期的优先显示')+
+      (rows.length?'<div class="surface">'+rows.map(memoryRow).join('')+'</div>':notice('还没有排期。','#/cards','练习卡片'));
+  }};
+  function cardCurve(r){
+    if(!M.valid(r))return '';
+    const reviewed=+new Date(r.fs.last_review),days=Math.max(1,Math.min(730,Math.ceil(r.fs.stability*2)));
+    const p=i=>M.chance(r,reviewed+i*days*M.DAY/60);
+    const x=n=>42+236*n,y=v=>14+95*(1-v);
+    const line=Array.from({length:61},(_,i)=>x(i/60).toFixed(2)+','+y(p(i)).toFixed(2)).join(' ');
+    const start=Date.now(),now=M.chance(r,start),fraction=(start-reviewed)/(days*M.DAY);
+    const levels=[1,0.5,0].map(n=>'<path d="M42 '+y(n)+'H278" stroke="currentColor" opacity=".15"/><text x="36" y="'+(y(n)+3)+'" text-anchor="end">'+Math.round(n*100)+'%</text>').join('');
+    const dateLabel=dueLabel(M.due(r));
+    return '<details class="solution curve"><summary>这张卡的记忆曲线'+icon('down')+'</summary><p>当前预计回忆率 '+Math.round(now*100)+'% · '+dateLabel+'</p>'+
+     '<svg viewBox="0 0 302 138" class="chart" role="img" aria-label="从上次评分开始的记忆概率估计">'+levels+
+     '<line x1="42" x2="278" y1="'+y(targetRate()/100)+'" y2="'+y(targetRate()/100)+'" stroke="#e48a2e" stroke-width="1.5" stroke-dasharray="4"/>'+
+     '<polyline points="'+line+'" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"/>'+
+     (fraction<=1?'<circle cx="'+x(Math.max(0,fraction))+'" cy="'+y(now)+'" r="4" fill="currentColor"/>':'')+
+     '<text x="42" y="126">评分时</text><text x="278" y="126" text-anchor="end">'+days+' 天后</text></svg>'+
+     '<small>实线为估计的回忆率，虚线为目标 '+targetRate()+'%。实际复习还考虑短期学习步骤和日期取整。</small><p>稳定性 '+r.fs.stability.toFixed(2)+' 天 · 难度 '+r.fs.difficulty.toFixed(1)+' / 10 · 评分 '+r.fs.reps+' 次</p></details>';
+  }
+  app.addEventListener('click',e=>{
+    const b=e.target.closest('[data-do]');if(!b)return;
+    const k=+b.dataset.k,op=b.dataset.do;
+    if(op==='retention'&&[85,90,95].includes(k)&&k!==targetRate()){
+      adjustReviewTarget(k,Date.now());
+      pref('retention',k);render();toast('已更新未来的复习间隔');
+    }else if(op==='quota'&&[5,10,15,20].includes(k)){pref('daily',k);render();}
+    else if(op==='reminder'||op==='reminder-off'){
+      const parts=$('#remindTime').value.split(':').map(Number);
+      if(op==='reminder'&&parts.length!==2)return toast('请设置提醒时间');
+      location.href='shijie://reminder?minute='+(op==='reminder-off'?-1:parts[0]*60+parts[1]);
+    }
+  });
